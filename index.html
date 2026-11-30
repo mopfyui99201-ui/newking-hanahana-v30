@@ -33,7 +33,7 @@
     user-select: none;
   }
 
-  /* ============ 筐体フレーム ============ */
+  /* ============ 筐体フレーム（漆黒ガラス×メタリックゴールド×クリムゾン） ============ */
   .cabinet {
     position: relative;
     max-width: 430px;
@@ -41,22 +41,24 @@
     border-radius: 26px;
     padding: 14px 14px 18px;
     background:
-      linear-gradient(160deg, #2a2a30 0%, #101014 30%, #1c1c22 60%, #0c0c10 100%);
-    border: 3px solid #3a2c10;
+      radial-gradient(120% 45% at 50% 0%, rgba(255,233,163,.09) 0%, transparent 55%),
+      linear-gradient(160deg, #24252d 0%, #0b0c10 28%, #16171e 62%, #07080b 100%);
+    border: 3px solid #4d3912;
     box-shadow:
-      0 0 0 2px #0a0a0c,
-      0 0 0 4px #6b4d15,
-      0 0 40px rgba(200,22,30,.35),
-      0 20px 60px rgba(0,0,0,.8),
-      inset 0 1px 0 rgba(255,255,255,.12);
+      0 0 0 2px #070709,
+      0 0 0 4px #7b5819,
+      0 0 45px rgba(200,22,30,.38),
+      0 22px 64px rgba(0,0,0,.88),
+      inset 0 1px 0 rgba(255,246,216,.2),
+      inset 0 -2px 8px rgba(0,0,0,.9);
     overflow: hidden;
   }
-  /* 左右の赤いサイドピラー */
+  /* 左右の赤いサイドピラー（クリムゾン立体質感） */
   .cabinet::before, .cabinet::after {
     content: '';
     position: absolute; top: 0; bottom: 0; width: 16px;
-    background: linear-gradient(180deg, var(--red) 0%, var(--red-dk) 55%, #3d070b 100%);
-    box-shadow: inset 0 0 12px rgba(0,0,0,.7);
+    background: linear-gradient(180deg, #e01b24 0%, var(--red) 25%, var(--red-dk) 65%, #340508 100%);
+    box-shadow: inset 0 0 12px rgba(0,0,0,.75), 0 0 14px rgba(200,22,30,.28);
   }
   .cabinet::before { left: 0; border-right: 2px solid var(--gold-dk); }
   .cabinet::after { right: 0; border-left: 2px solid var(--gold-dk); }
@@ -119,12 +121,12 @@
     .reel-frame { padding: 8px; border-radius: 15px; }
     .reel-frame::before, .reel-frame::after { width: 6px; }
     .lcd { padding: 10px 8px 12px; }
-    .prob-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:4px; }
-    .prob-item { padding: 6px 2px; min-width: 0; overflow: hidden; }
-    .prob-item .p-val { font-size: clamp(.66rem, 2.8vw, .88rem); white-space: nowrap; }
+    .prob-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:5px; }
+    .prob-item { padding: 6px 3px; min-width: 0; overflow: hidden; }
+    .prob-item .p-val { font-size: clamp(.76rem, 3.2vw, .92rem); white-space: nowrap; }
     .key-metrics { gap: 6px; }
-    .km-box { padding: 8px 4px; min-width: 0; }
-    .km-box .km-name { font-size: clamp(.52rem, 2.4vw, .6rem); letter-spacing: .02em; white-space: nowrap; }
+    .km-box { padding: 8px 4px; min-width: 0; overflow: hidden; }
+    .km-box .km-name { font-size: clamp(.52rem, 2.3vw, .58rem); letter-spacing: .01em; white-space: nowrap; }
     .km-box .km-val { font-size: clamp(1.2rem, 5.5vw, 1.45rem); }
     .set-row { gap: 5px; }
     .set-row .sname { flex: 0 0 46px; font-size: .7rem; }
@@ -132,10 +134,15 @@
     .judge-banner { font-size: .8rem; padding: 8px 8px; }
     .payout-line { font-size: .62rem; }
     .mute-btn { padding: 7px 10px; font-size: .7rem; }
-    .admin-bar { padding: 6px 8px; gap: 5px; font-size: .62rem; max-width: calc(100vw - 108px); white-space: nowrap; overflow: hidden; }
-    .admin-bar button { padding: 4px 7px; font-size: .6rem; }
+    .admin-bar { padding: 6px 8px; gap: 5px; font-size: .6rem; max-width: calc(100vw - 104px); white-space: nowrap; }
+    .admin-bar button { padding: 4px 6px; font-size: .58rem; }
+    .lamp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .lamp-grid.five { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .lamp-btn { padding: 8px 5px 7px; font-size: .66rem; }
+    .lamp-btn .lb-step button { padding: 7px 0; font-size: .82rem; }
+    .suika-box .mini button { padding: 10px 0; }
   }
-  @media (max-width: 390px) {
+  @media (max-width: 340px) {
     .prob-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
     .prob-item .p-val { font-size: .85rem; }
   }
@@ -158,20 +165,27 @@
   }
   @keyframes lampPulse { from { opacity:.55; } to { opacity:1; } }
 
-  /* ===== 発光連動フラッシュ ===== */
-  .hibiscus-svg { cursor: pointer; }
+  /* ===== 発光連動フラッシュ（シェーダー風多重グロウ） ===== */
+  .hibiscus-svg { cursor: pointer; transition: filter .25s ease, transform .25s ease; }
   .hibiscus-svg.flash {
-    filter: drop-shadow(0 0 10px var(--fc, #ff5ad0)) drop-shadow(0 0 28px var(--fc, #ff5ad0));
-    animation: hibFlash .7s ease-out;
+    filter:
+      drop-shadow(0 0 6px #fff)
+      drop-shadow(0 0 14px var(--fc, #ff5ad0))
+      drop-shadow(0 0 32px var(--fc, #ff5ad0));
+    animation: hibFlash .75s cubic-bezier(.22,1,.36,1);
   }
   @keyframes hibFlash {
-    0%   { transform: scale(1.32) rotate(-10deg); }
-    55%  { transform: scale(1.14) rotate(5deg); }
+    0%   { transform: scale(1.36) rotate(-12deg); filter: brightness(1.6) drop-shadow(0 0 24px var(--fc, #ff5ad0)); }
+    45%  { transform: scale(1.16) rotate(6deg); }
     100% { transform: scale(1) rotate(0); }
   }
   .top-deck.deck-flash {
     border-color: var(--fc, #ff5ad0);
-    box-shadow: 0 0 0 2px var(--fc, #ff5ad0), 0 0 26px var(--fc, #ff5ad0), inset 0 2px 8px rgba(0,0,0,.8);
+    box-shadow:
+      0 0 0 2px var(--fc, #ff5ad0),
+      0 0 28px var(--fc, #ff5ad0),
+      inset 0 0 24px rgba(255,255,255,.12),
+      inset 0 2px 8px rgba(0,0,0,.8);
     transition: box-shadow .25s, border-color .25s;
   }
   .lamp.flash { box-shadow: 0 0 18px 4px currentColor; }
@@ -236,7 +250,7 @@
     margin-bottom: 10px;
   }
   .lcd-total small { font-size:.7rem; color:var(--sub); font-weight:400; margin-left:4px; }
-  .prob-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:12px; }
+  .prob-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:6px; margin-bottom:12px; }
   .prob-item {
     background: rgba(20,35,60,.5);
     border:1px solid #1d3355; border-radius:8px; padding:7px 2px; text-align:center;
@@ -350,7 +364,23 @@
   .slump-stat.s-hi .s-val { color:var(--gold-hi); text-shadow:0 0 8px rgba(255,209,102,.5); }
   .slump-stat.s-lo .s-val { color:#ff8a95; }
   .slump-stat.s-cur .s-val { color:var(--neon); text-shadow:0 0 8px rgba(77,255,184,.5); }
-  .slump-svg { width:100%; height:auto; display:block; background:linear-gradient(180deg,#070b14,#04060c); border:1px solid #1d3355; border-radius:8px; }
+  .slump-svg {
+    width:100%; height:auto; display:block;
+    background:radial-gradient(120% 80% at 50% 0%, #0b1428 0%, #040710 70%, #020308 100%);
+    border:1px solid #24406c; border-radius:10px;
+    box-shadow:inset 0 0 20px rgba(0,0,0,.75), 0 2px 10px rgba(0,0,0,.4);
+  }
+  .hitbar-wrap {
+    margin-top:8px; padding:8px; border-radius:9px;
+    background:rgba(8,13,24,.9); border:1px solid #1b3052;
+  }
+  .hitbar-head {
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:.58rem; color:#7c93b8; font-weight:700; margin-bottom:5px;
+  }
+  .hitbar-legend { display:flex; gap:8px; align-items:center; }
+  .hitbar-legend i { display:inline-block; width:7px; height:7px; border-radius:2px; margin-right:3px; vertical-align:middle; }
+  .hitbar-svg { width:100%; height:auto; display:block; }
   .bonus-list { margin-top:10px; display:flex; flex-direction:column; gap:6px; max-height:320px; overflow-y:auto; }
   .bonus-item {
     background:#0c0d12; border:1px solid #2c2c38; border-radius:9px; padding:7px 8px;
@@ -722,21 +752,40 @@
 </head>
 <body>
 
-<!-- ハイビスカスSVGシンボル（defs） -->
+<!-- ハイビスカスSVGシンボル（花弁グラデーション＋発光芯） -->
 <svg width="0" height="0" style="position:absolute">
   <defs>
+    <radialGradient id="hibPetalGrad" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ff8da1"/>
+      <stop offset="55%" stop-color="#ff2e55"/>
+      <stop offset="100%" stop-color="#9e0922"/>
+    </radialGradient>
+    <radialGradient id="hibCoreGrad" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#fff6c2"/>
+      <stop offset="65%" stop-color="#ffd166"/>
+      <stop offset="100%" stop-color="#c97a08"/>
+    </radialGradient>
     <g id="hibiscus">
-      <g fill="#ff3b5c">
-        <ellipse cx="0" cy="-11" rx="6.5" ry="11"/>
-        <ellipse cx="0" cy="-11" rx="6.5" ry="11" transform="rotate(72)"/>
-        <ellipse cx="0" cy="-11" rx="6.5" ry="11" transform="rotate(144)"/>
-        <ellipse cx="0" cy="-11" rx="6.5" ry="11" transform="rotate(216)"/>
-        <ellipse cx="0" cy="-11" rx="6.5" ry="11" transform="rotate(288)"/>
+      <g fill="url(#hibPetalGrad)" stroke="#ff9db0" stroke-width="0.35" stroke-opacity="0.55">
+        <ellipse cx="0" cy="-11" rx="6.6" ry="11.2"/>
+        <ellipse cx="0" cy="-11" rx="6.6" ry="11.2" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-11" rx="6.6" ry="11.2" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-11" rx="6.6" ry="11.2" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-11" rx="6.6" ry="11.2" transform="rotate(288)"/>
       </g>
-      <circle r="5.5" fill="#ffd166"/>
-      <circle r="2.6" fill="#c8161e"/>
-      <g stroke="#ffb3c0" stroke-width="1" opacity=".7">
-        <line x1="0" y1="0" x2="0" y2="-14"/>
+      <g stroke="#ffd1e0" stroke-width="0.7" opacity=".45">
+        <line x1="0" y1="-3" x2="0" y2="-16"/>
+        <line x1="0" y1="-3" x2="0" y2="-16" transform="rotate(72)"/>
+        <line x1="0" y1="-3" x2="0" y2="-16" transform="rotate(144)"/>
+        <line x1="0" y1="-3" x2="0" y2="-16" transform="rotate(216)"/>
+        <line x1="0" y1="-3" x2="0" y2="-16" transform="rotate(288)"/>
+      </g>
+      <circle r="5.6" fill="url(#hibCoreGrad)"/>
+      <circle r="2.5" fill="#b80f1d"/>
+      <circle cx="-0.8" cy="-0.8" r="0.9" fill="#fff3c4" opacity="0.7"/>
+      <g stroke="#ffe299" stroke-width="1.1" opacity=".85">
+        <line x1="0" y1="0" x2="0" y2="-14.5"/>
+        <circle cx="0" cy="-15" r="1.2" fill="#ffe9a3" stroke="none"/>
       </g>
     </g>
   </defs>
@@ -951,7 +1000,18 @@
         <div class="slump-stat s-lo"><div class="s-name">最低差枚</div><div class="s-val" id="slumpLo">—</div></div>
         <div class="slump-stat s-cur"><div class="s-name">現在差枚</div><div class="s-val" id="slumpCur">—</div></div>
       </div>
-      <svg class="slump-svg" id="slumpSvg" viewBox="0 0 640 220"></svg>
+      <svg class="slump-svg" id="slumpSvg" viewBox="0 0 640 240"></svg>
+      <div class="hitbar-wrap" id="hitbarWrap" style="display:none;">
+        <div class="hitbar-head">
+          <span>📊 当選回転数グラフ（1G〜）</span>
+          <span class="hitbar-legend">
+            <span><i style="background:#ff5470;"></i>BIG</span>
+            <span><i style="background:#35e0c8;"></i>REG</span>
+            <span><i style="background:transparent;border:1px solid #ffd166;"></i>100G連</span>
+          </span>
+        </div>
+        <svg class="hitbar-svg" id="hitbarSvg" viewBox="0 0 640 105"></svg>
+      </div>
       <div class="bonus-list" id="bonusList"></div>
       <button class="btn-apply" id="bonusClear" style="margin-top:8px;background:linear-gradient(180deg,#5a3a40,#3a2028);">履歴を全削除</button>
     </div>
@@ -1875,77 +1935,165 @@
   }
   function renderBonus() {
     const svg = $('slumpSvg');
+    const hitWrap = $('hitbarWrap');
+    const hitSvg = $('hitbarSvg');
     const list = $('bonusList');
     const rows = bonusCumRows();
     // ---- 統計 ----
     if (rows.length === 0) {
       $('slumpHi').textContent = '—'; $('slumpLo').textContent = '—'; $('slumpCur').textContent = '—';
-      svg.innerHTML = '<text x="320" y="112" text-anchor="middle" fill="#5a5a64" font-size="13">ボーナス当選を記録すると差枚グラフが表示されます</text>';
+      svg.innerHTML = '<text x="320" y="122" text-anchor="middle" fill="#6b7a99" font-size="14" font-weight="700">ボーナス当選を記録するとスランプグラフが表示されます</text>';
+      if (hitWrap) hitWrap.style.display = 'none';
       list.innerHTML = '<div class="bonus-empty">まだボーナス履歴がありません</div>';
       return;
     }
     const diffs = rows.map(r => r.diff);
     const hi = Math.max(...diffs), lo = Math.min(...diffs);
+    const hiRow = rows.find(r => r.diff === hi);
+    const loRow = rows.find(r => r.diff === lo);
     $('slumpHi').textContent = (hi >= 0 ? '+' : '') + hi.toLocaleString();
     $('slumpLo').textContent = (lo >= 0 ? '+' : '') + lo.toLocaleString();
     $('slumpCur').textContent = (diffs[diffs.length - 1] >= 0 ? '+' : '') + diffs[diffs.length - 1].toLocaleString();
 
-    // ---- SVG折れ線 ----
-    const W = 640, H = 220, padL = 10, padR = 10, padT = 18, padB = 30;
+    // ---- SVGスランプグラフ（エリア塗り＋ネオン発光＋最高/最低バッジ） ----
+    const W = 640, H = 240, padL = 18, padR = 18, padT = 26, padB = 28;
     const plotW = W - padL - padR, plotH = H - padT - padB;
     const maxG = Math.max(...rows.map(r => r.gCum), 1);
     let minD = Math.min(0, lo), maxD = Math.max(0, hi);
-    if (maxD === minD) { maxD += 1; minD -= 1; }
-    const pad = (maxD - minD) * 0.12;
+    if (maxD === minD) { maxD += 100; minD -= 100; }
+    const pad = (maxD - minD) * 0.14;
     minD -= pad; maxD += pad;
-    const xOf = r => padL + (r.gCum / maxG) * plotW;
+    const xOfG = g => padL + (g / maxG) * plotW;
+    const xOf = r => xOfG(r.gCum);
     const yOf = v => padT + (maxD - v) / (maxD - minD) * plotH;
     const yZero = yOf(0);
 
-    let s = '';
-    // 目盛り（0 / 最大 / 最小）
-    s += '<line x1="' + padL + '" y1="' + yZero + '" x2="' + (W - padR) + '" y2="' + yZero + '" stroke="#3a4458" stroke-width="1" stroke-dasharray="5 4"/>';
-    s += '<text x="' + (W - padR) + '" y="' + (yZero - 4) + '" text-anchor="end" fill="#7c93b8" font-size="11">0</text>';
-    s += '<text x="' + (W - padR) + '" y="' + (padT + 4) + '" text-anchor="end" fill="#ffd166" font-size="11">+' + hi.toLocaleString() + '</text>';
-    s += '<text x="' + (W - padR) + '" y="' + (H - padB + 4) + '" text-anchor="end" fill="#ff8a95" font-size="11">' + lo.toLocaleString() + '</text>';
-    s += '<text x="' + padL + '" y="' + (H - 8) + '" fill="#5f7ba6" font-size="11">累計G ' + maxG.toLocaleString() + '</text>';
+    let s = '<defs>' +
+      '<linearGradient id="slumpPosGrad" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="#ffd166" stop-opacity="0.38"/>' +
+        '<stop offset="55%" stop-color="#4dffb8" stop-opacity="0.16"/>' +
+        '<stop offset="100%" stop-color="#4dffb8" stop-opacity="0.01"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="slumpNegGrad" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="#ff5470" stop-opacity="0.02"/>' +
+        '<stop offset="100%" stop-color="#ff5470" stop-opacity="0.34"/>' +
+      '</linearGradient>' +
+      '<filter id="slumpGlow" x="-15%" y="-20%" width="130%" height="140%">' +
+        '<feGaussianBlur stdDeviation="2.5" result="b"/>' +
+        '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+      '</filter>' +
+    '</defs>';
 
-    // 区間を符号で分割して金(+)/クリムゾン(-)の2系統パスを生成
+    // 背景グリッド（水平4本・垂直4本）
+    for (let i = 0; i <= 4; i++) {
+      const gy = padT + (plotH * i / 4);
+      s += '<line x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '" stroke="rgba(95,123,166,.16)" stroke-width="1"/>';
+    }
+    for (let i = 1; i < 4; i++) {
+      const gx = padL + (plotW * i / 4);
+      s += '<line x1="' + gx.toFixed(1) + '" y1="' + padT + '" x2="' + gx.toFixed(1) + '" y2="' + (H - padB) + '" stroke="rgba(95,123,166,.12)" stroke-width="1"/>';
+    }
+
+    // 0枚基準点線
+    s += '<line x1="' + padL + '" y1="' + yZero.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yZero.toFixed(1) + '" stroke="#5f7ba6" stroke-width="1.2" stroke-dasharray="6 4"/>';
+    s += '<text x="' + (W - padR - 2) + '" y="' + (yZero - 5).toFixed(1) + '" text-anchor="end" fill="#8fb0d8" font-size="11" font-weight="700">0枚</text>';
+    s += '<text x="' + padL + '" y="' + (H - 8) + '" fill="#7c93b8" font-size="11" font-weight="700">0G</text>';
+    s += '<text x="' + (W - padR) + '" y="' + (H - 8) + '" text-anchor="end" fill="#7c93b8" font-size="11" font-weight="700">累計 ' + maxG.toLocaleString() + 'G</text>';
+
+    // 原点(0G, 0枚)を含む全ポイント列を作成し、ゼロ交差点で分割してエリア＆ラインを描画
+    const pts = [{ gCum: 0, diff: 0 }].concat(rows);
     const segs = { pos: [], neg: [] };
-    for (let i = 0; i < rows.length - 1; i++) {
-      const a = rows[i], b = rows[i + 1];
+    let posAreas = '', negAreas = '';
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i], b = pts[i + 1];
       const x1 = xOf(a), x2 = xOf(b), v1 = a.diff, v2 = b.diff;
-      const push = (xa, va, xb, vb, key) => segs[key].push('M' + xa.toFixed(1) + ',' + yOf(va).toFixed(1) + 'L' + xb.toFixed(1) + ',' + yOf(vb).toFixed(1));
-      if (v1 >= 0 && v2 >= 0) { push(x1, v1, x2, v2, 'pos'); }
-      else if (v1 <= 0 && v2 <= 0) { push(x1, v1, x2, v2, 'neg'); }
+      const pushSeg = (xa, va, xb, vb, key) => {
+        const ya = yOf(va), yb = yOf(vb);
+        segs[key].push('M' + xa.toFixed(1) + ',' + ya.toFixed(1) + 'L' + xb.toFixed(1) + ',' + yb.toFixed(1));
+        const poly = 'M' + xa.toFixed(1) + ',' + yZero.toFixed(1) + 'L' + xa.toFixed(1) + ',' + ya.toFixed(1) +
+          'L' + xb.toFixed(1) + ',' + yb.toFixed(1) + 'L' + xb.toFixed(1) + ',' + yZero.toFixed(1) + 'Z';
+        if (key === 'pos') posAreas += poly; else negAreas += poly;
+      };
+      if (v1 >= 0 && v2 >= 0) { pushSeg(x1, v1, x2, v2, 'pos'); }
+      else if (v1 <= 0 && v2 <= 0) { pushSeg(x1, v1, x2, v2, 'neg'); }
       else {
         const t = (0 - v1) / (v2 - v1 || 1);
         const xm = x1 + (x2 - x1) * t;
-        if (v1 >= 0) { push(x1, v1, xm, 0, 'pos'); push(xm, 0, x2, v2, 'neg'); }
-        else { push(x1, v1, xm, 0, 'neg'); push(xm, 0, x2, v2, 'pos'); }
+        if (v1 >= 0) { pushSeg(x1, v1, xm, 0, 'pos'); pushSeg(xm, 0, x2, v2, 'neg'); }
+        else { pushSeg(x1, v1, xm, 0, 'neg'); pushSeg(xm, 0, x2, v2, 'pos'); }
       }
     }
-    // 発光下敷き＋本線
-    [['pos', 'rgba(255,209,102,.28)', 'rgba(255,209,102,.9)'],
-     ['neg', 'rgba(255,60,90,.30)',  'rgba(255,84,112,.95)']].forEach(([key, glow, main]) => {
+    if (posAreas) s += '<path d="' + posAreas + '" fill="url(#slumpPosGrad)"/>';
+    if (negAreas) s += '<path d="' + negAreas + '" fill="url(#slumpNegGrad)"/>';
+
+    // 発光ライン（プラス: ゴールド〜エメラルド / マイナス: クリムゾン）
+    [['pos', '#ffd166', 'rgba(77,255,184,.35)'],
+     ['neg', '#ff5470', 'rgba(255,84,112,.38)']].forEach(([key, stroke, glow]) => {
       if (!segs[key].length) return;
-      s += '<path d="' + segs[key].join('') + '" fill="none" stroke="' + glow + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
-      s += '<path d="' + segs[key].join('') + '" fill="none" stroke="' + main + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+      s += '<path d="' + segs[key].join('') + '" fill="none" stroke="' + glow + '" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>';
+      s += '<path d="' + segs[key].join('') + '" fill="none" stroke="' + stroke + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#slumpGlow)"/>';
     });
-    // 当選ポイント（BIG=赤丸 / REG=青緑丸）
+
+    // 原点ドット
+    s += '<circle cx="' + padL + '" cy="' + yZero.toFixed(1) + '" r="3.5" fill="#7c93b8"/>';
+
+    // 当選ポイント（BIG=赤発光ドット / REG=シアン発光ドット）
     rows.forEach(r => {
       const cx = xOf(r), cy = yOf(r.diff);
-      const fill = r.rec.type === 'big' ? '#ff5470' : '#35e0c8';
-      const label = '#' + r.idx + ' ' + numOf(r.rec.g).toLocaleString() + 'G ' + (r.rec.type === 'big' ? 'BIG' : 'REG') +
+      const isBig = r.rec.type === 'big';
+      const fill = isBig ? '#ff4769' : '#35e0c8';
+      const ring = isBig ? 'rgba(255,71,105,.35)' : 'rgba(53,224,200,.35)';
+      const label = '#' + r.idx + ' ' + numOf(r.rec.g).toLocaleString() + 'G ' + (isBig ? 'BIG' : 'REG') +
         ' +' + numOf(r.rec.payout).toLocaleString() + '枚 / 差枚 ' + (r.diff >= 0 ? '+' : '') + r.diff.toLocaleString() + '枚';
-      s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="6" fill="' + fill + '" stroke="#fff" stroke-width="1.4">' +
+      s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="9" fill="' + ring + '"/>';
+      s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="5.5" fill="' + fill + '" stroke="#fff" stroke-width="1.5">' +
         '<title>' + label + '</title></circle>';
-      s += '<text x="' + cx.toFixed(1) + '" y="' + Math.max(10, cy - 10).toFixed(1) + '" text-anchor="middle" fill="#dfe6f5" font-size="10" font-weight="700">#' + r.idx + '</text>';
     });
+
+    // 最高到達点・最低到達点バッジ
+    const drawBadge = (row, txt, bg, fg, above) => {
+      if (!row) return;
+      const bx = Math.min(W - 62, Math.max(62, xOf(row)));
+      const by = above ? Math.max(14, yOf(row.diff) - 18) : Math.min(H - 22, yOf(row.diff) + 18);
+      const bw = Math.max(76, txt.length * 7.2 + 14);
+      s += '<rect x="' + (bx - bw / 2).toFixed(1) + '" y="' + (by - 10).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="18" rx="9" fill="' + bg + '" stroke="rgba(255,255,255,.35)" stroke-width="1"/>';
+      s += '<text x="' + bx.toFixed(1) + '" y="' + (by + 3).toFixed(1) + '" text-anchor="middle" fill="' + fg + '" font-size="10.5" font-weight="900">' + txt + '</text>';
+    };
+    if (hiRow) drawBadge(hiRow, 'MAX +' + hi.toLocaleString(), '#3b2c08', '#ffe9a3', true);
+    if (loRow && lo < hi) drawBadge(loRow, 'MIN ' + (lo >= 0 ? '+' : '') + lo.toLocaleString(), '#3d0b18', '#ffb3c0', false);
     svg.innerHTML = s;
 
-    // ---- 履歴リスト＋当選回転数バー ----
+    // ---- 当選回転数グラフ（SVG棒グラフ） ----
     const maxRG = Math.max(...rows.map(r => Math.max(0, numOf(r.rec.g))), 1);
+    if (hitWrap && hitSvg) {
+      hitWrap.style.display = '';
+      const HW = 640, HH = 105, hPadL = 12, hPadR = 12, hPadT = 18, hPadB = 18;
+      const hPlotW = HW - hPadL - hPadR, hPlotH = HH - hPadT - hPadB;
+      const shown = rows.slice(-24); // 直近24回までを見やすく表示
+      const stepW = hPlotW / shown.length;
+      const barW = Math.min(26, Math.max(8, stepW * 0.66));
+      let hs = '<defs>' +
+        '<linearGradient id="hbBig" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff7a92"/><stop offset="100%" stop-color="#b80f24"/></linearGradient>' +
+        '<linearGradient id="hbReg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6ef7e4"/><stop offset="100%" stop-color="#177a76"/></linearGradient>' +
+      '</defs>';
+      hs += '<line x1="' + hPadL + '" y1="' + (HH - hPadB) + '" x2="' + (HW - hPadR) + '" y2="' + (HH - hPadB) + '" stroke="#283c60" stroke-width="1"/>';
+      shown.forEach((r, idx) => {
+        const g = Math.max(0, numOf(r.rec.g));
+        const bh = Math.max(4, (g / maxRG) * hPlotH);
+        const bx = hPadL + idx * stepW + (stepW - barW) / 2;
+        const by = HH - hPadB - bh;
+        const isBig = r.rec.type === 'big';
+        const isRen = g > 0 && g <= 100;
+        hs += '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) +
+          '" rx="3" fill="url(#' + (isBig ? 'hbBig' : 'hbReg') + ')"' +
+          (isRen ? ' stroke="#ffd166" stroke-width="1.3"' : '') + '/>';
+        hs += '<text x="' + (bx + barW / 2).toFixed(1) + '" y="' + (by - 4).toFixed(1) + '" text-anchor="middle" fill="#cfe0ff" font-size="10" font-weight="700">' + g + '</text>';
+        hs += '<text x="' + (bx + barW / 2).toFixed(1) + '" y="' + (HH - 4) + '" text-anchor="middle" fill="#6f85ab" font-size="9.5">#' + r.idx + '</text>';
+      });
+      hitSvg.innerHTML = hs;
+    }
+
+    // ---- 履歴リスト＋当選回転数バー ----
     list.innerHTML = rows.slice().reverse().map(r => {
       const g = numOf(r.rec.g);
       const pct = Math.min(100, Math.round(g / maxRG * 100));
@@ -2409,8 +2557,9 @@
     }
     if (/スイカ|ベル|リプレイ/.test(t)) {
       const rs = state.lamps.regSuika || 0;
-      return 'REG中スイカは現在 ' + rs + ' 回カウント。理論は設定1:1/110 → V:1/64 と高設定ほど出やすい重要指標です。ベルは差枚逆算で 1/' +
-        (s.d.bell != null ? '—' : '—') + '（手動入力 ' + (s.d.bell == null ? 'なし' : s.d.bell + '回') + '）。小役は薄く広く見るのがコツです。';
+      const bellProb = s.d.bell != null && s.d.bell > 0 && s.d.totalG > 0 ? (s.d.totalG / s.d.bell).toFixed(2) : '—';
+      return 'REG中スイカは現在 ' + rs + ' 回カウント。理論は設定1:1/110 → V:1/64 と高設定ほど出やすい重要指標です。ベルは 1/' +
+        bellProb + '（入力 ' + (s.d.bell == null ? 'なし' : s.d.bell + '回') + '）。小役は薄く広く見るのがコツです。';
     }
     if (/ランプ|ハイビスカス|点滅/.test(t)) {
       return 'ランプ履歴: ' + s.lamps + '。REG終了時ハイビスカスが白以外なら設定1除外済み、虹なら設定1〜3除外で4・Vのみに再計算されています。サイドランプは設定4=暖色寄り・V=寒色寄りが実戦傾向です。';
