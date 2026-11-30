@@ -358,10 +358,10 @@
   .bonus-add-grid button { padding:13px 4px; font-size:.85rem; font-weight:900; border:none; border-radius:10px; cursor:pointer; letter-spacing:.05em; }
   .bonus-add-grid button:active { transform:scale(.96); }
   .slump-wrap { margin-top:10px; }
-  .slump-stats { display:flex; gap:6px; margin-bottom:6px; }
+  .slump-stats { display:flex; gap:6px; margin-bottom:6px; flex-wrap:wrap; }
   .slump-stat {
-    flex:1; background:rgba(20,35,60,.5); border:1px solid #1d3355; border-radius:7px;
-    padding:6px 4px; text-align:center;
+    flex:1 1 28%; min-width:0; background:rgba(20,35,60,.5); border:1px solid #1d3355; border-radius:7px;
+    padding:6px 4px; text-align:center; overflow:hidden;
   }
   .slump-stat .s-name { font-size:.55rem; color:#7c93b8; letter-spacing:.08em; }
   .slump-stat .s-val { font-size:.95rem; font-weight:900; font-variant-numeric:tabular-nums; }
@@ -379,10 +379,10 @@
     background:rgba(8,13,24,.9); border:1px solid #1b3052;
   }
   .hitbar-head {
-    display:flex; justify-content:space-between; align-items:center;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; row-gap:3px;
     font-size:.58rem; color:#7c93b8; font-weight:700; margin-bottom:5px;
   }
-  .hitbar-legend { display:flex; gap:8px; align-items:center; }
+  .hitbar-legend { display:flex; gap:4px 10px; align-items:center; flex-wrap:wrap; }
   .hitbar-legend i { display:inline-block; width:7px; height:7px; border-radius:2px; margin-right:3px; vertical-align:middle; }
   .hitbar-svg { width:100%; height:auto; display:block; }
   .bonus-list { margin-top:10px; display:flex; flex-direction:column; gap:6px; max-height:320px; overflow-y:auto; }
@@ -627,8 +627,9 @@
   .mini-plus:active { transform:scale(.92); }
   .lend-chips { display:flex; gap:6px; flex-wrap:wrap; }
   .lend-chips .excl-chip { flex:1 1 30%; min-width:62px; font-size:.62rem; padding:7px 2px; }
-  .medal-row { display:flex; gap:6px; align-items:center; }
-  .medal-row input { flex:1; min-width:0; }
+  .medal-row { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .medal-row input { flex:1 1 62%; min-width:76px; }
+  .medal-row .excl-chip { flex:0 0 auto; white-space:nowrap; font-size:.6rem; padding:7px 8px; }
   .medal-row input:disabled { opacity:.4; }
 
   /* 履歴モーダル */
@@ -859,6 +860,7 @@
 
   /* ダブルグラフ（PC幅で2カラム） */
   .graph-dual { display:grid; grid-template-columns:1fr; gap:8px; }
+  .graph-dual > div { min-width:0; }
   @media (min-width:640px) { .graph-dual { grid-template-columns:1fr 1fr; } }
   .graph-dual .slump-stats { grid-column:1 / -1; }
 
@@ -2331,8 +2333,18 @@
     const hitSvg = $('hitbarSvg');
     const list = $('bonusList');
     const rows = bonusCumRows();
+    // ---- ライブ現在地ポイント（投資・持ちメダル・差枚入力と100%連動） ----
+    const d = activeData();
+    const lastGCum = rows.length ? rows[rows.length - 1].gCum : 0;
+    const liveG = Math.max(lastGCum, Math.max(0, d.totalG - bonusBaseAbs()));
+    const hasLive = hasDiffBasis() && liveG > 0;
+    const liveDiff = hasLive ? currentDiff() : null;
+    const lastDiff = rows.length ? rows[rows.length - 1].diff : null;
+    const liveDup = liveDiff != null && liveG === lastGCum && liveDiff === lastDiff;
+    const livePt = (liveDiff != null && !liveDup) ? { gCum: liveG, diff: liveDiff, live: true } : null;
+
     // ---- 統計 ----
-    if (rows.length === 0) {
+    if (rows.length === 0 && !livePt) {
       $('slumpHi').textContent = '—'; $('slumpLo').textContent = '—'; $('slumpCur').textContent = '—';
       svg.innerHTML = '<text x="320" y="122" text-anchor="middle" fill="#6b7a99" font-size="14" font-weight="700">ボーナス当選を記録するとスランプグラフが表示されます</text>';
       if (hitWrap) hitWrap.style.display = 'none';
@@ -2340,17 +2352,20 @@
       return;
     }
     const diffs = rows.map(r => r.diff);
-    const hi = Math.max(...diffs), lo = Math.min(...diffs);
-    const hiRow = rows.find(r => r.diff === hi);
-    const loRow = rows.find(r => r.diff === lo);
+    const scaleDiffs = liveDiff != null ? diffs.concat([liveDiff]) : diffs;
+    const hi = scaleDiffs.length ? Math.max.apply(null, scaleDiffs) : 0;
+    const lo = scaleDiffs.length ? Math.min.apply(null, scaleDiffs) : 0;
+    const hiRow = rows.find(r => r.diff === hi) || (livePt && livePt.diff === hi ? livePt : null);
+    const loRow = rows.find(r => r.diff === lo) || (livePt && livePt.diff === lo ? livePt : null);
+    const curD = liveDiff != null ? liveDiff : lastDiff;
     $('slumpHi').textContent = (hi >= 0 ? '+' : '') + hi.toLocaleString();
     $('slumpLo').textContent = (lo >= 0 ? '+' : '') + lo.toLocaleString();
-    $('slumpCur').textContent = (diffs[diffs.length - 1] >= 0 ? '+' : '') + diffs[diffs.length - 1].toLocaleString();
+    $('slumpCur').textContent = curD != null ? (curD >= 0 ? '+' : '') + curD.toLocaleString() : '—';
 
     // ---- SVGスランプグラフ（エリア塗り＋ネオン発光＋最高/最低バッジ） ----
     const W = 640, H = 240, padL = 18, padR = 18, padT = 26, padB = 28;
     const plotW = W - padL - padR, plotH = H - padT - padB;
-    const maxG = Math.max(...rows.map(r => r.gCum), 1);
+    const maxG = Math.max.apply(null, [liveG].concat(rows.map(r => r.gCum), [1]));
     let minD = Math.min(0, lo), maxD = Math.max(0, hi);
     if (maxD === minD) { maxD += 100; minD -= 100; }
     const pad = (maxD - minD) * 0.14;
@@ -2392,8 +2407,8 @@
     s += '<text x="' + padL + '" y="' + (H - 8) + '" fill="#7c93b8" font-size="11" font-weight="700">0G</text>';
     s += '<text x="' + (W - padR) + '" y="' + (H - 8) + '" text-anchor="end" fill="#7c93b8" font-size="11" font-weight="700">累計 ' + maxG.toLocaleString() + 'G</text>';
 
-    // 原点(0G, 0枚)を含む全ポイント列を作成し、ゼロ交差点で分割してエリア＆ラインを描画
-    const pts = [{ gCum: 0, diff: 0 }].concat(rows);
+    // 原点(0G, 0枚)を含む全ポイント列（末尾にライブ現在地）を作成し、ゼロ交差点で分割してエリア＆ラインを描画
+    const pts = [{ gCum: 0, diff: 0 }].concat(rows).concat(livePt ? [livePt] : []);
     const segs = { pos: [], neg: [] };
     let posAreas = '', negAreas = '';
     for (let i = 0; i < pts.length - 1; i++) {
@@ -2442,6 +2457,17 @@
         '<title>' + label + '</title></circle>';
     });
 
+    // ライブ現在地マーカー（投資・持ちメダル変動にリアルタイム連動）
+    if (livePt) {
+      const cx = Math.min(W - padR - 4, Math.max(padL + 4, xOf(livePt)));
+      const cy = yOf(livePt.diff);
+      const liveLabel = '現在 ' + liveG.toLocaleString() + 'G / ' + (livePt.diff >= 0 ? '+' : '') + livePt.diff.toLocaleString() + '枚';
+      s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="10" fill="rgba(77,255,184,.16)"/>';
+      s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.5" fill="#4dffb8" stroke="#fff" stroke-width="1.5">' +
+        '<title>' + liveLabel + '</title></circle>';
+      s += '<text x="' + cx.toFixed(1) + '" y="' + Math.max(12, cy - 13).toFixed(1) + '" text-anchor="middle" fill="#dff3ff" font-size="10" font-weight="800">現在</text>';
+    }
+
     // 最高到達点・最低到達点バッジ
     const drawBadge = (row, txt, bg, fg, above) => {
       if (!row) return;
@@ -2456,8 +2482,8 @@
     svg.innerHTML = s;
 
     // ---- 当選履歴グラフ（100G目盛り付き縦棒グラフ・データ機風） ----
-    const maxRG = Math.max(...rows.map(r => Math.max(0, r.g)), 1);
-    if (hitWrap && hitSvg) {
+    const maxRG = Math.max.apply(null, rows.map(r => Math.max(0, r.g)).concat([1]));
+    if (hitWrap && hitSvg && rows.length) {
       hitWrap.style.display = '';
       const HW = 640, HH = 195, hPadL = 36, hPadR = 8, hPadT = 48, hPadB = 24;
       const hPlotW = HW - hPadL - hPadR, hPlotH = HH - hPadT - hPadB;
@@ -2472,7 +2498,7 @@
       const runLen = new Array(rows.length).fill(1);
       for (let i = 1; i < rows.length; i++) {
         const g = Math.max(0, rows[i].g);
-        runLen[i] = (g > 0 && g <= 100) ? runLen[i - 1] + 1 : 1;
+        runLen[i] = (g <= 100) ? runLen[i - 1] + 1 : 1;
       }
       let hs = '<defs>' +
         '<linearGradient id="hbBig" x1="0" y1="0" x2="0" y2="1">' +
@@ -2519,6 +2545,8 @@
         }
       });
       hitSvg.innerHTML = hs;
+    } else if (hitWrap) {
+      hitWrap.style.display = 'none';
     }
 
     // ---- 履歴テーブル（回数・時間・スタートG・種別・獲得枚数・累計差枚） ----
