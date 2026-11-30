@@ -784,6 +784,132 @@
     color:#241a02; font-weight:900; font-size:.78rem; cursor:pointer;
   }
   .chat-input-row button:active { transform:scale(.95); }
+
+  /* ============ メイン3タブ ============ */
+  .main-tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:6px 0 10px; }
+  .mtab {
+    border:1px solid #2c2c38; border-radius:12px; cursor:pointer;
+    background:linear-gradient(180deg,#1a1b22,#0d0e13);
+    color:var(--txt); padding:9px 4px 8px; text-align:center;
+    display:flex; flex-direction:column; align-items:center; gap:1px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 2px 6px rgba(0,0,0,.4);
+  }
+  .mtab .em { font-size:1.25rem; line-height:1.1; }
+  .mtab .lb { font-size:.72rem; font-weight:900; letter-spacing:.04em; }
+  .mtab small { font-size:.52rem; color:var(--sub); font-weight:700; }
+  .mtab.on {
+    border-color:var(--gold); background:linear-gradient(180deg,#33270e,#1c1406);
+    box-shadow:0 0 14px rgba(245,197,66,.28), inset 0 1px 0 rgba(255,233,163,.15);
+  }
+  .mtab.on .lb { color:var(--gold-hi); }
+  .mtab:active { transform:scale(.96); }
+  .view[hidden] { display:none !important; }
+  #tabBar { margin-bottom:8px; }
+
+  /* ============ データカウンター（DIGI-COUNTER/ビグモ風） ============ */
+  .counter-deck {
+    background:#020306; border:1px solid #1c2a44; border-radius:12px;
+    padding:10px 10px 12px; margin-bottom:10px;
+    box-shadow: inset 0 0 26px rgba(0,0,0,.95), 0 1px 0 rgba(120,160,255,.08);
+    position:relative; overflow:hidden;
+  }
+  .counter-deck::after {
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px);
+  }
+  .counter-head {
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:.55rem; letter-spacing:.22em; color:#3f5a86; font-weight:900; margin-bottom:8px;
+  }
+  .counter-head .live-dot { color:#ff4769; text-shadow:0 0 6px #ff4769; animation:ledBlink 1.6s infinite; }
+  @keyframes ledBlink { 0%,60%{opacity:1;} 61%,100%{opacity:.25;} }
+  .meter-grid { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; position:relative; }
+  .meter {
+    background:#03040a; border:1px solid #131c31; border-radius:7px;
+    padding:6px 3px 7px; text-align:center; min-width:0;
+  }
+  .m-tag { font-size:.52rem; color:#54688f; letter-spacing:.05em; margin-bottom:3px; font-weight:800; white-space:nowrap; }
+  .led-num {
+    font-family:"Courier New", ui-monospace, Menlo, monospace;
+    font-weight:900; font-size:clamp(.85rem, 4.6vw, 1.05rem);
+    font-variant-numeric:tabular-nums; letter-spacing:.03em;
+    text-shadow:0 0 5px currentColor, 0 0 12px currentColor, 0 0 22px currentColor;
+  }
+  .led-red   { color:#ff3b47; }
+  .led-green { color:#2bff9e; }
+  .led-gold  { color:#ffd166; }
+  .led-cyan  { color:#3ae2ff; }
+  .led-white { color:#e8f4ff; text-shadow:0 0 5px #bcd8ff, 0 0 14px #7fa8e8, 0 0 24px #4a76c8; }
+  .led-pos   { color:#2bff9e; }
+  .led-neg   { color:#ff5470; }
+  .meter-hero { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; position:relative; }
+  .hero-cell {
+    background:#03040a; border:1px solid #16233c; border-radius:9px;
+    padding:8px 6px 9px; text-align:center;
+    box-shadow:inset 0 0 16px rgba(0,0,0,.8);
+  }
+  .hero-cell .m-tag { font-size:.55rem; }
+  .led-xl { font-size:clamp(1.25rem, 6.8vw, 1.7rem) !important; }
+  .meter-grid.sub { margin-top:8px; }
+  .meter.sm { padding:5px 2px 6px; }
+  .meter.sm .led-num { font-size:clamp(.72rem, 3.8vw, .9rem); }
+
+  /* ダブルグラフ（PC幅で2カラム） */
+  .graph-dual { display:grid; grid-template-columns:1fr; gap:8px; }
+  @media (min-width:640px) { .graph-dual { grid-template-columns:1fr 1fr; } }
+  .graph-dual .slump-stats { grid-column:1 / -1; }
+
+  /* 当選記録クイックボタン3列 */
+  .bonus-add-grid.three { grid-template-columns:1fr 1fr .72fr; }
+  .bonus-add-grid .btn-undo { background:#2c3350; color:#aebcf0; }
+
+  /* ============ 過去データ・履歴 ============ */
+  .past-detail {
+    background:#0c0d12; border:1px solid #2c2c38; border-radius:10px;
+    padding:10px; margin-top:8px;
+  }
+  .past-detail .p-title { font-size:.7rem; font-weight:900; color:var(--gold-hi); margin-bottom:6px; }
+  .past-metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:8px; }
+  .past-metrics .pm {
+    background:#05070c; border:1px solid #1b3052; border-radius:7px;
+    padding:6px 4px; text-align:center;
+  }
+  .past-metrics .pm .n { font-size:.52rem; color:#7c93b8; letter-spacing:.06em; }
+  .past-metrics .pm .v { font-size:.9rem; font-weight:900; color:#dff0ff; font-variant-numeric:tabular-nums; }
+  .past-spark { width:100%; height:auto; display:block; background:#040710; border:1px solid #1b3052; border-radius:8px; }
+  .past-empty { text-align:center; font-size:.68rem; color:#5a5a64; padding:14px 0; }
+  .past-cmp { margin-top:8px; }
+  .cmp-table { width:100%; border-collapse:collapse; font-size:.62rem; font-variant-numeric:tabular-nums; }
+  .cmp-table th, .cmp-table td { padding:5px 3px; text-align:center; border-bottom:1px solid rgba(30,45,75,.5); white-space:nowrap; }
+  .cmp-table th { color:#7c93b8; font-size:.54rem; letter-spacing:.06em; }
+  .cmp-table td.today { color:var(--neon); font-weight:800; }
+  .past-list { margin-top:8px; display:flex; flex-direction:column; gap:6px; max-height:280px; overflow-y:auto; }
+  .past-item {
+    background:#0c0d12; border:1px solid #2c2c38; border-radius:9px;
+    padding:7px 9px; font-size:.68rem; font-variant-numeric:tabular-nums;
+    display:flex; justify-content:space-between; align-items:center; gap:8px;
+  }
+  .past-item .pi-main { min-width:0; }
+  .past-item .pi-date { color:var(--gold-hi); font-weight:900; }
+  .past-item .pi-sub { color:var(--sub); font-size:.6rem; margin-top:2px; }
+  .past-item button {
+    flex:0 0 auto; padding:4px 9px; font-size:.6rem; font-weight:800;
+    border:none; border-radius:6px; cursor:pointer; background:#3a2030; color:#ff9eb0;
+  }
+
+  /* ============ PC幅（≥760px）で筐体を横広に ============ */
+  @media (min-width:760px) {
+    .cabinet { max-width:920px; border-radius:28px; }
+    .cabinet::before, .cabinet::after { width:18px; }
+    .prob-grid { grid-template-columns:repeat(6, minmax(0,1fr)); }
+    .count-grid { grid-template-columns:repeat(3, minmax(0,1fr)); }
+    .lamp-grid { grid-template-columns:repeat(6, minmax(0,1fr)); }
+    .lamp-grid.five { grid-template-columns:repeat(5, minmax(0,1fr)); }
+    .suika-grid { grid-template-columns:repeat(3, minmax(0,1fr)); }
+    .lend-chips { flex-wrap:wrap; }
+    .excl-grid { flex-wrap:wrap; }
+    .past-metrics { grid-template-columns:repeat(6,1fr); }
+  }
 </style>
 </head>
 <body>
@@ -845,6 +971,105 @@
     <div class="lamp-strip" id="lampStrip"></div>
   </div>
 
+  <!-- ===== メイン3タブ ===== -->
+  <div class="main-tabs" id="mainTabBar">
+    <button class="mtab on" data-view="counter"><span class="em">📊</span><span class="lb">現状</span><small>データカウンター</small></button>
+    <button class="mtab" data-view="judge"><span class="em">🎛</span><span class="lb">設定判別</span><small>入力・解析</small></button>
+    <button class="mtab" data-view="history"><span class="em">📅</span><span class="lb">履歴</span><small>過去データ</small></button>
+  </div>
+
+  <!-- データ対象タブ（自分/前任者/合算・全ビュー共通） -->
+  <div class="tab-bar" id="tabBar">
+    <button class="tab on" data-tab="self">自分</button>
+    <button class="tab" data-tab="prev">前任者</button>
+    <button class="tab" data-tab="both">合算</button>
+  </div>
+
+  <!-- ===== VIEW1: 現状（データカウンター） ===== -->
+  <section class="view" id="view-counter">
+    <div class="counter-deck">
+      <div class="counter-head"><span>◤ DIGI-COUNTER</span><span class="live-dot">● LIVE</span></div>
+      <div class="meter-grid">
+        <div class="meter"><div class="m-tag">BIG</div><div class="led-num led-red" id="ctrBig">0</div></div>
+        <div class="meter"><div class="m-tag">REG</div><div class="led-num led-green" id="ctrReg">0</div></div>
+        <div class="meter"><div class="m-tag">ボーナス合算</div><div class="led-num led-gold" id="ctrBonus">—</div></div>
+        <div class="meter"><div class="m-tag">総回転数</div><div class="led-num led-white" id="ctrTotal">0</div></div>
+      </div>
+      <div class="meter-hero">
+        <div class="hero-cell"><div class="m-tag">現在スタート（ハマリG）</div><div class="led-num led-cyan led-xl" id="ctrStart">—</div></div>
+        <div class="hero-cell"><div class="m-tag">現在差枚数</div><div class="led-num led-white led-xl" id="ctrDiff">—</div></div>
+      </div>
+      <div class="meter-grid sub">
+        <div class="meter sm"><div class="m-tag">最大持ちメダル</div><div class="led-num led-white" id="ctrMedals">—</div></div>
+        <div class="meter sm"><div class="m-tag">実戦機械割</div><div class="led-num led-gold" id="ctrRate">—</div></div>
+        <div class="meter sm"><div class="m-tag">最高連チャン</div><div class="led-num led-green" id="ctrRen">—</div></div>
+      </div>
+    </div>
+
+    <div class="bottom-panel">
+      <div class="panel-title">— HALL DATA COUNTER —</div>
+
+      <div class="lamp-sec-title">当選記録</div>
+      <div class="bonus-panel">
+        <div class="bonus-row">
+          <span class="fname">BIG獲得枚数</span>
+          <input type="number" id="payBig" inputmode="numeric" min="0" value="312">
+        </div>
+        <div class="bonus-row">
+          <span class="fname">REG獲得枚数</span>
+          <input type="number" id="payReg" inputmode="numeric" min="0" value="130">
+        </div>
+        <div class="bonus-row">
+          <span class="fname">当選時G数</span>
+          <input type="number" id="bonusG" inputmode="numeric" min="0" placeholder="空欄=現在G自動／累計G・カウンター絶対Gも可">
+        </div>
+        <div class="bonus-add-grid three">
+          <button id="bonusAddBig" style="background:linear-gradient(180deg,#ff5470,#c8161e);color:#fff;">🔴 BIG 当選記録</button>
+          <button id="bonusAddReg" style="background:linear-gradient(180deg,#35e0c8,#1d8f8a);color:#04121a;">🔵 REG 当選記録</button>
+          <button id="bonusUndo" class="btn-undo">⏪ -1取消</button>
+        </div>
+      </div>
+
+      <div class="lamp-sec-title">📈 差枚推移グラフ（0枚基準・最高差枚ハイライト）</div>
+      <div class="slump-stats">
+        <div class="slump-stat s-hi"><div class="s-name">最高差枚</div><div class="s-val" id="slumpHi">—</div></div>
+        <div class="slump-stat s-lo"><div class="s-name">最低差枚</div><div class="s-val" id="slumpLo">—</div></div>
+        <div class="slump-stat s-cur"><div class="s-name">現在差枚</div><div class="s-val" id="slumpCur">—</div></div>
+      </div>
+      <div class="graph-dual">
+        <div>
+          <svg class="slump-svg" id="slumpSvg" viewBox="0 0 640 240"></svg>
+        </div>
+        <div class="hitbar-wrap" id="hitbarWrap" style="display:none;">
+          <div class="hitbar-head">
+            <span>📊 当選履歴グラフ（100G目盛・縦棒）</span>
+            <span class="hitbar-legend">
+              <span><i style="background:#ff4769;"></i>BIG</span>
+              <span><i style="background:#35e0c8;"></i>REG</span>
+              <span><i style="background:transparent;border:1px solid #ffd166;"></i>🔥連チャン</span>
+            </span>
+          </div>
+          <svg class="hitbar-svg" id="hitbarSvg" viewBox="0 0 640 195"></svg>
+        </div>
+      </div>
+
+      <div class="lamp-sec-title halft">📋 当選履歴リスト</div>
+      <div class="bonus-table-wrap">
+        <table class="bonus-table">
+          <thead>
+            <tr><th>回数</th><th>時間</th><th>スタートG</th><th>種別</th><th>獲得枚数</th><th>累計差枚</th><th>操作</th></tr>
+          </thead>
+          <tbody id="bonusList"></tbody>
+        </table>
+      </div>
+      <div class="bonus-ops">
+        <button id="bonusClear">履歴を全削除</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VIEW2: 設定判別・入力 ===== -->
+  <section class="view" id="view-judge" hidden>
   <!-- ===== リール窓＝液晶モニター ===== -->
   <div class="mid-deck">
     <div class="reel-frame">
@@ -872,24 +1097,13 @@
 
   <!-- ===== 下部操作パネル ===== -->
   <div class="bottom-panel">
-    <div class="panel-title">— CONTROL PANEL —</div>
-
-    <div class="guide-actions">
-      <button class="g-btn manual" id="manualBtn">📖 使い方マニュアル</button>
-      <button class="g-btn ai" id="aiBtn">🤖 AIに今の台を相談</button>
-    </div>
+    <div class="panel-title">— SETTING ANALYZER —</div>
 
     <div class="lamp-sec-title">営業モード（事前確率）</div>
     <div class="tab-bar" id="bizBar">
       <button class="tab on" data-biz="normal">通常営業</button>
       <button class="tab" data-biz="event">特日・イベ日</button>
       <button class="tab" data-biz="flat">均等フラット</button>
-    </div>
-
-    <div class="tab-bar" id="tabBar">
-      <button class="tab on" data-tab="self">自分</button>
-      <button class="tab" data-tab="prev">前任者</button>
-      <button class="tab" data-tab="both">合算</button>
     </div>
 
     <div class="tab-bar" id="startModeBar">
@@ -1015,57 +1229,30 @@
     <div class="excl-grid" style="margin-top:6px;">
       <button class="excl-chip on" id="autoExChip">自動除外: ON（REG虹/色で自動除外）</button>
     </div>
+  </div>
+  </section>
 
-    <div class="lamp-sec-title">📝 ボーナス履歴＆スランプグラフ</div>
-    <div class="bonus-panel">
-      <div class="bonus-row">
-        <span class="fname">BIG獲得枚数</span>
-        <input type="number" id="payBig" inputmode="numeric" min="0" value="312">
-      </div>
-      <div class="bonus-row">
-        <span class="fname">REG獲得枚数</span>
-        <input type="number" id="payReg" inputmode="numeric" min="0" value="130">
-      </div>
-      <div class="bonus-row">
-        <span class="fname">当選時G数</span>
-        <input type="number" id="bonusG" inputmode="numeric" min="0" placeholder="空欄=現在G自動／累計G・カウンター絶対Gも可">
-      </div>
-      <div class="bonus-add-grid">
-        <button id="bonusAddBig" style="background:linear-gradient(180deg,#ff5470,#c8161e);color:#fff;">🔴 BIG 当選記録</button>
-        <button id="bonusAddReg" style="background:linear-gradient(180deg,#35e0c8,#1d8f8a);color:#04121a;">🔵 REG 当選記録</button>
-      </div>
-      <div class="lamp-sec-title" style="margin:8px 0 6px;">📈 差枚推移グラフ（0枚基準・最高差枚ハイライト）</div>
-      <div class="slump-stats">
-        <div class="slump-stat s-hi"><div class="s-name">最高差枚</div><div class="s-val" id="slumpHi">—</div></div>
-        <div class="slump-stat s-lo"><div class="s-name">最低差枚</div><div class="s-val" id="slumpLo">—</div></div>
-        <div class="slump-stat s-cur"><div class="s-name">現在差枚</div><div class="s-val" id="slumpCur">—</div></div>
-      </div>
-      <svg class="slump-svg" id="slumpSvg" viewBox="0 0 640 240"></svg>
-      <div class="hitbar-wrap" id="hitbarWrap" style="display:none;">
-        <div class="hitbar-head">
-          <span>📊 当選履歴グラフ（100G目盛・縦棒）</span>
-          <span class="hitbar-legend">
-            <span><i style="background:#ff4769;"></i>BIG</span>
-            <span><i style="background:#35e0c8;"></i>REG</span>
-            <span><i style="background:transparent;border:1px solid #ffd166;"></i>🔥連チャン</span>
-          </span>
-        </div>
-        <svg class="hitbar-svg" id="hitbarSvg" viewBox="0 0 640 195"></svg>
-      </div>
-      <div class="lamp-sec-title halft">📋 当選履歴リスト</div>
-      <div class="bonus-table-wrap">
-        <table class="bonus-table">
-          <thead>
-            <tr><th>回数</th><th>時間</th><th>スタートG</th><th>種別</th><th>獲得枚数</th><th>累計差枚</th><th>操作</th></tr>
-          </thead>
-          <tbody id="bonusList"></tbody>
-        </table>
-      </div>
-      <div class="bonus-ops">
-        <button id="bonusUndo">⏪ 直前の1件を取消（-1）</button>
-        <button id="bonusClear">履歴を全削除</button>
-      </div>
+  <!-- ===== VIEW3: 過去データ・履歴 ===== -->
+  <section class="view" id="view-history" hidden>
+  <div class="bottom-panel">
+    <div class="panel-title">— HISTORY &amp; DATA —</div>
+
+    <div class="guide-actions">
+      <button class="g-btn manual" id="manualBtn">📖 使い方マニュアル</button>
+      <button class="g-btn ai" id="aiBtn">🤖 AIに今の台を相談</button>
     </div>
+
+    <div class="lamp-sec-title">📅 過去データ比較</div>
+    <div class="tab-bar" id="pastDayBar">
+      <button class="tab on" data-day="0">本日</button>
+      <button class="tab" data-day="1">前日</button>
+      <button class="tab" data-day="2">前々日</button>
+    </div>
+    <button class="btn-apply" id="pastSave">💾 本日のデータを過去データとして保存</button>
+    <div class="past-detail" id="pastDetail"></div>
+    <div class="past-cmp" id="pastCmp"></div>
+    <div class="lamp-sec-title halft">保存済み過去データ</div>
+    <div class="past-list" id="pastList"></div>
 
     <div class="lamp-sec-title">本日の実戦履歴</div>
     <div class="field-row">
@@ -1081,9 +1268,17 @@
       <button class="btn-apply" id="histView" style="flex:1;background:linear-gradient(180deg,#5a4a8a,#3a2a5c);">履歴一覧</button>
     </div>
 
+    <div class="lamp-sec-title">データ入出力（JSON）</div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn-apply" id="exportJsonBtn" style="flex:1;">⬇️ JSON書き出し</button>
+      <button class="btn-apply" id="importJsonBtn" style="flex:1;background:linear-gradient(180deg,#5a4a8a,#3a2a5c);">⬆️ JSON復元</button>
+      <input type="file" id="importFile" accept="application/json,.json" style="display:none;">
+    </div>
+
     <button class="btn-reset" id="resetBtn">リセット</button>
     <div class="saved-note" id="savedNote">入力は自動保存されます</div>
   </div>
+  </section>
 </div>
 </div>
 
@@ -1199,6 +1394,9 @@
     bellPayout: '6',    // ベル単価（枚/回）
     bizMode: 'normal',  // 営業モード: normal / event / flat
     startMode: 'asa',   // 開始モード: asa=朝イチ0G / toto=途中台から
+    mainView: 'counter',// メインタブ: counter/judge/history
+    pastDay: 0,         // 過去データ比較タブ: 0=本日/1=前日/2=前々日
+    pastLogs: [],       // 過去データスナップショット [{key,label,ts,...}]
     histTable: '',      // 台番号（履歴用）
     histMemo: '',       // メモ（履歴用）
     autoExEnabled: true,// REG終了時ランプによる自動除外のON/OFF
@@ -1399,20 +1597,7 @@
   if (isLocalAdmin) $('adminBar').style.display = 'flex';
   $('backupBtn').addEventListener('click', () => {
     try {
-      const payload = {
-        app: 'ニューキングハナハナV-30 設定判別',
-        exportedAt: new Date().toISOString(),
-        state: state,
-        history: getHistory()
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'hanahana-backup-' + new Date().toISOString().slice(0, 10) + '.json';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(a.href);
+      exportStateJson();
       sfxChime(false);
     } catch (e) { alert('バックアップの作成に失敗しました: ' + e.message); }
   });
@@ -1718,6 +1903,26 @@
     });
   });
 
+  // ---------- メイン3タブ切替（現状 / 設定判別 / 履歴） ----------
+  function applyMainView() {
+    const v = state.mainView || 'counter';
+    document.querySelectorAll('#mainTabBar .mtab').forEach(b =>
+      b.classList.toggle('on', b.dataset.view === v));
+    ['counter', 'judge', 'history'].forEach(name => {
+      $('view-' + name).hidden = (name !== v);
+    });
+    if (v === 'history') renderPast();
+  }
+  document.querySelectorAll('#mainTabBar .mtab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (state.mainView === btn.dataset.view) return;
+      state.mainView = btn.dataset.view;
+      applyMainView();
+      sfxTap(true);
+      update();
+    });
+  });
+
   // ---------- 打ち始めモード切替（朝イチ0G / 途中台から） ----------
   document.querySelectorAll('#startModeBar .tab').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -2000,15 +2205,16 @@
   // 累積G・累積差枚を計算（差枚 = 累計獲得枚数 − 自分の消化G×消費レート）
   function bonusCumRows() {
     const positions = bonusPositions();
-    let prevPos = bonusBaseAbs(), gCum = 0, payCum = 0;
+    let prevPos = bonusBaseAbs(), gCum = 0, payCum = 0, run = 0;
     return state.bonusLog.map((r, i) => {
       const pos = positions[i];
       const g = Math.max(0, pos - prevPos);
       prevPos = pos;
       gCum += g;
       payCum += Math.max(0, numOf(r.payout));
+      run = (g > 0 && g <= 100) ? run + 1 : 1; // 100G以内連続当選の連鎖長
       const diff = payCum - bonusConsume(gCum);
-      return { rec: r, idx: i + 1, g, gCum, diff };
+      return { rec: r, idx: i + 1, g, gCum, diff, run };
     });
   }
   function recordBonus(type) {
@@ -2473,8 +2679,249 @@
     updateDiffResult();
     syncTopLamps();
     renderBonus();
+    renderCounter();
     save();
   }
+
+  // ---------- 📊 現状ビュー：データカウンターLED描画 ----------
+  function renderCounter() {
+    const d = activeData();
+    const rows = bonusCumRows();
+    const bigN = d.big, regN = d.reg, all = bigN + regN;
+    $('ctrBig').textContent = bigN.toLocaleString();
+    $('ctrReg').textContent = regN.toLocaleString();
+    const fAll = observedFreq(d.totalG, all);
+    $('ctrBonus').textContent = fAll ? '1/' + Math.round(fAll) : '—';
+    $('ctrTotal').textContent = d.totalG.toLocaleString();
+
+    // 現在スタート（ハマリG）= 総G − 最終当選の累計G
+    const lastGCum = rows.length ? rows[rows.length - 1].gCum : 0;
+    $('ctrStart').textContent = (rows.length || all === 0)
+      ? Math.max(0, d.totalG - lastGCum).toLocaleString() : '—';
+
+    // 現在差枚数（ボーナス履歴優先、なければ差枚入力値）
+    const lastDiff = rows.length ? rows[rows.length - 1].diff : effectiveDiff();
+    const diffEl = $('ctrDiff');
+    diffEl.textContent = (lastDiff >= 0 ? '+' : '') + lastDiff.toLocaleString() + '枚';
+    diffEl.classList.toggle('led-pos', lastDiff >= 0);
+    diffEl.classList.toggle('led-neg', lastDiff < 0);
+
+    // 最大持ちメダル（投資・持ちメダルモードの持ちメダル入力値）
+    $('ctrMedals').textContent = state.medals !== '' && state.medals != null
+      ? numOf(state.medals).toLocaleString() : '—';
+
+    // 実戦機械割（payoutLineと同じ算出）
+    const investN = investMedalsCount();
+    const diffN = effectiveDiff();
+    const hasDiffInput = (state.diffMode === 'invest' && (state.investYen !== '' || state.medals !== ''))
+                      || (state.diffMode === 'direct' && state.diffCount !== '');
+    const totalBet = (state.diffMode === 'direct' && numOf(state.inputMedals) > 0)
+      ? numOf(state.inputMedals)
+      : (d.totalG > 0 && hasDiffInput ? d.totalG * 3 : investN);
+    const rate = (totalBet > 0 && (hasDiffInput || investN > 0)) ? (totalBet + diffN) / totalBet * 100 : null;
+    $('ctrRate').textContent = rate != null ? rate.toFixed(1) + '%' : '—';
+
+    // 最高連チャン数（100G以内連続当選の最大連鎖）
+    const maxRun = rows.length ? Math.max.apply(null, rows.map(r => r.run || 1)) : 0;
+    $('ctrRen').textContent = maxRun >= 2 ? '🔥' + maxRun + '連' : '—';
+  }
+
+  // ---------- 📅 過去データ比較 ----------
+  function pastDateKey(off) {
+    const t = new Date(); t.setDate(t.getDate() - (off || 0));
+    return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+  }
+  // 過去スナップショットのbonusLogから差枚系列を再構成（本体ロジックと同じ0枚基準・消費レート）
+  function pastSlumpSeries(log, baseAbs) {
+    let prevPos = numOf(baseAbs) || 0, gCum = 0, payCum = 0;
+    const pts = [{ g: 0, diff: 0 }];
+    (log || []).forEach(r => {
+      const pos = (r.pos != null) ? numOf(r.pos) : prevPos + Math.max(0, numOf(r.g));
+      const g = Math.max(0, pos - prevPos);
+      prevPos = pos;
+      gCum += g;
+      payCum += Math.max(0, numOf(r.payout));
+      pts.push({ g: gCum, diff: payCum - bonusConsume(gCum) });
+    });
+    return pts;
+  }
+  function snapshotCurrent() {
+    const d = activeData();
+    const excluded = HanahanaCalc.SETTING_ORDER.filter(k => state.excluded[k]);
+    const { probabilities } = HanahanaCalc.calculateHanahanaProbabilities(
+      { totalG: d.totalG, big: d.big, reg: d.reg, bell: d.bell, lamps: state.lamps },
+      { excluded, bizMode: state.bizMode, autoEx: state.autoExEnabled });
+    let topKey = HanahanaCalc.SETTING_ORDER[0], topP = 0;
+    HanahanaCalc.SETTING_ORDER.forEach(k => {
+      if ((probabilities[k] || 0) > topP) { topP = probabilities[k] || 0; topKey = k; }
+    });
+    const investN = investMedalsCount();
+    const diffN = effectiveDiff();
+    const hasDiffInput = (state.diffMode === 'invest' && (state.investYen !== '' || state.medals !== ''))
+                      || (state.diffMode === 'direct' && state.diffCount !== '');
+    const totalBet = (state.diffMode === 'direct' && numOf(state.inputMedals) > 0)
+      ? numOf(state.inputMedals)
+      : (d.totalG > 0 && hasDiffInput ? d.totalG * 3 : investN);
+    const rate = (totalBet > 0 && (hasDiffInput || investN > 0)) ? (totalBet + diffN) / totalBet * 100 : null;
+    const key = pastDateKey(0);
+    return {
+      key, label: key, ts: Date.now(),
+      totalG: d.totalG, big: d.big, reg: d.reg, bell: d.bell == null ? null : d.bell,
+      diff: diffN, rate, topName: HanahanaCalc.HANAHANA_SETTINGS[topKey].name, topPct: topP * 100,
+      baseAbs: bonusBaseAbs(),
+      bonusLog: JSON.parse(JSON.stringify(state.bonusLog))
+    };
+  }
+  function signedN(v) { return (v >= 0 ? '+' : '') + numOf(v).toLocaleString(); }
+  function renderPast() {
+    const detail = $('pastDetail'), cmp = $('pastCmp'), list = $('pastList');
+    document.querySelectorAll('#pastDayBar .tab').forEach(b =>
+      b.classList.toggle('on', parseInt(b.dataset.day, 10) === state.pastDay));
+    const dayName = ['本日', '前日', '前々日'][state.pastDay] || '本日';
+    const key = pastDateKey(state.pastDay);
+    const logs = state.pastLogs || [];
+    const rec = logs.find(r => r.key === key);
+
+    // 選択日のスナップショット詳細＋ミニスランプ
+    if (!rec) {
+      detail.innerHTML = '<div class="p-title">' + dayName + '（' + key + '）</div>' +
+        '<div class="past-empty">保存データはありません。「💾 本日のデータを過去データとして保存」で記録できます</div>';
+    } else {
+      const pts = pastSlumpSeries(rec.bonusLog, rec.baseAbs);
+      const maxG = Math.max(1, ...pts.map(p => p.g));
+      const diffs = pts.map(p => p.diff);
+      const hi = Math.max(0, ...diffs), lo = Math.min(0, ...diffs);
+      const W = 600, H = 104, padL = 10, padR = 10, padT = 12, padB = 14;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const pad = (hi - lo) * 0.15 + 1;
+      const tHi = hi + pad, tLo = lo - pad;
+      const xOf = g => padL + (g / maxG) * plotW;
+      const yOf = v => padT + (tHi - v) / (tHi - tLo) * plotH;
+      const yZero = yOf(0);
+      let path = '';
+      pts.forEach((p, i) => { path += (i ? 'L' : 'M') + xOf(p.g).toFixed(1) + ',' + yOf(p.diff).toFixed(1); });
+      const stroke = (pts[pts.length - 1] || {}).diff >= 0 ? '#ffd166' : '#ff5470';
+      detail.innerHTML =
+        '<div class="p-title">' + dayName + '（' + key + '）保存データ</div>' +
+        '<div class="past-metrics">' +
+          '<div class="pm"><div class="n">総G</div><div class="v">' + numOf(rec.totalG).toLocaleString() + '</div></div>' +
+          '<div class="pm"><div class="n">BIG</div><div class="v">' + numOf(rec.big) + '</div></div>' +
+          '<div class="pm"><div class="n">REG</div><div class="v">' + numOf(rec.reg) + '</div></div>' +
+          '<div class="pm"><div class="n">差枚</div><div class="v" style="color:' + (rec.diff >= 0 ? 'var(--neon)' : '#ff8a95') + '">' + signedN(rec.diff) + '</div></div>' +
+          '<div class="pm"><div class="n">機械割</div><div class="v">' + (rec.rate != null ? rec.rate.toFixed(1) + '%' : '—') + '</div></div>' +
+          '<div class="pm"><div class="n">最有力</div><div class="v">' + escHtml(rec.topName || '—') + '</div></div>' +
+        '</div>' +
+        '<svg class="past-spark" viewBox="0 0 ' + W + ' ' + H + '">' +
+          '<line x1="' + padL + '" y1="' + yZero.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yZero.toFixed(1) + '" stroke="#5f7ba6" stroke-width="1" stroke-dasharray="5 4"/>' +
+          '<path d="' + path + '" fill="none" stroke="' + stroke + '" stroke-width="2" stroke-linejoin="round"/>' +
+        '</svg>';
+    }
+
+    // 今日 vs 選択日の合算比較
+    const d = activeData();
+    const rows = bonusCumRows();
+    const liveDiff = rows.length ? rows[rows.length - 1].diff : effectiveDiff();
+    const liveLastGCum = rows.length ? rows[rows.length - 1].gCum : 0;
+    const investN = investMedalsCount();
+    const diffN = effectiveDiff();
+    const hasDiffInput = (state.diffMode === 'invest' && (state.investYen !== '' || state.medals !== ''))
+                      || (state.diffMode === 'direct' && state.diffCount !== '');
+    const totalBet = (state.diffMode === 'direct' && numOf(state.inputMedals) > 0)
+      ? numOf(state.inputMedals) : (d.totalG > 0 && hasDiffInput ? d.totalG * 3 : investN);
+    const liveRate = (totalBet > 0 && (hasDiffInput || investN > 0)) ? (totalBet + diffN) / totalBet * 100 : null;
+    let liveTop = '—', liveTopP = 0;
+    const excluded = HanahanaCalc.SETTING_ORDER.filter(k => state.excluded[k]);
+    const { probabilities } = HanahanaCalc.calculateHanahanaProbabilities(
+      { totalG: d.totalG, big: d.big, reg: d.reg, bell: d.bell, lamps: state.lamps },
+      { excluded, bizMode: state.bizMode, autoEx: state.autoExEnabled });
+    HanahanaCalc.SETTING_ORDER.forEach(k => {
+      if ((probabilities[k] || 0) > liveTopP) { liveTopP = probabilities[k] || 0; liveTop = HanahanaCalc.HANAHANA_SETTINGS[k].name; }
+    });
+    const cell = (v, today) => '<td class="' + (today ? 'today' : '') + '">' + v + '</td>';
+    cmp.innerHTML =
+      '<div class="cmp-table-wrap"><table class="cmp-table"><thead><tr><th></th><th>今日（現在）</th><th>' + escHtml(dayName) + '</th></tr></thead><tbody>' +
+      '<tr><td>総G</td>' + cell(d.totalG.toLocaleString(), true) + cell(rec ? numOf(rec.totalG).toLocaleString() : '—', false) + '</tr>' +
+      '<tr><td>BIG</td>' + cell(d.big, true) + cell(rec ? numOf(rec.big) : '—', false) + '</tr>' +
+      '<tr><td>REG</td>' + cell(d.reg, true) + cell(rec ? numOf(rec.reg) : '—', false) + '</tr>' +
+      '<tr><td>ハマリG</td>' + cell(rows.length || d.big + d.reg === 0 ? (d.totalG - liveLastGCum).toLocaleString() : '—', true) + cell('—', false) + '</tr>' +
+      '<tr><td>差枚</td>' + cell(signedN(liveDiff) + '枚', true) + cell(rec ? signedN(rec.diff) + '枚' : '—', false) + '</tr>' +
+      '<tr><td>機械割</td>' + cell(liveRate != null ? liveRate.toFixed(1) + '%' : '—', true) + cell(rec && rec.rate != null ? rec.rate.toFixed(1) + '%' : '—', false) + '</tr>' +
+      '<tr><td>最有力設定</td>' + cell(escHtml(liveTop) + ' ' + (liveTopP * 100).toFixed(0) + '%', true) + cell(rec ? escHtml(rec.topName || '—') + ' ' + (numOf(rec.topPct) || 0).toFixed(0) + '%' : '—', false) + '</tr>' +
+      '</tbody></table></div>';
+
+    // 保存済み一覧（新しい順）
+    const sorted = logs.slice().sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    list.innerHTML = sorted.length ? sorted.map((r, i) => {
+      const oi = logs.indexOf(r);
+      return '<div class="past-item"><div class="pi-main">' +
+        '<span class="pi-date">' + escHtml(r.label || r.key) + '</span>' +
+        '<div class="pi-sub">総G ' + numOf(r.totalG).toLocaleString() + ' ／ BIG ' + numOf(r.big) + ' ／ REG ' + numOf(r.reg) +
+        ' ／ 差枚 ' + signedN(r.diff) + '枚 ／ ' + escHtml(r.topName || '—') + '</div>' +
+        '</div><button data-pdel="' + oi + '">削除</button></div>';
+    }).join('') : '<div class="past-empty">保存済みの過去データはありません</div>';
+    list.querySelectorAll('[data-pdel]').forEach(b => {
+      b.addEventListener('click', () => {
+        state.pastLogs.splice(parseInt(b.dataset.pdel, 10), 1);
+        sfxTap(true);
+        renderPast();
+        update();
+      });
+    });
+  }
+  document.querySelectorAll('#pastDayBar .tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.pastDay = parseInt(btn.dataset.day, 10) || 0;
+      renderPast();
+      sfxTap(true);
+    });
+  });
+  $('pastSave').addEventListener('click', () => {
+    const rec = snapshotCurrent();
+    if (!state.pastLogs) state.pastLogs = [];
+    const i = state.pastLogs.findIndex(r => r.key === rec.key);
+    if (i >= 0) state.pastLogs[i] = rec; else state.pastLogs.push(rec);
+    sfxChime(false);
+    renderPast();
+    update();
+  });
+
+  // ---------- JSON書き出し / 復元 ----------
+  function exportStateJson() {
+    const payload = {
+      app: 'ニューキングハナハナV-30 設定判別',
+      exportedAt: new Date().toISOString(),
+      state: state,
+      history: getHistory()
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'hanahana-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(a.href);
+  }
+  $('exportJsonBtn').addEventListener('click', () => { exportStateJson(); sfxChime(false); });
+  $('importJsonBtn').addEventListener('click', () => $('importFile').click());
+  $('importFile').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try {
+        const j = JSON.parse(rd.result);
+        const s = (j && j.state) ? j.state : j;
+        if (!s || typeof s !== 'object' || !s.tabs) { alert('復元データの形式が不正です'); return; }
+        if (!confirm('保存済みJSONで現在のデータを上書き復元します。よろしいですか？')) return;
+        Object.keys(state).forEach(k => { if (s[k] !== undefined) state[k] = s[k]; });
+        save();
+        location.reload();
+      } catch (err) { alert('JSONの読み込みに失敗しました: ' + err.message); }
+    };
+    rd.readAsText(f);
+  });
 
   // ---------- 永続化 ----------
   function save() {
@@ -2500,6 +2947,9 @@
         });
       }
       if (d.bizMode) state.bizMode = d.bizMode;
+      if (d.mainView === 'counter' || d.mainView === 'judge' || d.mainView === 'history') state.mainView = d.mainView;
+      if (d.pastDay === 0 || d.pastDay === 1 || d.pastDay === 2) state.pastDay = d.pastDay;
+      if (Array.isArray(d.pastLogs)) state.pastLogs = d.pastLogs;
       if (d.startMode === 'asa' || d.startMode === 'toto') state.startMode = d.startMode;
       else {
         // 旧データ: 打ち始めGが入っていれば途中モードと推定
@@ -2864,6 +3314,7 @@
   document.querySelectorAll('#lendChips .excl-chip').forEach(b =>
     b.classList.toggle('on', state.lendCustom === '' && parseInt(b.dataset.lend, 10) === state.lendMode));
   applyStartMode();
+  applyMainView();
   refreshMuteBtn();
   update();
 })();
