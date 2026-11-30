@@ -141,9 +141,6 @@
     .lamp-btn { padding: 8px 5px 7px; font-size: .66rem; }
     .lamp-btn .lb-step button { padding: 7px 0; font-size: .82rem; }
     .suika-box .mini button { padding: 10px 0; }
-    .led-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .led-tag { font-size: .48rem; }
-    .led-num { font-size: clamp(.72rem, 3.6vw, .9rem); }
     .bonus-table { font-size: .56rem; }
     .bonus-table th, .bonus-table td { padding: 5px 2px; }
     .hitbar-head { font-size: .52rem; }
@@ -411,40 +408,6 @@
   .bonus-item .b-ops button.del { background:#3a2030; color:#ff9eb0; }
   .bonus-item .b-ops button.ed { background:#2c3350; color:#aebcf0; }
   .bonus-empty { text-align:center; font-size:.68rem; color:#5a5a64; padding:14px 0; }
-
-  /* ============ ホールデータカウンター風 LEDパネル ============ */
-  .hall-lcd {
-    background:#020306; border:1px solid #1c2a44; border-radius:10px;
-    padding:8px 8px 9px; margin-bottom:9px;
-    box-shadow: inset 0 0 22px rgba(0,0,0,.95), 0 1px 0 rgba(120,160,255,.08);
-  }
-  .hall-lcd-head {
-    display:flex; justify-content:space-between; align-items:center;
-    font-size:.52rem; letter-spacing:.22em; color:#3f5a86; font-weight:900; margin-bottom:6px;
-  }
-  .hall-lcd-head .dot { color:#ff4769; text-shadow:0 0 6px #ff4769; animation:ledBlink 1.6s infinite; }
-  @keyframes ledBlink { 0%,60%{opacity:1;} 61%,100%{opacity:.25;} }
-  .led-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(60px, 1fr)); gap:6px; }
-  .led-cell {
-    background:#03040a; border:1px solid #131c31; border-radius:6px;
-    padding:5px 2px 6px; text-align:center; position:relative; overflow:hidden;
-  }
-  .led-cell::after { /* 液晶スキャンライン */
-    content:''; position:absolute; inset:0; pointer-events:none;
-    background:repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, transparent 1px 3px);
-  }
-  .led-tag { font-size:.52rem; color:#54688f; letter-spacing:.06em; margin-bottom:3px; font-weight:800; white-space:nowrap; }
-  .led-num {
-    font-family:"Courier New", ui-monospace, Menlo, monospace;
-    font-weight:900; font-size:clamp(.82rem, 4.4vw, 1.02rem);
-    font-variant-numeric:tabular-nums; letter-spacing:.03em;
-    text-shadow:0 0 5px currentColor, 0 0 12px currentColor, 0 0 22px currentColor;
-  }
-  .led-red   { color:#ff3b47; }
-  .led-green { color:#2bff9e; }
-  .led-gold  { color:#ffd166; }
-  .led-cyan  { color:#3ae2ff; }
-  .led-white { color:#e8f4ff; text-shadow:0 0 5px #bcd8ff, 0 0 14px #7fa8e8, 0 0 24px #4a76c8; }
 
   /* ============ 当選履歴テーブル（データ機履歴ボタン風） ============ */
   .lamp-sec-title.halft { margin-top:10px; }
@@ -929,8 +892,12 @@
       <button class="tab" data-tab="both">合算</button>
     </div>
 
+    <div class="tab-bar" id="startModeBar">
+      <button class="tab on" data-sm="asa">🌅 朝イチ（0Gから）</button>
+      <button class="tab" data-sm="toto">🔄 途中から打ち始め</button>
+    </div>
     <div class="field-row">
-      <span class="fname">打ち始めG</span>
+      <span class="fname">打ち始めG <span class="auto-note" id="startGNote"></span></span>
       <input type="number" id="startG" inputmode="numeric" min="0" placeholder="0">
     </div>
     <div class="field-row">
@@ -1049,18 +1016,8 @@
       <button class="excl-chip on" id="autoExChip">自動除外: ON（REG虹/色で自動除外）</button>
     </div>
 
-    <div class="lamp-sec-title">🕹️ ホールデータカウンター（当選履歴＆差枚管理）</div>
+    <div class="lamp-sec-title">📝 ボーナス履歴＆スランプグラフ</div>
     <div class="bonus-panel">
-      <div class="hall-lcd">
-        <div class="hall-lcd-head"><span>◤ HALL DATA COUNTER</span><span class="dot">●</span> LIVE</div>
-        <div class="led-grid">
-          <div class="led-cell"><div class="led-tag">BIG</div><div class="led-num led-red" id="ledBig">0</div></div>
-          <div class="led-cell"><div class="led-tag">REG</div><div class="led-num led-green" id="ledReg">0</div></div>
-          <div class="led-cell"><div class="led-tag">ボーナス合算</div><div class="led-num led-gold" id="ledBonus">—</div></div>
-          <div class="led-cell"><div class="led-tag">現在スタート</div><div class="led-num led-cyan" id="ledCur">0</div></div>
-          <div class="led-cell"><div class="led-tag">累計スタート</div><div class="led-num led-white" id="ledTotal">0</div></div>
-        </div>
-      </div>
       <div class="bonus-row">
         <span class="fname">BIG獲得枚数</span>
         <input type="number" id="payBig" inputmode="numeric" min="0" value="312">
@@ -1070,8 +1027,8 @@
         <input type="number" id="payReg" inputmode="numeric" min="0" value="130">
       </div>
       <div class="bonus-row">
-        <span class="fname">当選G数</span>
-        <input type="number" id="bonusG" inputmode="numeric" min="0" placeholder="空欄=総Gから自動差分">
+        <span class="fname">当選時G数</span>
+        <input type="number" id="bonusG" inputmode="numeric" min="0" placeholder="空欄=現在G自動／累計G・カウンター絶対Gも可">
       </div>
       <div class="bonus-add-grid">
         <button id="bonusAddBig" style="background:linear-gradient(180deg,#ff5470,#c8161e);color:#fff;">🔴 BIG 当選記録</button>
@@ -1147,6 +1104,7 @@
       <h4>① 基本データの入力とベル逆算</h4>
       <ul>
         <li><b>総ゲーム数</b>：打ち始めGと現在Gを入れれば自動計算。総G欄に直接入力も可。</li>
+        <li><b>🌅朝イチ / 🔄途中から</b>：朝イチは打ち始めG=0固定。途中台は打ち始めGにデータカウンターのG数を入力すると、その時点が差枚0枚の基準になります。</li>
         <li><b>BIG / REG / ベル</b>：終了ごとに <b>＋</b> ボタンでカウント。</li>
         <li><b>差枚数モード「投資・持ちメダル」</b>：投資（千円）に <b>+1</b> ボタン、貸出枚数を <b>20S/10S/5スロ</b> から選択（カスタム自由入力も可）→ <span class="hi">投資千円 × 貸出枚数</span> が自動計算され、持ちメダルとの差が差枚数になります。</li>
         <li><b>ベル逆算</b>：差枚数から BIG=312枚・REG=130枚・リプレイ・小役払い出しを差し引き、<span class="hi">補正済みベル確率 1/〇.〇〇</span> を自動推定。「ベル回数に反映」で入力欄へ反映できます。</li>
@@ -1240,6 +1198,7 @@
     lendCustom: '',     // 貸出枚数カスタム自由入力（1,000円あたり枚数）
     bellPayout: '6',    // ベル単価（枚/回）
     bizMode: 'normal',  // 営業モード: normal / event / flat
+    startMode: 'asa',   // 開始モード: asa=朝イチ0G / toto=途中台から
     histTable: '',      // 台番号（履歴用）
     histMemo: '',       // メモ（履歴用）
     autoExEnabled: true,// REG終了時ランプによる自動除外のON/OFF
@@ -1293,11 +1252,22 @@
     t.startG = $('startG').value; t.currentG = $('currentG').value; t.totalG = $('totalG').value;
     t.big = $('num_big').value; t.reg = $('num_reg').value; t.bell = $('num_bell').value;
   }
+  // 打ち始めモード適用: asa=打ち始めGを0に固定 / toto=途中台の絶対Gを入力
+  function applyStartMode() {
+    const asa = state.startMode === 'asa';
+    document.querySelectorAll('#startModeBar .tab').forEach(b =>
+      b.classList.toggle('on', b.dataset.sm === state.startMode));
+    $('startGNote').textContent = asa ? '🔒0G固定' : '例: 2000';
+    writeFields();
+  }
   function writeFields() {
     const d = activeData();
     const both = state.activeTab === 'both';
+    const asa = state.startMode === 'asa';
     const set = (id, v, dis) => { const el = $(id); el.value = v; el.disabled = dis; };
-    set('startG', both ? '' : curTab().startG, both);
+    // 朝イチモード: 打ち始めGは0固定（表示・内部値とも）
+    if (asa && !both) curTab().startG = '0';
+    set('startG', both ? '' : (asa ? '0' : curTab().startG), both || asa);
     set('currentG', both ? '' : curTab().currentG, both);
     set('totalG', both ? '' : curTab().totalG, both);
     set('num_big', d.big, both);
@@ -1748,6 +1718,19 @@
     });
   });
 
+  // ---------- 打ち始めモード切替（朝イチ0G / 途中台から） ----------
+  document.querySelectorAll('#startModeBar .tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (state.startMode === btn.dataset.sm) return;
+      readFields();
+      state.startMode = btn.dataset.sm;
+      if (state.startMode === 'asa') curTab().startG = '0';
+      applyStartMode();
+      sfxTap(true);
+      update();
+    });
+  });
+
   // ---------- 営業モード切替 ----------
   document.querySelectorAll('#bizBar .tab').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1997,15 +1980,35 @@
   });
 
   // ---------- ボーナス履歴＆スランプグラフ ----------
-  const BONUS_BET = 3; // 差枚換算の1G投入枚数
-  // 累積G・累積差枚を計算（差枚 = 獲得枚数 - 当選G数×3枚）
+  // 差枚換算: 50枚あたり約37G消費（約1.35枚/G）※ホールデータ機の差枚管理準拠
+  const BONUS_G_PER_50 = 37;
+  const bonusConsume = gCum => Math.round(gCum * 50 / BONUS_G_PER_50);
+  // ボーナス記録の0枚基準＝打ち始めG（機械絶対G）。合算タブは基準0
+  function bonusBaseAbs() {
+    return state.activeTab === 'both' ? 0 : numOf(curTab().startG);
+  }
+  // 各記録の機械絶対G位置。pos保持の新形式はそのまま、旧形式(g=前回からのG数)はg累積で近似
+  function bonusPositions() {
+    const base = bonusBaseAbs();
+    let prev = base;
+    return state.bonusLog.map(r => {
+      const pos = (r.pos != null) ? numOf(r.pos) : prev + Math.max(0, numOf(r.g));
+      prev = pos;
+      return pos;
+    });
+  }
+  // 累積G・累積差枚を計算（差枚 = 累計獲得枚数 − 自分の消化G×消費レート）
   function bonusCumRows() {
-    let gCum = 0, diff = 0;
+    const positions = bonusPositions();
+    let prevPos = bonusBaseAbs(), gCum = 0, payCum = 0;
     return state.bonusLog.map((r, i) => {
-      const g = Math.max(0, numOf(r.g));
+      const pos = positions[i];
+      const g = Math.max(0, pos - prevPos);
+      prevPos = pos;
       gCum += g;
-      diff += Math.max(0, numOf(r.payout)) - g * BONUS_BET;
-      return { rec: r, idx: i + 1, gCum, diff };
+      payCum += Math.max(0, numOf(r.payout));
+      const diff = payCum - bonusConsume(gCum);
+      return { rec: r, idx: i + 1, g, gCum, diff };
     });
   }
   function recordBonus(type) {
@@ -2014,14 +2017,23 @@
     const def = type === 'big' ? 312 : 130;
     const payout = Math.max(0, numOf(payEl.value) || def);
     payEl.value = payout;
-    const prevGCum = state.bonusLog.reduce((s, r) => s + Math.max(0, numOf(r.g)), 0);
+    const baseAbs = bonusBaseAbs();
+    const positions = bonusPositions();
+    const lastPos = positions.length ? positions[positions.length - 1] : baseAbs;
     const gi = $('bonusG').value.trim();
-    const g = (gi !== '' && isFinite(parseInt(gi, 10)))
-      ? Math.max(0, parseInt(gi, 10))
-      : Math.max(0, d.totalG - prevGCum);
+    let pos;
+    if (gi !== '' && isFinite(parseInt(gi, 10))) {
+      const inp = Math.max(0, parseInt(gi, 10));
+      // 打ち始めGより大きい入力はデータカウンター絶対Gとみなし、そのまま絶対位置に。
+      // それ以外は自分基準の累計Gとして打ち始めGを足して絶対位置化する
+      pos = (baseAbs > 0 && inp > baseAbs) ? inp : baseAbs + inp;
+    } else {
+      pos = baseAbs + d.totalG; // 空欄=現在G（自分基準）→ 絶対位置
+    }
+    const g = Math.max(0, pos - lastPos);
     state.bonusLog.push({
       id: Date.now() + Math.floor(Math.random() * 1000),
-      type, g, payout, ts: Date.now()
+      type, g, pos, payout, ts: Date.now()
     });
     $('bonusG').value = '';
     sfxChime(type === 'big');
@@ -2033,16 +2045,6 @@
     const hitSvg = $('hitbarSvg');
     const list = $('bonusList');
     const rows = bonusCumRows();
-    // ---- ホールデータランプ（LEDパネル）----
-    const d = activeData();
-    const lastGCum = rows.length ? rows[rows.length - 1].gCum : 0;
-    const curStart = Math.max(0, d.totalG - lastGCum);
-    const fAll = observedFreq(d.totalG, d.big + d.reg);
-    $('ledBig').textContent = d.big.toLocaleString();
-    $('ledReg').textContent = d.reg.toLocaleString();
-    $('ledBonus').textContent = fAll ? '1/' + Math.round(fAll) : '—';
-    $('ledCur').textContent = curStart.toLocaleString();
-    $('ledTotal').textContent = d.totalG.toLocaleString();
     // ---- 統計 ----
     if (rows.length === 0) {
       $('slumpHi').textContent = '—'; $('slumpLo').textContent = '—'; $('slumpCur').textContent = '—';
@@ -2147,7 +2149,7 @@
       const isBig = r.rec.type === 'big';
       const fill = isBig ? '#ff4769' : '#35e0c8';
       const ring = isBig ? 'rgba(255,71,105,.35)' : 'rgba(53,224,200,.35)';
-      const label = '#' + r.idx + ' ' + numOf(r.rec.g).toLocaleString() + 'G ' + (isBig ? 'BIG' : 'REG') +
+      const label = '#' + r.idx + ' ' + r.g.toLocaleString() + 'G ' + (isBig ? 'BIG' : 'REG') +
         ' +' + numOf(r.rec.payout).toLocaleString() + '枚 / 差枚 ' + (r.diff >= 0 ? '+' : '') + r.diff.toLocaleString() + '枚';
       s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="9" fill="' + ring + '"/>';
       s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="5.5" fill="' + fill + '" stroke="#fff" stroke-width="1.5">' +
@@ -2168,7 +2170,7 @@
     svg.innerHTML = s;
 
     // ---- 当選履歴グラフ（100G目盛り付き縦棒グラフ・データ機風） ----
-    const maxRG = Math.max(...rows.map(r => Math.max(0, numOf(r.rec.g))), 1);
+    const maxRG = Math.max(...rows.map(r => Math.max(0, r.g)), 1);
     if (hitWrap && hitSvg) {
       hitWrap.style.display = '';
       const HW = 640, HH = 195, hPadL = 36, hPadR = 8, hPadT = 48, hPadB = 24;
@@ -2183,7 +2185,7 @@
       // 100G以内連続当選（ハナ連）の連鎖長を全履歴で算出
       const runLen = new Array(rows.length).fill(1);
       for (let i = 1; i < rows.length; i++) {
-        const g = Math.max(0, numOf(rows[i].rec.g));
+        const g = Math.max(0, rows[i].g);
         runLen[i] = (g > 0 && g <= 100) ? runLen[i - 1] + 1 : 1;
       }
       let hs = '<defs>' +
@@ -2204,7 +2206,7 @@
       hs += '<line x1="' + hPadL + '" y1="' + baseY + '" x2="' + (HW - hPadR) + '" y2="' + baseY + '" stroke="#283c60" stroke-width="1.5"/>';
       const labelEvery = Math.max(1, Math.ceil(shown.length / 15));
       shown.forEach((r, idx) => {
-        const g = Math.max(0, numOf(r.rec.g));
+        const g = Math.max(0, r.g);
         const bh = Math.max(4, (g / yMax) * hPlotH);
         const bx = hPadL + idx * stepW + (stepW - barW) / 2;
         const by = baseY - bh;
@@ -2235,7 +2237,7 @@
 
     // ---- 履歴テーブル（回数・時間・スタートG・種別・獲得枚数・累計差枚） ----
     list.innerHTML = rows.slice().reverse().map(r => {
-      const g = numOf(r.rec.g);
+      const g = r.g;
       const startG = Math.max(0, r.gCum - g);
       const isBig = r.rec.type === 'big';
       const dt = r.rec.ts ? new Date(r.rec.ts).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
@@ -2266,7 +2268,13 @@
         if (ng === null) return;
         const np = prompt('獲得枚数を修正', String(numOf(r.payout)));
         if (np === null) return;
-        r.g = Math.max(0, parseInt(ng, 10) || 0);
+        // pos（機械絶対G）を正として保持し、前回位置+新G数で再計算
+        const idx = state.bonusLog.findIndex(o => o.id === id);
+        const positions = bonusPositions();
+        const prevPos = idx > 0 ? positions[idx - 1] : bonusBaseAbs();
+        const newG = Math.max(0, parseInt(ng, 10) || 0);
+        r.pos = prevPos + newG;
+        r.g = newG;
         r.payout = Math.max(0, parseInt(np, 10) || 0);
         sfxTap(true);
         update();
@@ -2492,6 +2500,11 @@
         });
       }
       if (d.bizMode) state.bizMode = d.bizMode;
+      if (d.startMode === 'asa' || d.startMode === 'toto') state.startMode = d.startMode;
+      else {
+        // 旧データ: 打ち始めGが入っていれば途中モードと推定
+        state.startMode = ['self','prev'].some(t => numOf(state.tabs[t].startG) > 0) ? 'toto' : 'asa';
+      }
       if (d.diffCount !== undefined) state.diffCount = d.diffCount;
       if (d.bellPayout !== undefined) state.bellPayout = d.bellPayout;
       ['diffMode','investYen','medals','lendMode','lendCustom','histTable','histMemo','autoExEnabled','inputMedals'].forEach(k => {
@@ -2850,7 +2863,7 @@
   $('diffInvest').style.display = state.diffMode === 'invest' ? '' : 'none';
   document.querySelectorAll('#lendChips .excl-chip').forEach(b =>
     b.classList.toggle('on', state.lendCustom === '' && parseInt(b.dataset.lend, 10) === state.lendMode));
-  writeFields();
+  applyStartMode();
   refreshMuteBtn();
   update();
 })();
