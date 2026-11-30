@@ -128,8 +128,8 @@ function lgamma(x) {
 // 対数二項分布確率質量: log C(n,k) + k*log(p) + (n-k)*log(1-p)
 // 不可能な組み合わせ(k<0, k>n, p範囲外)は -Infinity
 function logBinomial(n, k, p) {
-  n = Math.floor(n); k = Math.floor(k);
-  if (!isFinite(n) || !isFinite(k) || n < 0 || k < 0 || k > n) return -Infinity;
+  n = Math.floor(n); k = Math.floor(k); p = Number(p);
+  if (!isFinite(n) || !isFinite(k) || !isFinite(p) || n < 0 || k < 0 || k > n) return -Infinity;
   if (n === 0) return k === 0 ? 0 : -Infinity;
   if (p <= 0) return k === 0 ? 0 : -Infinity;
   if (p >= 1) return k === n ? 0 : -Infinity;
@@ -176,7 +176,11 @@ function calculateHanahanaProbabilities(state, options) {
   const n = toNonNegInt(state && state.totalG);
   const rawBig = toNonNegInt(state && state.big);
   const rawReg = toNonNegInt(state && state.reg);
-  const rawBell = state && state.bell != null && state.bell !== '' ? toNonNegInt(state.bell) : null;
+  let rawBell = null;
+  if (state && state.bell != null && state.bell !== '') {
+    const bn = Number(state.bell);
+    if (isFinite(bn)) rawBell = toNonNegInt(bn);
+  }
   // 入力途中の整合性崩れ（k > n）で全設定が -Infinity になるのを防ぐためクランプ
   const big = n > 0 ? Math.min(n, rawBig) : rawBig;
   const reg = n > 0 ? Math.min(n, rawReg) : rawReg;
@@ -279,7 +283,11 @@ function calculateHanahanaProbabilities(state, options) {
       post[k] = Math.exp(logLikelihoods[k] - maxLL);
       sum += post[k];
     }
-    for (const k of allowed) post[k] /= sum;
+    if (sum > 0 && isFinite(sum)) {
+      for (const k of allowed) post[k] /= sum;
+    } else {
+      for (const k of allowed) post[k] = 1 / allowed.length;
+    }
     for (const k of SETTING_ORDER) probabilities[k] = post[k] || 0;
 
     // 信頼度スムージング: conf×事後 + (1-conf)×事前（除外設定は0のまま、許可集合で再正規化）

@@ -617,19 +617,19 @@
   .nav-hint b { color:#ffe9a3; }
 
   /* 投資入力ステッパー */
-  .invest-row { display:flex; gap:6px; align-items:center; }
-  .invest-row input { flex:1; }
+  .invest-row { flex:1; min-width:0; display:flex; gap:6px; align-items:center; }
+  .invest-row input { flex:1; min-width:0; }
   .mini-plus {
     flex:0 0 44px; padding:10px 0; border:none; border-radius:8px;
     background:linear-gradient(180deg,var(--neon),#1fae85); color:#04121a;
     font-size:1rem; font-weight:900; cursor:pointer;
   }
   .mini-plus:active { transform:scale(.92); }
-  .lend-chips { display:flex; gap:6px; flex-wrap:wrap; }
+  .lend-chips { flex:1; min-width:0; display:flex; gap:6px; flex-wrap:wrap; }
   .lend-chips .excl-chip { flex:1 1 30%; min-width:62px; font-size:.62rem; padding:7px 2px; }
-  .medal-row { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
-  .medal-row input { flex:1 1 62%; min-width:76px; }
-  .medal-row .excl-chip { flex:0 0 auto; white-space:nowrap; font-size:.6rem; padding:7px 8px; }
+  .medal-row { flex:1; min-width:0; display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .medal-row input { flex:1 1 80px; min-width:60px; }
+  .medal-row .excl-chip { flex:0 0 auto; max-width:100%; white-space:nowrap; font-size:.6rem; padding:7px 8px; }
   .medal-row input:disabled { opacity:.4; }
 
   /* 履歴モーダル */
@@ -2336,7 +2336,7 @@
     // ---- ライブ現在地ポイント（投資・持ちメダル・差枚入力と100%連動） ----
     const d = activeData();
     const lastGCum = rows.length ? rows[rows.length - 1].gCum : 0;
-    const liveG = Math.max(lastGCum, Math.max(0, d.totalG - bonusBaseAbs()));
+    const liveG = Math.max(lastGCum, d.totalG);
     const hasLive = hasDiffBasis() && liveG > 0;
     const liveDiff = hasLive ? currentDiff() : null;
     const lastDiff = rows.length ? rows[rows.length - 1].diff : null;
@@ -2485,7 +2485,7 @@
     const maxRG = Math.max.apply(null, rows.map(r => Math.max(0, r.g)).concat([1]));
     if (hitWrap && hitSvg && rows.length) {
       hitWrap.style.display = '';
-      const HW = 640, HH = 195, hPadL = 36, hPadR = 8, hPadT = 48, hPadB = 24;
+      const HW = 640, HH = 195, hPadL = 36, hPadR = 8, hPadT = 50, hPadB = 24;
       const hPlotW = HW - hPadL - hPadR, hPlotH = HH - hPadT - hPadB;
       const shown = rows.slice(-30); // 直近30回までを見やすく表示
       const shownStart = rows.length - shown.length;
@@ -2509,7 +2509,7 @@
         '</linearGradient>' +
       '</defs>';
       // 100G目盛りグリッド（破線）＋目盛ラベル
-      hs += '<text x="6" y="14" fill="#54688f" font-size="9" font-weight="800" letter-spacing="1">当選G数</text>';
+      hs += '<text x="4" y="11" fill="#54688f" font-size="9" font-weight="800" letter-spacing="1">当選G数</text>';
       for (let gv = 100; gv <= yMax; gv += 100) {
         const gy = yOfGV(gv);
         hs += '<line x1="' + hPadL + '" y1="' + gy.toFixed(1) + '" x2="' + (HW - hPadR) + '" y2="' + gy.toFixed(1) + '" stroke="rgba(120,150,200,.30)" stroke-width="1" stroke-dasharray="5 4"/>';
@@ -2833,12 +2833,13 @@
     const rate = (totalBet > 0 && (hasBasis || investN > 0)) ? (totalBet + diffN) / totalBet * 100 : null;
     $('ctrRate').textContent = rate != null ? rate.toFixed(1) + '%' : '—';
 
-    // 連チャン数: 履歴全件を毎回再集計（最高 / 現在継続中）
+    // 連チャン数: 履歴全件を毎回再集計（最高 / 現在継続中：最終当選から100G以内）
     const runs = rows.map(r => r.run || 1);
     const maxRun = runs.length ? Math.max.apply(null, runs) : 0;
     const lastRun = runs.length ? runs[runs.length - 1] : 0;
-    $('ctrRen').textContent = maxRun >= 2 ? '🔥' + maxRun + '連' : (rows.length ? '—' : '—');
-    $('ctrRenNow').textContent = lastRun >= 2 ? '🔥' + lastRun + '連継続中' : '—';
+    const curHamari = Math.max(0, d.totalG - lastGCum);
+    $('ctrRen').textContent = maxRun >= 2 ? '🔥' + maxRun + '連' : '—';
+    $('ctrRenNow').textContent = (lastRun >= 2 && curHamari <= 100) ? '🔥' + lastRun + '連継続中' : '—';
   }
 
   // ---------- 📅 過去データ比較 ----------
