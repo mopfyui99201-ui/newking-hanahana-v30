@@ -303,19 +303,77 @@
   .count-box .step button.m { background:linear-gradient(180deg,#5a6880,#3a4458); color:#dfe6f5; }
   .count-box .step button:active { transform:scale(.92); }
 
-  /* 色別ランプカウントボタン */
+  /* 色別ランプカウントボタン（+1/-1 明示ボタン式） */
   .lamp-sec-title { font-size:.65rem; color:var(--gold); letter-spacing:.15em; font-weight:800; margin:10px 0 6px; }
   .lamp-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; }
   .lamp-grid.five { grid-template-columns:repeat(5,1fr); }
   .lamp-btn {
     position:relative; border:1px solid #2c2c38; background:#0c0d12;
-    border-radius:9px; padding:9px 2px 7px; color:var(--txt);
-    font-size:.62rem; cursor:pointer; overflow:hidden;
+    border-radius:9px; padding:8px 3px 6px; color:var(--txt);
+    font-size:.62rem; overflow:hidden;
+    display:flex; flex-direction:column; align-items:center; gap:4px;
   }
-  .lamp-btn:active { transform:scale(.93); }
-  .lamp-btn .dot { display:block; width:13px; height:13px; border-radius:50%; margin:0 auto 4px; box-shadow:0 0 7px currentColor; }
-  .lamp-btn .cnt { position:absolute; top:3px; right:5px; font-size:.6rem; font-weight:800; color:var(--neon); font-variant-numeric:tabular-nums; }
+  .lamp-btn .lb-top { display:flex; align-items:center; gap:3px; width:100%; justify-content:center; min-height:16px; }
+  .lamp-btn .dot { width:11px; height:11px; border-radius:50%; flex:0 0 auto; box-shadow:0 0 7px currentColor; }
+  .lamp-btn .lb-label { flex:1 1 auto; min-width:0; text-align:center; white-space:nowrap; overflow:hidden; }
+  .lamp-btn .cnt { position:static; font-size:.62rem; font-weight:800; color:var(--neon); font-variant-numeric:tabular-nums; flex:0 0 auto; }
   .lamp-btn.zero .cnt { color:#4a4a55; }
+  .lamp-btn .lb-step { display:flex; gap:3px; width:100%; }
+  .lamp-btn .lb-step button {
+    flex:1; padding:4px 0; font-size:.72rem; font-weight:900; border:none; border-radius:5px;
+    cursor:pointer; line-height:1;
+  }
+  .lamp-btn .lb-step button.p { background:linear-gradient(180deg,var(--neon),#1fae85); color:#04121a; }
+  .lamp-btn .lb-step button.m { background:#3a4458; color:#dfe6f5; }
+  .lamp-btn .lb-step button:active { transform:scale(.9); }
+
+  /* ボーナス履歴＆スランプグラフ */
+  .bonus-panel { background:#0c0d12; border:1px solid #2c2c38; border-radius:10px; padding:10px; }
+  .bonus-row { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+  .bonus-row .fname { flex:0 0 34%; font-size:.72rem; color:var(--sub); }
+  .bonus-row input {
+    flex:1; min-width:0; background:#05070c; border:1px solid #2c2c38; border-radius:8px;
+    color:var(--txt); font-size:.95rem; font-weight:800; padding:7px 8px; text-align:right; outline:none;
+    font-variant-numeric:tabular-nums;
+  }
+  .bonus-add-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0; }
+  .bonus-add-grid button { padding:13px 4px; font-size:.85rem; font-weight:900; border:none; border-radius:10px; cursor:pointer; letter-spacing:.05em; }
+  .bonus-add-grid button:active { transform:scale(.96); }
+  .slump-wrap { margin-top:10px; }
+  .slump-stats { display:flex; gap:6px; margin-bottom:6px; }
+  .slump-stat {
+    flex:1; background:rgba(20,35,60,.5); border:1px solid #1d3355; border-radius:7px;
+    padding:6px 4px; text-align:center;
+  }
+  .slump-stat .s-name { font-size:.55rem; color:#7c93b8; letter-spacing:.08em; }
+  .slump-stat .s-val { font-size:.95rem; font-weight:900; font-variant-numeric:tabular-nums; }
+  .slump-stat.s-hi .s-val { color:var(--gold-hi); text-shadow:0 0 8px rgba(255,209,102,.5); }
+  .slump-stat.s-lo .s-val { color:#ff8a95; }
+  .slump-stat.s-cur .s-val { color:var(--neon); text-shadow:0 0 8px rgba(77,255,184,.5); }
+  .slump-svg { width:100%; height:auto; display:block; background:linear-gradient(180deg,#070b14,#04060c); border:1px solid #1d3355; border-radius:8px; }
+  .bonus-list { margin-top:10px; display:flex; flex-direction:column; gap:6px; max-height:320px; overflow-y:auto; }
+  .bonus-item {
+    background:#0c0d12; border:1px solid #2c2c38; border-radius:9px; padding:7px 8px;
+    font-size:.72rem; font-variant-numeric:tabular-nums;
+  }
+  .bonus-item .b-top { display:flex; align-items:center; gap:6px; }
+  .bonus-item .b-idx { font-weight:900; color:var(--gold); flex:0 0 auto; }
+  .bonus-item .b-kind { font-weight:800; flex:0 0 auto; }
+  .bonus-item .b-kind.big { color:#ff8a95; }
+  .bonus-item .b-kind.reg { color:#7ce7ff; }
+  .bonus-item .b-g { color:var(--sub); flex:1 1 auto; }
+  .bonus-item .b-pay { font-weight:900; color:var(--gold-hi); flex:0 0 auto; }
+  .bonus-item .b-diff { font-weight:800; flex:0 0 auto; }
+  .bonus-item .b-diff.pos { color:var(--neon); }
+  .bonus-item .b-diff.neg { color:#ff8a95; }
+  .bonus-item .b-bar { height:5px; background:#1a1f2c; border-radius:3px; margin:5px 0 2px; overflow:hidden; }
+  .bonus-item .b-bar i { display:block; height:100%; background:linear-gradient(90deg,#35e0c8,var(--gold)); border-radius:3px; }
+  .bonus-item .b-sub { font-size:.6rem; color:#6a7488; }
+  .bonus-item .b-ops { display:flex; gap:5px; margin-top:5px; }
+  .bonus-item .b-ops button { flex:1; padding:5px 0; font-size:.62rem; font-weight:800; border:none; border-radius:6px; cursor:pointer; }
+  .bonus-item .b-ops button.del { background:#3a2030; color:#ff9eb0; }
+  .bonus-item .b-ops button.ed { background:#2c3350; color:#aebcf0; }
+  .bonus-empty { text-align:center; font-size:.68rem; color:#5a5a64; padding:14px 0; }
 
   /* スイカカウンタ */
   .suika-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
@@ -791,6 +849,16 @@
         <div class="mini"><button class="p" data-suika="big" data-d="1">+1</button><button class="m" data-suika="big" data-d="-1">-1</button></div>
       </div>
       <div class="suika-box">
+        <div class="name">通常時 スイカ</div>
+        <div class="num" id="normalSuikaNum">0</div>
+        <div class="mini"><button class="p" data-suika="nsuika" data-d="1">+1</button><button class="m" data-suika="nsuika" data-d="-1">-1</button></div>
+      </div>
+      <div class="suika-box">
+        <div class="name">通常時 チェリー</div>
+        <div class="num" id="normalCherryNum">0</div>
+        <div class="mini"><button class="p" data-suika="ncherry" data-d="1">+1</button><button class="m" data-suika="ncherry" data-d="-1">-1</button></div>
+      </div>
+      <div class="suika-box">
         <div class="name">特殊点滅</div>
         <div class="num" id="retroFlashNum">0</div>
         <div class="mini"><button class="p" data-rct="retroFlash" data-d="1">+1</button><button class="m" data-rct="retroFlash" data-d="-1">-1</button></div>
@@ -857,6 +925,35 @@
     <div class="excl-grid" id="exclGrid"></div>
     <div class="excl-grid" style="margin-top:6px;">
       <button class="excl-chip on" id="autoExChip">自動除外: ON（REG虹/色で自動除外）</button>
+    </div>
+
+    <div class="lamp-sec-title">📝 ボーナス履歴＆スランプグラフ</div>
+    <div class="bonus-panel">
+      <div class="bonus-row">
+        <span class="fname">BIG獲得枚数</span>
+        <input type="number" id="payBig" inputmode="numeric" min="0" value="312">
+      </div>
+      <div class="bonus-row">
+        <span class="fname">REG獲得枚数</span>
+        <input type="number" id="payReg" inputmode="numeric" min="0" value="130">
+      </div>
+      <div class="bonus-row">
+        <span class="fname">当選G数</span>
+        <input type="number" id="bonusG" inputmode="numeric" min="0" placeholder="空欄=総Gから自動差分">
+      </div>
+      <div class="bonus-add-grid">
+        <button id="bonusAddBig" style="background:linear-gradient(180deg,#ff5470,#c8161e);color:#fff;">🔴 BIG 当選記録</button>
+        <button id="bonusAddReg" style="background:linear-gradient(180deg,#35e0c8,#1d8f8a);color:#04121a;">🔵 REG 当選記録</button>
+      </div>
+      <div class="lamp-sec-title" style="margin:8px 0 6px;">📈 差枚推移グラフ（投入3枚/G換算）</div>
+      <div class="slump-stats">
+        <div class="slump-stat s-hi"><div class="s-name">最高差枚</div><div class="s-val" id="slumpHi">—</div></div>
+        <div class="slump-stat s-lo"><div class="s-name">最低差枚</div><div class="s-val" id="slumpLo">—</div></div>
+        <div class="slump-stat s-cur"><div class="s-name">現在差枚</div><div class="s-val" id="slumpCur">—</div></div>
+      </div>
+      <svg class="slump-svg" id="slumpSvg" viewBox="0 0 640 220"></svg>
+      <div class="bonus-list" id="bonusList"></div>
+      <button class="btn-apply" id="bonusClear" style="margin-top:8px;background:linear-gradient(180deg,#5a3a40,#3a2028);">履歴を全削除</button>
     </div>
 
     <div class="lamp-sec-title">本日の実戦履歴</div>
@@ -997,8 +1094,13 @@
       hibiscusBig: { white:0, blue:0, yellow:0, green:0, purple:0, rainbow:0 },
       hibiscusReg: { white:0, blue:0, yellow:0, green:0, purple:0, rainbow:0 },
       side:     { blue:0, yellow:0, green:0, red:0, rainbow:0 },
-      regSuika: 0, bigSuika: 0, retroFlash: 0, retroSound: 0
+      regSuika: 0, bigSuika: 0, retroFlash: 0, retroSound: 0,
+      normalSuika: 0, normalCherry: 0
     },
+    // ボーナス履歴＆スランプグラフ
+    bonusLog: [],        // [{id,type:'big'|'reg',g,payout,ts}]
+    payBig: '312',       // BIGデフォルト獲得枚数
+    payReg: '130',       // REGデフォルト獲得枚数
     excluded: {}
   };
 
@@ -1385,18 +1487,17 @@
     }, 1500);
   }
 
-  // ---------- 色別ランプカウントボタン ----------
+  // ---------- 色別ランプカウントボタン（+1/-1 明示ボタン式・0未満にならない安全制限付き） ----------
   function buildLamps(gridId, colors, lampKey) {
     const grid = $(gridId);
     colors.forEach(color => {
-      const btn = document.createElement('button');
+      const btn = document.createElement('div');
       btn.className = 'lamp-btn' + (state.lamps[lampKey][color] === 0 ? ' zero' : '');
-      btn.dataset.color = color;
-      btn.dataset.lamp = lampKey;
       btn.innerHTML =
-        '<span class="cnt">' + state.lamps[lampKey][color] + '</span>' +
-        '<span class="dot" style="background:' + lampCss(color) + ';color:' + lampCss(color) + '"></span>' +
-        colorLabel(color);
+        '<div class="lb-top"><span class="dot" style="background:' + lampCss(color) + ';color:' + lampCss(color) + '"></span>' +
+        '<span class="lb-label">' + colorLabel(color) + '</span>' +
+        '<span class="cnt">' + (state.lamps[lampKey][color] || 0) + '</span></div>' +
+        '<div class="lb-step"><button class="p" data-d="1">＋</button><button class="m" data-d="-1">−</button></div>';
       const bump = delta => {
         state.lamps[lampKey][color] = Math.max(0, (state.lamps[lampKey][color] || 0) + delta);
         btn.querySelector('.cnt').textContent = state.lamps[lampKey][color];
@@ -1411,25 +1512,9 @@
         }
         update();
       };
-      let timer = null, longPressed = false;
-      btn.addEventListener('click', () => {
-        if (longPressed) { longPressed = false; return; }
-        bump(1);
+      btn.querySelectorAll('.lb-step button').forEach(b => {
+        b.addEventListener('click', () => bump(parseInt(b.dataset.d, 10)));
       });
-      // 長押しで-1（touchend後のclick誤発火を防止）
-      const start = () => {
-        longPressed = false;
-        timer = setTimeout(() => { longPressed = true; bump(-1); timer = null; }, 550);
-      };
-      const stop = () => {
-        if (timer) { clearTimeout(timer); timer = null; }
-      };
-      btn.addEventListener('touchstart', start, { passive: true });
-      btn.addEventListener('touchend', stop);
-      btn.addEventListener('touchcancel', stop);
-      btn.addEventListener('mousedown', start);
-      btn.addEventListener('mouseup', stop);
-      btn.addEventListener('mouseleave', stop);
       grid.appendChild(btn);
     });
   }
@@ -1474,7 +1559,9 @@
       const key = btn.dataset.key;
       const t = curTab();
       const cur = t[key] === '' ? 0 : (parseInt(t[key], 10) || 0);
-      t[key] = Math.max(0, cur + parseInt(btn.dataset.d, 10));
+      const d = parseInt(btn.dataset.d, 10);
+      // 空欄(未入力)状態で-1を押しても0に確定させない（ベルの「任意」入力を保持）
+      t[key] = (t[key] === '' && d < 0) ? '' : Math.max(0, cur + d);
       $('num_' + key).value = t[key];
       sfxTap(); // リール停止ボタン風タップ音
       update();
@@ -1737,7 +1824,8 @@
   // ---------- スイカ・特殊点滅・レトロサウンド ----------
   document.querySelectorAll('[data-suika]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const which = btn.dataset.suika === 'reg' ? 'regSuika' : 'bigSuika';
+      const map = { reg:'regSuika', big:'bigSuika', nsuika:'normalSuika', ncherry:'normalCherry' };
+      const which = map[btn.dataset.suika];
       const d = parseInt(btn.dataset.d, 10);
       state.lamps[which] = Math.max(0, (state.lamps[which] || 0) + d);
       if (d > 0) sfxChime(true); else sfxTap(true); // スイカは高設定示唆扱い
@@ -1754,10 +1842,168 @@
     });
   });
 
+  // ---------- ボーナス履歴＆スランプグラフ ----------
+  const BONUS_BET = 3; // 差枚換算の1G投入枚数
+  // 累積G・累積差枚を計算（差枚 = 獲得枚数 - 当選G数×3枚）
+  function bonusCumRows() {
+    let gCum = 0, diff = 0;
+    return state.bonusLog.map((r, i) => {
+      const g = Math.max(0, numOf(r.g));
+      gCum += g;
+      diff += Math.max(0, numOf(r.payout)) - g * BONUS_BET;
+      return { rec: r, idx: i + 1, gCum, diff };
+    });
+  }
+  function recordBonus(type) {
+    const d = activeData();
+    const payEl = type === 'big' ? $('payBig') : $('payReg');
+    const def = type === 'big' ? 312 : 130;
+    const payout = Math.max(0, numOf(payEl.value) || def);
+    payEl.value = payout;
+    const prevGCum = state.bonusLog.reduce((s, r) => s + Math.max(0, numOf(r.g)), 0);
+    const gi = $('bonusG').value.trim();
+    const g = (gi !== '' && isFinite(parseInt(gi, 10)))
+      ? Math.max(0, parseInt(gi, 10))
+      : Math.max(0, d.totalG - prevGCum);
+    state.bonusLog.push({
+      id: Date.now() + Math.floor(Math.random() * 1000),
+      type, g, payout, ts: Date.now()
+    });
+    $('bonusG').value = '';
+    sfxChime(type === 'big');
+    update();
+  }
+  function renderBonus() {
+    const svg = $('slumpSvg');
+    const list = $('bonusList');
+    const rows = bonusCumRows();
+    // ---- 統計 ----
+    if (rows.length === 0) {
+      $('slumpHi').textContent = '—'; $('slumpLo').textContent = '—'; $('slumpCur').textContent = '—';
+      svg.innerHTML = '<text x="320" y="112" text-anchor="middle" fill="#5a5a64" font-size="13">ボーナス当選を記録すると差枚グラフが表示されます</text>';
+      list.innerHTML = '<div class="bonus-empty">まだボーナス履歴がありません</div>';
+      return;
+    }
+    const diffs = rows.map(r => r.diff);
+    const hi = Math.max(...diffs), lo = Math.min(...diffs);
+    $('slumpHi').textContent = (hi >= 0 ? '+' : '') + hi.toLocaleString();
+    $('slumpLo').textContent = (lo >= 0 ? '+' : '') + lo.toLocaleString();
+    $('slumpCur').textContent = (diffs[diffs.length - 1] >= 0 ? '+' : '') + diffs[diffs.length - 1].toLocaleString();
+
+    // ---- SVG折れ線 ----
+    const W = 640, H = 220, padL = 10, padR = 10, padT = 18, padB = 30;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const maxG = Math.max(...rows.map(r => r.gCum), 1);
+    let minD = Math.min(0, lo), maxD = Math.max(0, hi);
+    if (maxD === minD) { maxD += 1; minD -= 1; }
+    const pad = (maxD - minD) * 0.12;
+    minD -= pad; maxD += pad;
+    const xOf = r => padL + (r.gCum / maxG) * plotW;
+    const yOf = v => padT + (maxD - v) / (maxD - minD) * plotH;
+    const yZero = yOf(0);
+
+    let s = '';
+    // 目盛り（0 / 最大 / 最小）
+    s += '<line x1="' + padL + '" y1="' + yZero + '" x2="' + (W - padR) + '" y2="' + yZero + '" stroke="#3a4458" stroke-width="1" stroke-dasharray="5 4"/>';
+    s += '<text x="' + (W - padR) + '" y="' + (yZero - 4) + '" text-anchor="end" fill="#7c93b8" font-size="11">0</text>';
+    s += '<text x="' + (W - padR) + '" y="' + (padT + 4) + '" text-anchor="end" fill="#ffd166" font-size="11">+' + hi.toLocaleString() + '</text>';
+    s += '<text x="' + (W - padR) + '" y="' + (H - padB + 4) + '" text-anchor="end" fill="#ff8a95" font-size="11">' + lo.toLocaleString() + '</text>';
+    s += '<text x="' + padL + '" y="' + (H - 8) + '" fill="#5f7ba6" font-size="11">累計G ' + maxG.toLocaleString() + '</text>';
+
+    // 区間を符号で分割して金(+)/クリムゾン(-)の2系統パスを生成
+    const segs = { pos: [], neg: [] };
+    for (let i = 0; i < rows.length - 1; i++) {
+      const a = rows[i], b = rows[i + 1];
+      const x1 = xOf(a), x2 = xOf(b), v1 = a.diff, v2 = b.diff;
+      const push = (xa, va, xb, vb, key) => segs[key].push('M' + xa.toFixed(1) + ',' + yOf(va).toFixed(1) + 'L' + xb.toFixed(1) + ',' + yOf(vb).toFixed(1));
+      if (v1 >= 0 && v2 >= 0) { push(x1, v1, x2, v2, 'pos'); }
+      else if (v1 <= 0 && v2 <= 0) { push(x1, v1, x2, v2, 'neg'); }
+      else {
+        const t = (0 - v1) / (v2 - v1 || 1);
+        const xm = x1 + (x2 - x1) * t;
+        if (v1 >= 0) { push(x1, v1, xm, 0, 'pos'); push(xm, 0, x2, v2, 'neg'); }
+        else { push(x1, v1, xm, 0, 'neg'); push(xm, 0, x2, v2, 'pos'); }
+      }
+    }
+    // 発光下敷き＋本線
+    [['pos', 'rgba(255,209,102,.28)', 'rgba(255,209,102,.9)'],
+     ['neg', 'rgba(255,60,90,.30)',  'rgba(255,84,112,.95)']].forEach(([key, glow, main]) => {
+      if (!segs[key].length) return;
+      s += '<path d="' + segs[key].join('') + '" fill="none" stroke="' + glow + '" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
+      s += '<path d="' + segs[key].join('') + '" fill="none" stroke="' + main + '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+    });
+    // 当選ポイント（BIG=赤丸 / REG=青緑丸）
+    rows.forEach(r => {
+      const cx = xOf(r), cy = yOf(r.diff);
+      const fill = r.rec.type === 'big' ? '#ff5470' : '#35e0c8';
+      const label = '#' + r.idx + ' ' + numOf(r.rec.g).toLocaleString() + 'G ' + (r.rec.type === 'big' ? 'BIG' : 'REG') +
+        ' +' + numOf(r.rec.payout).toLocaleString() + '枚 / 差枚 ' + (r.diff >= 0 ? '+' : '') + r.diff.toLocaleString() + '枚';
+      s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="6" fill="' + fill + '" stroke="#fff" stroke-width="1.4">' +
+        '<title>' + label + '</title></circle>';
+      s += '<text x="' + cx.toFixed(1) + '" y="' + Math.max(10, cy - 10).toFixed(1) + '" text-anchor="middle" fill="#dfe6f5" font-size="10" font-weight="700">#' + r.idx + '</text>';
+    });
+    svg.innerHTML = s;
+
+    // ---- 履歴リスト＋当選回転数バー ----
+    const maxRG = Math.max(...rows.map(r => Math.max(0, numOf(r.rec.g))), 1);
+    list.innerHTML = rows.slice().reverse().map(r => {
+      const g = numOf(r.rec.g);
+      const pct = Math.min(100, Math.round(g / maxRG * 100));
+      const isBig = r.rec.type === 'big';
+      const dt = r.rec.ts ? new Date(r.rec.ts).toLocaleString('ja-JP', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+      return '<div class="bonus-item" data-bid="' + r.rec.id + '">' +
+        '<div class="b-top">' +
+          '<span class="b-idx">#' + r.idx + '</span>' +
+          '<span class="b-kind ' + r.rec.type + '">' + (isBig ? 'BIG' : 'REG') + '</span>' +
+          '<span class="b-g">' + g.toLocaleString() + 'G</span>' +
+          '<span class="b-pay">+' + numOf(r.rec.payout).toLocaleString() + '枚</span>' +
+          '<span class="b-diff ' + (r.diff >= 0 ? 'pos' : 'neg') + '">' + (r.diff >= 0 ? '+' : '') + r.diff.toLocaleString() + '枚</span>' +
+        '</div>' +
+        '<div class="b-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="b-sub">' + dt + ' ／ 累計 ' + r.gCum.toLocaleString() + 'G</div>' +
+        '<div class="b-ops"><button class="ed" data-bedit>✏️ 編集</button><button class="del" data-bdel>🗑 削除</button></div>' +
+      '</div>';
+    }).join('');
+    list.querySelectorAll('[data-bdel]').forEach(b => {
+      b.addEventListener('click', () => {
+        const id = parseInt(b.closest('.bonus-item').dataset.bid, 10);
+        state.bonusLog = state.bonusLog.filter(r => r.id !== id);
+        sfxTap(true);
+        update();
+      });
+    });
+    list.querySelectorAll('[data-bedit]').forEach(b => {
+      b.addEventListener('click', () => {
+        const id = parseInt(b.closest('.bonus-item').dataset.bid, 10);
+        const r = state.bonusLog.find(o => o.id === id);
+        if (!r) return;
+        const ng = prompt('当選回転数（G）を修正', String(numOf(r.g)));
+        if (ng === null) return;
+        const np = prompt('獲得枚数を修正', String(numOf(r.payout)));
+        if (np === null) return;
+        r.g = Math.max(0, parseInt(ng, 10) || 0);
+        r.payout = Math.max(0, parseInt(np, 10) || 0);
+        sfxTap(true);
+        update();
+      });
+    });
+  }
+  $('bonusAddBig').addEventListener('click', () => recordBonus('big'));
+  $('bonusAddReg').addEventListener('click', () => recordBonus('reg'));
+  $('bonusClear').addEventListener('click', () => {
+    if (!state.bonusLog.length) return;
+    if (!confirm('ボーナス履歴をすべて削除しますか？')) return;
+    state.bonusLog = [];
+    sfxClear();
+    update();
+  });
+  $('payBig').addEventListener('input', e => { state.payBig = e.target.value; });
+  $('payReg').addEventListener('input', e => { state.payReg = e.target.value; });
+
   // ---------- 計算・描画 ----------
   function observedFreq(total, count) {
-    if (!total || total <= 0) return null;
-    return total / Math.max(0, count);
+    if (!total || total <= 0 || !count || count <= 0) return null;
+    return total / count;
   }
 
   // 設定4・V合算50%到達までの必要ボーナス目安（BIG/REGそれぞれで試行）
@@ -1798,7 +2044,9 @@
       ['BIG', observedFreq(d.totalG, d.big)],
       ['REG', observedFreq(d.totalG, d.reg)],
       ['合算', observedFreq(d.totalG, d.big + d.reg)],
-      ['ベル', d.bell == null ? null : observedFreq(d.totalG, d.bell)]
+      ['ベル', d.bell == null ? null : observedFreq(d.totalG, d.bell)],
+      ['スイカ', observedFreq(d.totalG, state.lamps.normalSuika)],
+      ['チェリー', observedFreq(d.totalG, state.lamps.normalCherry)]
     ];
     $('probGrid').innerHTML = probs.map(([name, f]) =>
       '<div class="prob-item"><div class="p-name">' + name + '</div>' +
@@ -1807,6 +2055,8 @@
 
     $('regSuikaNum').textContent = state.lamps.regSuika;
     $('bigSuikaNum').textContent = state.lamps.bigSuika;
+    $('normalSuikaNum').textContent = state.lamps.normalSuika;
+    $('normalCherryNum').textContent = state.lamps.normalCherry;
     $('retroFlashNum').textContent = state.lamps.retroFlash;
     $('retroSoundNum').textContent = state.lamps.retroSound;
 
@@ -1923,6 +2173,7 @@
     updateInvestResult();
     updateDiffResult();
     syncTopLamps();
+    renderBonus();
     save();
   }
 
@@ -1962,11 +2213,13 @@
         else if (L.hibiscus) Object.assign(state.lamps.hibiscusBig, L.hibiscus);
         if (L.hibiscusReg) Object.assign(state.lamps.hibiscusReg, L.hibiscusReg);
         if (L.side) Object.assign(state.lamps.side, L.side);
-        ['regSuika','bigSuika','retroFlash','retroSound'].forEach(k => {
+        ['regSuika','bigSuika','retroFlash','retroSound','normalSuika','normalCherry'].forEach(k => {
           if (L[k] !== undefined) state.lamps[k] = L[k];
         });
       }
       if (d.excluded) state.excluded = d.excluded;
+      if (Array.isArray(d.bonusLog)) state.bonusLog = d.bonusLog;
+      ['payBig','payReg'].forEach(k => { if (d[k] !== undefined) state[k] = d[k]; });
     } catch (e) {}
   }
 
@@ -2012,6 +2265,8 @@
       if (n) lampTxt.push('サイド' + ({blue:'青',yellow:'黄',green:'緑',red:'赤',rainbow:'虹'}[c]) + '×' + n);
     });
     if (state.lamps.regSuika) lampTxt.push('REG中スイカ×' + state.lamps.regSuika);
+    if (state.lamps.normalSuika) lampTxt.push('通常時スイカ×' + state.lamps.normalSuika);
+    if (state.lamps.normalCherry) lampTxt.push('通常時チェリー×' + state.lamps.normalCherry);
     if (state.lamps.bigSuika) lampTxt.push('BIG前半スイカ×' + state.lamps.bigSuika);
     if (state.lamps.retroFlash) lampTxt.push('特殊点滅×' + state.lamps.retroFlash);
     if (state.lamps.retroSound) lampTxt.push('レトロサウンド×' + state.lamps.retroSound);
@@ -2293,6 +2548,8 @@
   $('lendCustom').value = state.lendCustom || '';
   $('histTable').value = state.histTable;
   $('histMemo').value = state.histMemo;
+  $('payBig').value = state.payBig;
+  $('payReg').value = state.payReg;
   $('autoExChip').classList.toggle('on', state.autoExEnabled !== false);
   $('autoExChip').textContent = state.autoExEnabled !== false ? '自動除外: ON（REG虹/色で自動除外）' : '自動除外: OFF（手動のみ）';
   // 差枚数モード・貸出単価UIを復元

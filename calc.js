@@ -15,11 +15,11 @@ const SETTING_ORDER = ['setting1', 'setting2', 'setting3', 'setting4', 'settingV
 
 // 既知設定の理論値（分母。prob = 1/denominator）
 const HANAHANA_BASE_SETTINGS = {
-  setting1: { name: '設定1', BIG: 299, REG: 496, BEL: 7.59, REG_SUIKA: 110, BIG_SUIKA: 50.0 },
-  setting2: { name: '設定2', BIG: 290, REG: 475, BEL: 7.47, REG_SUIKA: 95,  BIG_SUIKA: 49.5 },
-  setting3: { name: '設定3', BIG: 278, REG: 450, BEL: 7.43, REG_SUIKA: 90,  BIG_SUIKA: 49.0 },
-  setting4: { name: '設定4', BIG: 266, REG: 415, BEL: 7.33, REG_SUIKA: 80,  BIG_SUIKA: 48.5 },
-  settingV:  { name: '設定V',  BIG: 253, REG: 372, BEL: 7.28, REG_SUIKA: 64,  BIG_SUIKA: 48.0 }
+  setting1: { name: '設定1', BIG: 299, REG: 496, BEL: 7.59, REG_SUIKA: 110, BIG_SUIKA: 50.0, NORM_SUIKA: 34.0, NORM_CHERRY: 6.2 },
+  setting2: { name: '設定2', BIG: 290, REG: 475, BEL: 7.47, REG_SUIKA: 95,  BIG_SUIKA: 49.5, NORM_SUIKA: 32.0, NORM_CHERRY: 6.1 },
+  setting3: { name: '設定3', BIG: 278, REG: 450, BEL: 7.43, REG_SUIKA: 90,  BIG_SUIKA: 49.0, NORM_SUIKA: 30.0, NORM_CHERRY: 5.9 },
+  setting4: { name: '設定4', BIG: 266, REG: 415, BEL: 7.33, REG_SUIKA: 80,  BIG_SUIKA: 48.5, NORM_SUIKA: 28.0, NORM_CHERRY: 5.7 },
+  settingV:  { name: '設定V',  BIG: 253, REG: 372, BEL: 7.28, REG_SUIKA: 64,  BIG_SUIKA: 48.0, NORM_SUIKA: 26.0, NORM_CHERRY: 5.5 }
 };
 
 /* ============================================================
@@ -30,7 +30,9 @@ const HANAHANA_WEIGHTS = {
   regSuika:    1.0,   // REG中スイカ（REG回数×10Gを母数）
   bigSuika:    0.15,  // BIG前半スイカは設定差が小さいため微調整係数
   specialBlink:0.5,   // 特殊点滅（回数×log重みで加算）
-  retroSound:  0.5    // レトロサウンド（回数×log重みで加算）
+  retroSound:  0.5,   // レトロサウンド（回数×log重みで加算）
+  normalSuika: 0.3,   // 通常時スイカ（設定差が小さいため弱めの二項尤度）
+  normalCherry:0.3    // 通常時チェリー（同上）
 };
 
 // サンプル信頼度: 総G数に応じた事後確率と事前分布の混合率
@@ -141,7 +143,8 @@ for (const key of SETTING_ORDER) {
   HANAHANA_SETTINGS[key] = {
     name: s.name,
     BIG: 1 / s.BIG, REG: 1 / s.REG, BEL: 1 / s.BEL,
-    REG_SUIKA: 1 / s.REG_SUIKA, BIG_SUIKA: 1 / s.BIG_SUIKA
+    REG_SUIKA: 1 / s.REG_SUIKA, BIG_SUIKA: 1 / s.BIG_SUIKA,
+    NORM_SUIKA: 1 / s.NORM_SUIKA, NORM_CHERRY: 1 / s.NORM_CHERRY
   };
 }
 
@@ -186,6 +189,9 @@ function calculateHanahanaProbabilities(state, options) {
   const bigSuikaK = toNonNegInt(lamps.bigSuika);
   const retroFlashK = toNonNegInt(lamps.retroFlash);
   const retroSoundK = toNonNegInt(lamps.retroSound);
+  // 通常時小役（スイカ/チェリー）。母数は総G。未カウント(0)時は尤度に加えない
+  const normSuikaK = n > 0 ? Math.min(n, toNonNegInt(lamps.normalSuika)) : toNonNegInt(lamps.normalSuika);
+  const normCherryK = n > 0 ? Math.min(n, toNonNegInt(lamps.normalCherry)) : toNonNegInt(lamps.normalCherry);
 
   // サイドランプ色別カウント → 3カテゴリ集計
   const side = lamps.side || {};
@@ -223,6 +229,13 @@ function calculateHanahanaProbabilities(state, options) {
       if (s.REG != null) ll += logBinomial(n, reg, s.REG);
       if (bell != null && s.BEL != null) {
         ll += w.bell * logBinomial(n, bell, s.BEL);
+      }
+      // 通常時小役: 回数が1以上入力された場合のみ補助重みで反映（未使用時は0回として過剰に罰しない）
+      if (normSuikaK > 0 && s.NORM_SUIKA != null) {
+        ll += w.normalSuika * logBinomial(n, normSuikaK, s.NORM_SUIKA);
+      }
+      if (normCherryK > 0 && s.NORM_CHERRY != null) {
+        ll += w.normalCherry * logBinomial(n, normCherryK, s.NORM_CHERRY);
       }
     }
     if (regSuikaN > 0 && s.REG_SUIKA != null) {
