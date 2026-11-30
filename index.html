@@ -627,6 +627,9 @@
   .mini-plus:active { transform:scale(.92); }
   .lend-chips { display:flex; gap:6px; flex-wrap:wrap; }
   .lend-chips .excl-chip { flex:1 1 30%; min-width:62px; font-size:.62rem; padding:7px 2px; }
+  .medal-row { display:flex; gap:6px; align-items:center; }
+  .medal-row input { flex:1; min-width:0; }
+  .medal-row input:disabled { opacity:.4; }
 
   /* 履歴モーダル */
   .modal-overlay {
@@ -1003,6 +1006,7 @@
         <div class="meter sm"><div class="m-tag">最大持ちメダル</div><div class="led-num led-white" id="ctrMedals">—</div></div>
         <div class="meter sm"><div class="m-tag">実戦機械割</div><div class="led-num led-gold" id="ctrRate">—</div></div>
         <div class="meter sm"><div class="m-tag">最高連チャン</div><div class="led-num led-green" id="ctrRen">—</div></div>
+        <div class="meter sm"><div class="m-tag">現在連チャン</div><div class="led-num led-cyan" id="ctrRenNow">—</div></div>
       </div>
     </div>
 
@@ -1213,7 +1217,10 @@
       </div>
       <div class="field-row">
         <span class="fname">持ちメダル(枚)</span>
-        <input type="number" id="medals" inputmode="numeric" min="0" placeholder="0">
+        <div class="medal-row">
+          <input type="number" id="medals" inputmode="numeric" min="0" placeholder="0">
+          <button class="excl-chip" id="medalsUnknownChip" type="button">❓ 不明・自動推定</button>
+        </div>
       </div>
       <div class="diff-result" id="investResult">投資・持ちメダルから差枚数を自動計算します</div>
     </div>
@@ -1302,6 +1309,7 @@
         <li><b>🌅朝イチ / 🔄途中から</b>：朝イチは打ち始めG=0固定。途中台は打ち始めGにデータカウンターのG数を入力すると、その時点が差枚0枚の基準になります。</li>
         <li><b>BIG / REG / ベル</b>：終了ごとに <b>＋</b> ボタンでカウント。</li>
         <li><b>差枚数モード「投資・持ちメダル」</b>：投資（千円）に <b>+1</b> ボタン、貸出枚数を <b>20S/10S/5スロ</b> から選択（カスタム自由入力も可）→ <span class="hi">投資千円 × 貸出枚数</span> が自動計算され、持ちメダルとの差が差枚数になります。</li>
+        <li><b>❓ 持ちメダル不明</b>：玉箱・計数機のない店舗では「不明・自動推定」をON。設定別期待機械割の加重平均から<b>推定差枚・推定持ちメダル</b>を自動表示します（実測値を入れれば即座に実測差枚へ切替）。</li>
         <li><b>ベル逆算</b>：差枚数から BIG=312枚・REG=130枚・リプレイ・小役払い出しを差し引き、<span class="hi">補正済みベル確率 1/〇.〇〇</span> を自動推定。「ベル回数に反映」で入力欄へ反映できます。</li>
       </ul>
     </div>
@@ -1389,6 +1397,7 @@
     diffMode: 'direct', // 差枚数入力モード: direct / invest
     investYen: '',      // 投資（千円）
     medals: '',         // 持ちメダル（枚）
+    medalsUnknown: false, // 持ちメダル不明モード（理論推定で差枚・持ちメダルを自動算出）
     lendMode: 46,       // 貸出枚数（1,000円あたり）プリセット
     lendCustom: '',     // 貸出枚数カスタム自由入力（1,000円あたり枚数）
     bellPayout: '6',    // ベル単価（枚/回）
@@ -1952,13 +1961,65 @@
     if (state.lendCustom !== '' && numOf(state.lendCustom) > 0) return numOf(state.lendCustom);
     return state.lendMode > 0 ? state.lendMode : 46;
   }
+  // ---------- 持ちメダル不明時の理論推定 ----------
+  // 設定別期待機械割（calc.js THEORETICAL_PAYOUT）を現在の判別確率で加重平均し、
+  // 投資枚数ベースで推定差枚・推定持ちメダルを算出する
+  function estimateUnknown() {
+    const d = activeData();
+    const invMedals = numOf(state.investYen) * lendRate();
+    const bet = invMedals > 0 ? invMedals : (d.totalG > 0 ? d.totalG * BELLMODEL.BET_PER_GAME : 0);
+    if (bet <= 0) return null;
+    const excluded = HanahanaCalc.SETTING_ORDER.filter(k => state.excluded[k]);
+    const { probabilities } = HanahanaCalc.calculateHanahanaProbabilities(
+      { totalG: d.totalG, big: d.big, reg: d.reg, bell: d.bell, lamps: state.lamps },
+      { excluded, bizMode: state.bizMode, autoEx: state.autoExEnabled });
+    let wsum = 0, rsum = 0;
+    HanahanaCalc.SETTING_ORDER.forEach(k => {
+      const p = probabilities[k] || 0;
+      wsum += p;
+      rsum += p * (HanahanaCalc.THEORETICAL_PAYOUT[k] || 100);
+    });
+    const rate = wsum > 0 ? rsum / wsum : 100; // 期待機械割%
+    return {
+      rate,
+      bet,
+      diff: Math.round(bet * (rate - 100) / 100),
+      medals: Math.round(bet * rate / 100)
+    };
+  }
+  function medalsMeasured() {
+    return state.diffMode === 'invest' && !state.medalsUnknown
+        && state.medals !== '' && state.medals != null;
+  }
+  // 差枚の根拠が存在するか（ベル推定・機械割表示のガード用）
+  function hasDiffBasis() {
+    if (bonusCumRows().length > 0) return true;
+    if (state.diffMode === 'invest') {
+      return numOf(state.investYen) > 0
+          || (state.medals !== '' && state.medals != null)
+          || state.medalsUnknown
+          || activeData().totalG > 0;
+    }
+    return state.diffCount !== '';
+  }
+  // 【Single Source of Truth】全画面共通の現在差枚数
+  // 優先順位: 実測持ちメダル > ボーナス履歴実績 > 差枚入力/理論推定
+  function currentDiff() {
+    if (medalsMeasured()) {
+      return numOf(state.medals) - numOf(state.investYen) * lendRate();
+    }
+    const rows = bonusCumRows();
+    if (rows.length) return rows[rows.length - 1].diff;
+    return effectiveDiff();
+  }
   function effectiveDiff() {
     // 投資・持ちメダルモード: 投資千円 × 貸出枚数(1千円あたり) = 投資枚数
     if (state.diffMode === 'invest') {
-      const invest = numOf(state.investYen);
-      const medals = numOf(state.medals);
-      const investMedals = invest * lendRate();
-      return medals - investMedals;
+      const investMedals = numOf(state.investYen) * lendRate();
+      if (medalsMeasured()) return numOf(state.medals) - investMedals;
+      // 持ちメダル不明（未入力含む）→ 理論推定。投資も総Gも無ければ0で暴走防止
+      const est = estimateUnknown();
+      return est ? est.diff : 0;
     }
     return numOf(state.diffCount);
   }
@@ -1966,8 +2027,19 @@
     const el = $('investResult');
     if (state.diffMode !== 'invest') return;
     const invest = numOf(state.investYen);
-    const medals = numOf(state.medals);
     const investMedals = invest * lendRate();
+    if (!medalsMeasured()) {
+      const est = estimateUnknown();
+      if (!est) {
+        el.innerHTML = '投資・持ちメダルを入力すると差枚数を自動計算します'; return;
+      }
+      el.innerHTML = '❓ 持ちメダル不明 → 理論機械割 <b>' + est.rate.toFixed(1) + '%</b> ベースで ' +
+        '推定差枚 <b style="color:' + (est.diff >= 0 ? 'var(--neon)' : '#ff8a95') + '">' +
+        (est.diff >= 0 ? '+' : '') + est.diff.toLocaleString() + '枚</b> ／ ' +
+        '推定持ちメダル 約 <b>' + est.medals.toLocaleString() + '枚</b>';
+      return;
+    }
+    const medals = numOf(state.medals);
     const diff = medals - investMedals;
     el.innerHTML = '投資 ' + invest + '千円 × ' + lendRate() + '枚/1千円 = ' + investMedals.toLocaleString() +
       '枚 − 持ち ' + medals.toLocaleString() +
@@ -2014,6 +2086,17 @@
   });
   $('investYen').addEventListener('input', e => { state.investYen = e.target.value; update(); });
   $('medals').addEventListener('input', e => { state.medals = e.target.value; update(); });
+  // 持ちメダル不明モード: ONで入力欄を無効化し理論推定に切替
+  function applyMedalsUnknownUI() {
+    $('medalsUnknownChip').classList.toggle('on', state.medalsUnknown);
+    $('medals').disabled = state.medalsUnknown;
+  }
+  $('medalsUnknownChip').addEventListener('click', () => {
+    state.medalsUnknown = !state.medalsUnknown;
+    applyMedalsUnknownUI();
+    sfxTap(true);
+    update();
+  });
   $('inputMedals').addEventListener('input', e => { state.inputMedals = e.target.value; update(); });
 
   // 自動除外トグル（REG終了時ランプによる自動除外の手動解除/復帰）
@@ -2052,14 +2135,11 @@
     return { totalOut, bonusGain, replayGain, otherGain, bellMedals, estBell, payout };
   }
   function updateDiffResult() {
-    const diff = effectiveDiff();
+    const diff = currentDiff();
     const d = activeData();
     const el = $('diffResult');
-    if (state.diffMode === 'invest' && state.investYen === '' && state.medals === '') {
-      el.innerHTML = '投資・持ちメダルを入力すると差枚数を自動計算します'; return;
-    }
-    if (state.diffMode === 'direct' && $('diffCount').value === '') {
-      el.innerHTML = '差枚数を入力するとベル確率を推定します'; return;
+    if (!hasDiffBasis()) {
+      el.innerHTML = '差枚数・投資・持ちメダル（またはボーナス履歴）を入力するとベル確率を推定します'; return;
     }
     if (d.totalG <= 0) { el.innerHTML = '総ゲーム数が不足しています'; return; }
     const b = bellBreakdown(diff, d);
@@ -2076,7 +2156,7 @@
   $('diffCount').addEventListener('input', () => { state.diffCount = $('diffCount').value; update(); });
   $('bellPayout').addEventListener('input', () => { state.bellPayout = $('bellPayout').value; updateDiffResult(); save(); });
   $('applyBell').addEventListener('click', () => {
-    const diff = effectiveDiff();
+    const diff = currentDiff();
     const d = activeData();
     if (d.totalG <= 0) { updateDiffResult(); return; }
     const b = bellBreakdown(diff, d);
@@ -2212,7 +2292,7 @@
       prevPos = pos;
       gCum += g;
       payCum += Math.max(0, numOf(r.payout));
-      run = (g > 0 && g <= 100) ? run + 1 : 1; // 100G以内連続当選の連鎖長
+      run = (g <= 100) ? run + 1 : 1; // 前回から100G以内（同G連続記録含む）の連鎖長。削除・編集後も全件再集計
       const diff = payCum - bonusConsume(gCum);
       return { rec: r, idx: i + 1, g, gCum, diff, run };
     });
@@ -2605,11 +2685,10 @@
     // ナビ目安: 設定4・V合算50%到達までの必要ボーナス数
     $('navHint').innerHTML = computeNavHint(d, probabilities);
 
-    // 実戦機械割: 総投入枚数（手動入力 > 総G×3枚 > 投資枚数）と差枚数から算出
+    // 実戦機械割: 総投入枚数（手動入力 > 総G×3枚 > 投資枚数）と共通差枚数から算出
     const investN = investMedalsCount();
-    const diffN = effectiveDiff();
-    const hasDiffInput = (state.diffMode === 'invest' && (state.investYen !== '' || state.medals !== ''))
-                      || (state.diffMode === 'direct' && state.diffCount !== '');
+    const diffN = currentDiff();
+    const hasDiffInput = hasDiffBasis();
     const totalBet = (state.diffMode === 'direct' && numOf(state.inputMedals) > 0)
       ? numOf(state.inputMedals)
       : (d.totalG > 0 && hasDiffInput ? d.totalG * 3 : investN);
@@ -2699,31 +2778,39 @@
     $('ctrStart').textContent = (rows.length || all === 0)
       ? Math.max(0, d.totalG - lastGCum).toLocaleString() : '—';
 
-    // 現在差枚数（ボーナス履歴優先、なければ差枚入力値）
-    const lastDiff = rows.length ? rows[rows.length - 1].diff : effectiveDiff();
+    // 現在差枚数（タブ2と共通の currentDiff() = 実測持ちメダル > ボーナス履歴 > 入力/推定）
+    const hasBasis = hasDiffBasis();
+    const curDiff = currentDiff();
     const diffEl = $('ctrDiff');
-    diffEl.textContent = (lastDiff >= 0 ? '+' : '') + lastDiff.toLocaleString() + '枚';
-    diffEl.classList.toggle('led-pos', lastDiff >= 0);
-    diffEl.classList.toggle('led-neg', lastDiff < 0);
+    diffEl.textContent = hasBasis ? (curDiff >= 0 ? '+' : '') + curDiff.toLocaleString() + '枚' : '—';
+    diffEl.classList.toggle('led-pos', hasBasis && curDiff >= 0);
+    diffEl.classList.toggle('led-neg', hasBasis && curDiff < 0);
 
-    // 最大持ちメダル（投資・持ちメダルモードの持ちメダル入力値）
-    $('ctrMedals').textContent = state.medals !== '' && state.medals != null
-      ? numOf(state.medals).toLocaleString() : '—';
+    // 持ちメダル: 実測入力 > 不明時は理論推定値（約表示）
+    if (medalsMeasured()) {
+      $('ctrMedals').textContent = numOf(state.medals).toLocaleString();
+    } else if (state.diffMode === 'invest') {
+      const est = estimateUnknown();
+      $('ctrMedals').textContent = est ? '≈' + est.medals.toLocaleString() : '—';
+    } else {
+      $('ctrMedals').textContent = '—';
+    }
 
-    // 実戦機械割（payoutLineと同じ算出）
+    // 実戦機械割（payoutLineと同じ算出・共通差枚）
     const investN = investMedalsCount();
-    const diffN = effectiveDiff();
-    const hasDiffInput = (state.diffMode === 'invest' && (state.investYen !== '' || state.medals !== ''))
-                      || (state.diffMode === 'direct' && state.diffCount !== '');
+    const diffN = curDiff;
     const totalBet = (state.diffMode === 'direct' && numOf(state.inputMedals) > 0)
       ? numOf(state.inputMedals)
-      : (d.totalG > 0 && hasDiffInput ? d.totalG * 3 : investN);
-    const rate = (totalBet > 0 && (hasDiffInput || investN > 0)) ? (totalBet + diffN) / totalBet * 100 : null;
+      : (d.totalG > 0 && hasBasis ? d.totalG * 3 : investN);
+    const rate = (totalBet > 0 && (hasBasis || investN > 0)) ? (totalBet + diffN) / totalBet * 100 : null;
     $('ctrRate').textContent = rate != null ? rate.toFixed(1) + '%' : '—';
 
-    // 最高連チャン数（100G以内連続当選の最大連鎖）
-    const maxRun = rows.length ? Math.max.apply(null, rows.map(r => r.run || 1)) : 0;
-    $('ctrRen').textContent = maxRun >= 2 ? '🔥' + maxRun + '連' : '—';
+    // 連チャン数: 履歴全件を毎回再集計（最高 / 現在継続中）
+    const runs = rows.map(r => r.run || 1);
+    const maxRun = runs.length ? Math.max.apply(null, runs) : 0;
+    const lastRun = runs.length ? runs[runs.length - 1] : 0;
+    $('ctrRen').textContent = maxRun >= 2 ? '🔥' + maxRun + '連' : (rows.length ? '—' : '—');
+    $('ctrRenNow').textContent = lastRun >= 2 ? '🔥' + lastRun + '連継続中' : '—';
   }
 
   // ---------- 📅 過去データ比較 ----------
@@ -2756,9 +2843,8 @@
       if ((probabilities[k] || 0) > topP) { topP = probabilities[k] || 0; topKey = k; }
     });
     const investN = investMedalsCount();
-    const diffN = effectiveDiff();
-    const hasDiffInput = (state.diffMode === 'invest' && (state.investYen !== '' || state.medals !== ''))
-                      || (state.diffMode === 'direct' && state.diffCount !== '');
+    const diffN = currentDiff();
+    const hasDiffInput = hasDiffBasis();
     const totalBet = (state.diffMode === 'direct' && numOf(state.inputMedals) > 0)
       ? numOf(state.inputMedals)
       : (d.totalG > 0 && hasDiffInput ? d.totalG * 3 : investN);
@@ -2820,12 +2906,11 @@
     // 今日 vs 選択日の合算比較
     const d = activeData();
     const rows = bonusCumRows();
-    const liveDiff = rows.length ? rows[rows.length - 1].diff : effectiveDiff();
+    const liveDiff = currentDiff();
     const liveLastGCum = rows.length ? rows[rows.length - 1].gCum : 0;
     const investN = investMedalsCount();
-    const diffN = effectiveDiff();
-    const hasDiffInput = (state.diffMode === 'invest' && (state.investYen !== '' || state.medals !== ''))
-                      || (state.diffMode === 'direct' && state.diffCount !== '');
+    const diffN = currentDiff();
+    const hasDiffInput = hasDiffBasis();
     const totalBet = (state.diffMode === 'direct' && numOf(state.inputMedals) > 0)
       ? numOf(state.inputMedals) : (d.totalG > 0 && hasDiffInput ? d.totalG * 3 : investN);
     const liveRate = (totalBet > 0 && (hasDiffInput || investN > 0)) ? (totalBet + diffN) / totalBet * 100 : null;
@@ -2957,7 +3042,7 @@
       }
       if (d.diffCount !== undefined) state.diffCount = d.diffCount;
       if (d.bellPayout !== undefined) state.bellPayout = d.bellPayout;
-      ['diffMode','investYen','medals','lendMode','lendCustom','histTable','histMemo','autoExEnabled','inputMedals'].forEach(k => {
+      ['diffMode','investYen','medals','medalsUnknown','lendMode','lendCustom','histTable','histMemo','autoExEnabled','inputMedals'].forEach(k => {
         if (d[k] !== undefined) state[k] = d[k];
       });
       if (d.lamps) {
@@ -2998,9 +3083,8 @@
       HanahanaCalc.HANAHANA_SETTINGS[k].name + ' ' + ((probs[k] || 0) * 100).toFixed(1) + '%'
     ).join(' / ');
     const autoEx = (r.autoExcluded || []).map(k => HanahanaCalc.HANAHANA_SETTINGS[k].name).join(',') || 'なし';
-    const diff = effectiveDiff();
-    const hasDiff = (state.diffMode === 'invest' && (state.investYen !== '' || state.medals !== ''))
-                 || (state.diffMode === 'direct' && state.diffCount !== '');
+    const diff = currentDiff();
+    const hasDiff = hasDiffBasis();
     let payoutTxt = '未入力';
     if (d.totalG > 0 && hasDiff) {
       const investN = investMedalsCount();
@@ -3315,6 +3399,7 @@
     b.classList.toggle('on', state.lendCustom === '' && parseInt(b.dataset.lend, 10) === state.lendMode));
   applyStartMode();
   applyMainView();
+  applyMedalsUnknownUI();
   refreshMuteBtn();
   update();
 })();
