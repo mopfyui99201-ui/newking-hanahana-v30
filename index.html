@@ -355,16 +355,18 @@
     font-variant-numeric:tabular-nums;
   }
   .bonus-add-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0; }
-  .bonus-add-grid button { padding:13px 4px; font-size:.85rem; font-weight:900; border:none; border-radius:10px; cursor:pointer; letter-spacing:.05em; }
+  .bonus-add-grid button { padding:13px 4px; font-size:.85rem; font-weight:900; border:none; border-radius:10px; cursor:pointer; letter-spacing:.05em; line-height:1.3; }
   .bonus-add-grid button:active { transform:scale(.96); }
+  .bonus-add-grid.three { grid-template-columns:1fr 1fr .72fr; }
+  .bonus-add-grid.three button { font-size:.76rem; padding:11px 2px; letter-spacing:0; }
   .slump-wrap { margin-top:10px; }
   .slump-stats { display:flex; gap:6px; margin-bottom:6px; flex-wrap:wrap; }
   .slump-stat {
     flex:1 1 28%; min-width:0; background:rgba(20,35,60,.5); border:1px solid #1d3355; border-radius:7px;
     padding:6px 4px; text-align:center; overflow:hidden;
   }
-  .slump-stat .s-name { font-size:.55rem; color:#7c93b8; letter-spacing:.08em; }
-  .slump-stat .s-val { font-size:.95rem; font-weight:900; font-variant-numeric:tabular-nums; }
+  .slump-stat .s-name { font-size:.55rem; color:#7c93b8; letter-spacing:.08em; white-space:nowrap; }
+  .slump-stat .s-val { font-size:clamp(.78rem, 3.6vw, .95rem); font-weight:900; font-variant-numeric:tabular-nums; white-space:nowrap; }
   .slump-stat.s-hi .s-val { color:var(--gold-hi); text-shadow:0 0 8px rgba(255,209,102,.5); }
   .slump-stat.s-lo .s-val { color:#ff8a95; }
   .slump-stat.s-cur .s-val { color:var(--neon); text-shadow:0 0 8px rgba(77,255,184,.5); }
@@ -619,14 +621,22 @@
   /* 投資入力ステッパー */
   .invest-row { flex:1; min-width:0; display:flex; gap:6px; align-items:center; }
   .invest-row input { flex:1; min-width:0; }
+  .invest-row .mini-plus { flex:0 0 42px; padding:9px 0; font-size:.92rem; }
   .mini-plus {
     flex:0 0 44px; padding:10px 0; border:none; border-radius:8px;
     background:linear-gradient(180deg,var(--neon),#1fae85); color:#04121a;
-    font-size:1rem; font-weight:900; cursor:pointer;
+    font-size:1rem; font-weight:900; cursor:pointer; line-height:1.2;
   }
+  .mini-plus.mini-minus { background:linear-gradient(180deg,#5a6880,#3a4458); color:#dfe6f5; }
   .mini-plus:active { transform:scale(.92); }
+  .lend-row { flex-wrap:wrap; }
+  .lend-row .fname { flex:0 0 100%; margin-bottom:2px; }
+  .lend-row .lend-chips { flex:1 1 100%; }
   .lend-chips { flex:1; min-width:0; display:flex; gap:6px; flex-wrap:wrap; }
-  .lend-chips .excl-chip { flex:1 1 30%; min-width:62px; font-size:.62rem; padding:7px 2px; }
+  .lend-chips .excl-chip {
+    flex:1 1 30%; min-width:56px; font-size:.6rem; padding:8px 2px;
+    line-height:1.35; white-space:nowrap;
+  }
   .medal-row { flex:1; min-width:0; display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
   .medal-row input { flex:1 1 80px; min-width:60px; }
   .medal-row .excl-chip { flex:0 0 auto; max-width:100%; white-space:nowrap; font-size:.6rem; padding:7px 8px; }
@@ -837,6 +847,7 @@
     font-family:"Courier New", ui-monospace, Menlo, monospace;
     font-weight:900; font-size:clamp(.85rem, 4.6vw, 1.05rem);
     font-variant-numeric:tabular-nums; letter-spacing:.03em;
+    white-space:nowrap;
     text-shadow:0 0 5px currentColor, 0 0 12px currentColor, 0 0 22px currentColor;
   }
   .led-red   { color:#ff3b47; }
@@ -865,7 +876,6 @@
   .graph-dual .slump-stats { grid-column:1 / -1; }
 
   /* 当選記録クイックボタン3列 */
-  .bonus-add-grid.three { grid-template-columns:1fr 1fr .72fr; }
   .bonus-add-grid .btn-undo { background:#2c3350; color:#aebcf0; }
 
   /* ============ 過去データ・履歴 ============ */
@@ -914,6 +924,30 @@
     .lend-chips { flex-wrap:wrap; }
     .excl-grid { flex-wrap:wrap; }
     .past-metrics { grid-template-columns:repeat(6,1fr); }
+  }
+
+  /* ============ スマホ幅（〜430px）文字見切れ一括防止 ============ */
+  @media (max-width: 430px) {
+    /* 上段LEDカウンター：桁あふれ防止でフォントを縮小＋折返し禁止 */
+    .led-num { font-size:clamp(.68rem, 3.5vw, .92rem); }
+    .meter.sm .led-num { font-size:clamp(.58rem, 3vw, .78rem); }
+    .led-xl { font-size:clamp(1.02rem, 5.4vw, 1.4rem) !important; }
+    .m-tag { font-size:.5rem; white-space:normal; line-height:1.2; }
+    .meter, .hero-cell { min-width:0; }
+    /* 当選記録3列ボタン：全文字が収まるサイズに縮小 */
+    .bonus-add-grid.three button { font-size:.68rem; padding:10px 2px; }
+    .bonus-add-grid button { letter-spacing:0; }
+    /* 貸出レートチップ：1行3個でゆとりを持たせる */
+    .lend-chips .excl-chip { min-width:0; font-size:.56rem; }
+    /* グラフ見出し・凡例 */
+    .lamp-sec-title { font-size:.6rem; }
+    .hitbar-head { font-size:.52rem; }
+  }
+  @media (max-width: 360px) {
+    .led-num { font-size:clamp(.62rem, 3.3vw, .85rem); }
+    .meter.sm .led-num { font-size:clamp(.54rem, 2.8vw, .72rem); }
+    .led-xl { font-size:clamp(.95rem, 5vw, 1.25rem) !important; }
+    .bonus-add-grid.three button { font-size:.62rem; }
   }
 </style>
 </head>
@@ -1027,13 +1061,14 @@
         </div>
         <div class="bonus-row">
           <span class="fname">当選時G数</span>
-          <input type="number" id="bonusG" inputmode="numeric" min="0" placeholder="空欄=現在G自動／累計G・カウンター絶対Gも可">
+          <input type="number" id="bonusG" inputmode="numeric" min="0" placeholder="例: 142（空欄=現在G）">
         </div>
         <div class="bonus-add-grid three">
           <button id="bonusAddBig" style="background:linear-gradient(180deg,#ff5470,#c8161e);color:#fff;">🔴 BIG 当選記録</button>
           <button id="bonusAddReg" style="background:linear-gradient(180deg,#35e0c8,#1d8f8a);color:#04121a;">🔵 REG 当選記録</button>
           <button id="bonusUndo" class="btn-undo">⏪ -1取消</button>
         </div>
+        <div class="diff-result" id="bonusWarn" style="display:none;margin:6px 0 0;color:#ff8a95;font-weight:800;"></div>
       </div>
 
       <div class="lamp-sec-title">📈 差枚推移グラフ（0枚基準・最高差枚ハイライト）</div>
@@ -1199,10 +1234,11 @@
         <span class="fname">投資(千円)</span>
         <div class="invest-row">
           <input type="number" id="investYen" inputmode="numeric" min="0" placeholder="0">
+          <button class="mini-plus mini-minus" id="investMinus">-1</button>
           <button class="mini-plus" id="investPlus">+1</button>
         </div>
       </div>
-      <div class="field-row">
+      <div class="field-row lend-row">
         <span class="fname">貸出枚数(1千円)</span>
         <div class="lend-chips" id="lendChips">
           <button class="excl-chip" data-lend="46">20S·46</button>
@@ -2005,10 +2041,15 @@
     return state.diffCount !== '';
   }
   // 【Single Source of Truth】全画面共通の現在差枚数
-  // 優先順位: 実測持ちメダル > ボーナス履歴実績 > 差枚入力/理論推定
+  // 優先順位: 実測持ちメダル > 投資モードの投資ベース推定 > ボーナス履歴実績 > 差枚入力
   function currentDiff() {
     if (medalsMeasured()) {
       return numOf(state.medals) - numOf(state.investYen) * lendRate();
+    }
+    // 投資モードで投資額が入力済みなら投資ベースの差枚を優先し、
+    // +1/-1ボタンや投資入力に現在差枚LED・スランプグラフが即時連動するようにする
+    if (state.diffMode === 'invest' && numOf(state.investYen) > 0) {
+      return effectiveDiff();
     }
     const rows = bonusCumRows();
     if (rows.length) return rows[rows.length - 1].diff;
@@ -2080,12 +2121,16 @@
     }
     update();
   });
-  $('investPlus').addEventListener('click', () => {
-    state.investYen = numOf(state.investYen) + 1;
-    $('investYen').value = state.investYen;
-    sfxTap();
+  // 投資 ±1: 状態更新→localStorage保存→LED/スランプグラフ再描画まで update() で一括実行
+  function changeInvest(delta) {
+    const v = Math.max(0, numOf(state.investYen) + delta);
+    state.investYen = v;
+    $('investYen').value = v;
+    sfxTap(delta > 0);
     update();
-  });
+  }
+  $('investPlus').addEventListener('click', () => changeInvest(1));
+  $('investMinus').addEventListener('click', () => changeInvest(-1));
   $('investYen').addEventListener('input', e => { state.investYen = e.target.value; update(); });
   $('medals').addEventListener('input', e => { state.medals = e.target.value; update(); });
   // 持ちメダル不明モード: ONで入力欄を無効化し理論推定に切替
@@ -2299,6 +2344,24 @@
       return { rec: r, idx: i + 1, g, gCum, diff, run };
     });
   }
+  // ボーナス記録の累計Gが総Gを上回る場合、総ゲーム数を自動同期（合算タブは内訳不明のため対象外）
+  function syncTotalGFromBonus(cumG) {
+    if (state.activeTab === 'both') return;
+    const t = curTab();
+    const n = Math.max(0, Math.floor(cumG));
+    if (n <= tabTotalG(t)) return;
+    if (t.totalG !== '' && t.totalG != null) {
+      t.totalG = String(n);
+      $('totalG').value = t.totalG;
+    } else {
+      t.currentG = String(numOf(t.startG) + n);
+      $('currentG').value = t.currentG;
+    }
+  }
+  function hideBonusWarn() {
+    const w = $('bonusWarn');
+    if (w) w.style.display = 'none';
+  }
   function recordBonus(type) {
     const d = activeData();
     const payEl = type === 'big' ? $('payBig') : $('payReg');
@@ -2309,21 +2372,38 @@
     const positions = bonusPositions();
     const lastPos = positions.length ? positions[positions.length - 1] : baseAbs;
     const gi = $('bonusG').value.trim();
+    const giNum = (gi !== '' && isFinite(parseInt(gi, 10))) ? Math.max(0, parseInt(gi, 10)) : null;
     let pos;
-    if (gi !== '' && isFinite(parseInt(gi, 10))) {
-      const inp = Math.max(0, parseInt(gi, 10));
+    if (giNum != null) {
       // 打ち始めGより大きい入力はデータカウンター絶対Gとみなし、そのまま絶対位置に。
       // それ以外は自分基準の累計Gとして打ち始めGを足して絶対位置化する
-      pos = (baseAbs > 0 && inp > baseAbs) ? inp : baseAbs + inp;
+      pos = (baseAbs > 0 && giNum > baseAbs) ? giNum : baseAbs + giNum;
     } else {
       pos = baseAbs + d.totalG; // 空欄=現在G（自分基準）→ 絶対位置
     }
+    // 前回当選位置より前への逆行記録を防止（系列破壊・0G誤登録の防止）
+    if (pos < lastPos) pos = lastPos;
     const g = Math.max(0, pos - lastPos);
+    // 総ゲーム数も当選時G数も実質0のまま押された場合は0Gで誤登録せず入力を促す
+    if (g <= 0 && d.totalG <= 0 && (giNum == null || giNum <= 0)) {
+      const w = $('bonusWarn');
+      if (w) {
+        w.textContent = '⚠️ 当選G数（または総回転数）を入力してください';
+        w.style.display = '';
+      }
+      $('bonusG').focus();
+      $('bonusG').select();
+      sfxTap(true);
+      return;
+    }
     state.bonusLog.push({
       id: Date.now() + Math.floor(Math.random() * 1000),
       type, g, pos, payout, ts: Date.now()
     });
     $('bonusG').value = '';
+    hideBonusWarn();
+    // 記録した累計Gが総Gを上回る場合は総ゲーム数を自動更新・同期
+    syncTotalGFromBonus(pos - baseAbs);
     sfxChime(type === 'big');
     update();
   }
@@ -2336,7 +2416,12 @@
     // ---- ライブ現在地ポイント（投資・持ちメダル・差枚入力と100%連動） ----
     const d = activeData();
     const lastGCum = rows.length ? rows[rows.length - 1].gCum : 0;
-    const liveG = Math.max(lastGCum, d.totalG);
+    let liveG = Math.max(lastGCum, d.totalG);
+    // 総G未入力でも投資モードなら投資枚数÷3枚/Gを目安Gとして現在地をプロットし、
+    // +1/-1押下ごとにグラフがリアルタイムで推移するようにする
+    if (liveG <= 0 && state.diffMode === 'invest' && numOf(state.investYen) > 0) {
+      liveG = Math.max(1, Math.round(numOf(state.investYen) * lendRate() / BELLMODEL.BET_PER_GAME));
+    }
     const hasLive = hasDiffBasis() && liveG > 0;
     const liveDiff = hasLive ? currentDiff() : null;
     const lastDiff = rows.length ? rows[rows.length - 1].diff : null;
@@ -2612,6 +2697,7 @@
   });
   $('payBig').addEventListener('input', e => { state.payBig = e.target.value; });
   $('payReg').addEventListener('input', e => { state.payReg = e.target.value; });
+  $('bonusG').addEventListener('input', hideBonusWarn);
 
   // ---------- 計算・描画 ----------
   function observedFreq(total, count) {
