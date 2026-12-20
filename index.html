@@ -950,6 +950,183 @@
     .led-xl { font-size:clamp(.95rem, 5vw, 1.25rem) !important; }
     .bonus-add-grid.three button { font-size:.62rem; }
   }
+  /* レスポンシブ・ハマりG入力・カチカチくん・編集モーダル・ランプ1行横並び */
+  .hamari-ctrl {
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    margin-top: 6px;
+  }
+  .hamari-ctrl input {
+    width: 66px; min-width: 0; background: #070d1a; border: 1px solid #24406c;
+    border-radius: 6px; color: #3ae2ff; font-size: .78rem; font-weight: 800;
+    padding: 4px 5px; text-align: right; outline: none; font-variant-numeric: tabular-nums;
+  }
+  .hamari-ctrl input:focus { border-color: #3ae2ff; box-shadow: 0 0 8px rgba(58,226,255,.35); }
+  .hamari-ctrl input:disabled { opacity: .45; }
+  .hamari-quick { display: flex; justify-content: center; gap: 3px; margin-top: 5px; }
+  .hamari-quick button {
+    flex: 1; max-width: 48px; padding: 4px 2px; font-size: .58rem; font-weight: 800;
+    border: 1px solid #24406c; border-radius: 5px; background: #0d182d; color: #9ec8f5;
+    cursor: pointer; touch-action: manipulation;
+  }
+  .hamari-quick button:active { transform: scale(.92); background: #1a3058; }
+  .hamari-quick button:disabled { opacity: .4; cursor: default; }
+
+  .kachi-deck {
+    margin: 0 0 10px; padding: 10px; border-radius: 14px;
+    background: linear-gradient(180deg, #171a24 0%, #0b0d14 100%);
+    border: 2px solid #3f3418;
+    box-shadow: inset 0 1px 0 rgba(255,240,180,.1), 0 6px 18px rgba(0,0,0,.55);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .kachi-deck.minus-mode {
+    border-color: #ff3b5c;
+    box-shadow: 0 0 18px rgba(255,59,92,.45), inset 0 0 20px rgba(255,59,92,.14);
+  }
+  .kachi-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .kachi-title {
+    font-size: .62rem; font-weight: 900; letter-spacing: .16em; color: var(--gold-hi);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .kachi-target-chip {
+    font-size: .5rem; font-weight: 800; letter-spacing: .04em;
+    padding: 2px 6px; border-radius: 999px;
+    background: rgba(77,255,184,.12); border: 1px solid rgba(77,255,184,.4);
+    color: var(--neon);
+  }
+  .kachi-toggles { display: flex; gap: 6px; align-items: center; width: 100%; }
+  .kachi-ab-btn {
+    flex: 1 1 54%; padding: 8px 6px; border-radius: 9px;
+    border: 1px solid #3a4660; background: linear-gradient(180deg,#1d2638,#0f1522);
+    color: #dfe9ff; font-size: .66rem; font-weight: 900; letter-spacing: .03em;
+    cursor: pointer; touch-action: manipulation; white-space: nowrap;
+  }
+  .kachi-ab-btn.is-both {
+    border-color: var(--gold); background: linear-gradient(180deg,#3d2f0e,#241905);
+    color: var(--gold-hi); box-shadow: 0 0 10px rgba(212,175,55,.3);
+  }
+  .kachi-ab-btn.is-prev {
+    border-color: #6ad8ff; background: linear-gradient(180deg,#103048,#091c2c);
+    color: #bfefff;
+  }
+  .kachi-mode-btn {
+    flex: 1 1 46%; padding: 8px 6px; border-radius: 9px;
+    border: 1px solid #1fae85; background: linear-gradient(180deg,#114738,#0a2a21);
+    color: #9fffe0; font-size: .68rem; font-weight: 900; letter-spacing: .05em;
+    cursor: pointer; touch-action: manipulation; white-space: nowrap;
+    transition: all .15s;
+  }
+  .kachi-mode-btn.minus {
+    border-color: #ff4769; background: linear-gradient(180deg,#a31220,#5c0814);
+    color: #fff; box-shadow: 0 0 14px rgba(255,71,105,.65);
+  }
+  .kachi-mode-btn:active, .kachi-ab-btn:active { transform: scale(.95); }
+  .kachi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 340px) {
+    .kachi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kachi-btn {
+    position: relative; min-width: 0; max-width: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    min-height: 118px; padding: 9px 4px 8px; border-radius: 12px;
+    border: 2px solid #2e374d; border-bottom-width: 4px;
+    background: linear-gradient(180deg, #161b2a 0%, #090c14 100%);
+    color: var(--txt); cursor: pointer; touch-action: manipulation; user-select: none;
+    transition: transform .08s, border-color .18s, box-shadow .18s; overflow: hidden;
+  }
+  .kachi-btn::before {
+    content: '+1'; position: absolute; top: 4px; right: 5px;
+    font-size: .5rem; font-weight: 900; color: rgba(77,255,184,.72); letter-spacing: .02em;
+  }
+  .kachi-deck.minus-mode .kachi-btn {
+    border-color: #ff4769;
+    box-shadow: 0 0 12px rgba(255,71,105,.45), inset 0 0 16px rgba(255,71,105,.18);
+    background: linear-gradient(180deg, #2a0d16 0%, #12050a 100%);
+  }
+  .kachi-deck.minus-mode .kachi-btn::before {
+    content: '−1'; color: #ff8a9e; text-shadow: 0 0 6px rgba(255,71,105,.8);
+  }
+  .kachi-btn:active { transform: scale(.94); }
+  .kachi-btn.tap-flash {
+    box-shadow: 0 0 18px rgba(77,255,184,.65), inset 0 0 18px rgba(77,255,184,.25);
+    border-color: var(--neon);
+  }
+  .kachi-deck.minus-mode .kachi-btn.tap-flash {
+    box-shadow: 0 0 22px rgba(255,71,105,.9), inset 0 0 22px rgba(255,71,105,.35);
+    border-color: #ff8a9e;
+  }
+  .kachi-btn .k-icon { font-size: .95rem; line-height: 1; }
+  .kachi-btn .k-label { font-size: .58rem; font-weight: 800; color: #c7d4ea; line-height: 1.2; text-align: center; margin-top: 2px; }
+  .kachi-btn .k-count {
+    font-size: clamp(1.22rem, 5.2vw, 1.55rem); font-weight: 900; line-height: 1.05;
+    color: var(--gold-hi); font-variant-numeric: tabular-nums; margin: 4px 0 2px;
+    text-shadow: 0 0 10px rgba(245,230,173,.25);
+  }
+  .kachi-btn .k-prob {
+    font-size: clamp(.62rem, 2.7vw, .72rem); font-weight: 900;
+    font-variant-numeric: tabular-nums; color: #7c93b8; white-space: nowrap;
+  }
+  .kachi-btn .k-tier {
+    font-size: .5rem; font-weight: 900; letter-spacing: .03em;
+    padding: 1px 5px; border-radius: 999px; margin-top: 2px;
+    background: rgba(124,147,184,.14); color: #7c93b8; white-space: nowrap;
+  }
+  .rate-s5 { color: #ffd166 !important; text-shadow: 0 0 8px rgba(255,209,102,.55); }
+  .rate-s4 { color: #4dffb8 !important; text-shadow: 0 0 8px rgba(77,255,184,.45); }
+  .rate-s3 { color: #6ad8ff !important; }
+  .rate-s2 { color: #5b9bff !important; }
+  .rate-s1 { color: #ff5470 !important; text-shadow: 0 0 8px rgba(255,84,112,.45); }
+  .tier-s5 { background: rgba(255,209,102,.18) !important; color: #ffd166 !important; border: 1px solid rgba(255,209,102,.5); }
+  .tier-s4 { background: rgba(77,255,184,.16) !important; color: #4dffb8 !important; border: 1px solid rgba(77,255,184,.45); }
+  .tier-s3 { background: rgba(106,216,255,.14) !important; color: #6ad8ff !important; border: 1px solid rgba(106,216,255,.35); }
+  .tier-s2 { background: rgba(91,155,255,.14) !important; color: #5b9bff !important; border: 1px solid rgba(91,155,255,.35); }
+  .tier-s1 { background: rgba(255,84,112,.16) !important; color: #ff7b90 !important; border: 1px solid rgba(255,84,112,.45); }
+  .kachi-deck:not(.minus-mode) .kachi-btn.tier-border-s5 { border-bottom-color: #ffd166; }
+  .kachi-deck:not(.minus-mode) .kachi-btn.tier-border-s4 { border-bottom-color: #4dffb8; }
+  .kachi-deck:not(.minus-mode) .kachi-btn.tier-border-s3 { border-bottom-color: #6ad8ff; }
+  .kachi-deck:not(.minus-mode) .kachi-btn.tier-border-s2 { border-bottom-color: #5b9bff; }
+  .kachi-deck:not(.minus-mode) .kachi-btn.tier-border-s1 { border-bottom-color: #ff5470; }
+  .kachi-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 6px; font-size: .54rem; color: #7c93b8; font-variant-numeric: tabular-nums;
+  }
+  .suika-prob {
+    font-size: .62rem; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; color: #7c93b8;
+  }
+  .edit-type-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: 1; }
+  .edit-type-btn {
+    padding: 9px 0; border-radius: 8px; border: 1px solid #3a4458; background: #0c0d12;
+    color: #aebcf0; font-size: .82rem; font-weight: 900; cursor: pointer;
+  }
+  .edit-type-btn.big.on {
+    background: linear-gradient(180deg,#ff5470,#c8161e); color: #fff; border-color: #ff8a95;
+    box-shadow: 0 0 12px rgba(255,84,112,.45);
+  }
+  .edit-type-btn.reg.on {
+    background: linear-gradient(180deg,#35e0c8,#1d8f8a); color: #04121a; border-color: #8df7e6;
+    box-shadow: 0 0 12px rgba(53,224,200,.45);
+  }
+  .edit-modal-ops { display: flex; gap: 8px; margin-top: 12px; }
+  .edit-modal-ops button { flex: 1; margin-top: 0; }
+  .btn-ghost-cancel {
+    padding: 10px; border-radius: 9px; border: 1px solid #3a3a48;
+    background: transparent; color: #d8dee4; font-size: .75rem; font-weight: 800; cursor: pointer;
+  }
+
+  /* スマホ幅（〜430px）ランプボタン1行横並び最適化 */
+  @media (max-width: 430px) {
+    .lamp-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+    .lamp-grid.five { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+    .lamp-btn { padding: 6px 2px 5px; font-size: .62rem; gap: 4px; min-width: 0; }
+    .lamp-btn .lb-top { gap: 2px; min-height: 15px; }
+    .lamp-btn .dot { width: 9px; height: 9px; }
+    .lamp-btn .lb-label { font-size: .62rem; overflow: visible; }
+    .lamp-btn .cnt { font-size: .6rem; }
+    .lamp-btn .lb-step { gap: 2px; }
+    .lamp-btn .lb-step button { padding: 6px 0; font-size: .74rem; }
+  }
 </style>
 </head>
 <body>
@@ -1037,7 +1214,19 @@
         <div class="meter"><div class="m-tag">総回転数</div><div class="led-num led-white" id="ctrTotal">0</div></div>
       </div>
       <div class="meter-hero">
-        <div class="hero-cell"><div class="m-tag">現在スタート（ハマリG）</div><div class="led-num led-cyan led-xl" id="ctrStart">—</div></div>
+        <div class="hero-cell">
+          <div class="m-tag">現在スタート（ハマリG）</div>
+          <div class="led-num led-cyan led-xl" id="ctrStart">0</div>
+          <div class="hamari-ctrl">
+            <input type="number" id="ctrHamariInput" inputmode="numeric" min="0" placeholder="0" aria-label="現在スタート（ハマりG）">
+            <span style="font-size:.6rem;color:#7c93b8;font-weight:800;">G</span>
+          </div>
+          <div class="hamari-quick">
+            <button type="button" data-hadd="10">+10</button>
+            <button type="button" data-hadd="50">+50</button>
+            <button type="button" data-hadd="100">+100</button>
+          </div>
+        </div>
         <div class="hero-cell"><div class="m-tag">現在差枚数</div><div class="led-num led-white led-xl" id="ctrDiff">—</div></div>
       </div>
       <div class="meter-grid sub">
@@ -1046,6 +1235,56 @@
         <div class="meter sm"><div class="m-tag">実戦機械割</div><div class="led-num led-gold" id="ctrRate">—</div></div>
         <div class="meter sm"><div class="m-tag">最高連チャン</div><div class="led-num led-green" id="ctrRen">—</div></div>
         <div class="meter sm"><div class="m-tag">現在連チャン</div><div class="led-num led-cyan" id="ctrRenNow">—</div></div>
+      </div>
+    </div>
+
+    <!-- カチカチくん共有マウント位置（VIEW1: 現状） -->
+    <div id="kachiSlotCounter">
+      <div class="kachi-deck" id="kachiDeck">
+        <div class="kachi-head">
+          <div class="kachi-title">
+            <span>⏱ 小役カウンター</span>
+            <span class="kachi-target-chip" id="kachiTargetChip">加算先: 自分(A)</span>
+          </div>
+          <div class="kachi-toggles">
+            <button type="button" class="kachi-ab-btn" id="kachiABToggle">A: 自分のみ</button>
+            <button type="button" class="kachi-mode-btn" id="kachiModeToggle">＋ 加算モード</button>
+          </div>
+        </div>
+        <div class="kachi-grid">
+          <button type="button" class="kachi-btn" data-kachi="bell" id="kachiBtnBell">
+            <span class="k-icon">🔔</span>
+            <span class="k-label">通常ベル</span>
+            <span class="k-count" id="kachiBellNum">0</span>
+            <span class="k-prob" id="kachiBellProb">—</span>
+            <span class="k-tier" id="kachiBellTier">—</span>
+          </button>
+          <button type="button" class="kachi-btn" data-kachi="normalSuika" id="kachiBtnSuika">
+            <span class="k-icon">🍉</span>
+            <span class="k-label">通常スイカ</span>
+            <span class="k-count" id="normalSuikaNum">0</span>
+            <span class="k-prob" id="kachiSuikaProb">—</span>
+            <span class="k-tier" id="kachiSuikaTier">—</span>
+          </button>
+          <button type="button" class="kachi-btn" data-kachi="normalCherry" id="kachiBtnCherry">
+            <span class="k-icon">🍒</span>
+            <span class="k-label">通常チェリー</span>
+            <span class="k-count" id="normalCherryNum">0</span>
+            <span class="k-prob" id="kachiCherryProb">—</span>
+            <span class="k-tier" id="kachiCherryTier">—</span>
+          </button>
+          <button type="button" class="kachi-btn" data-kachi="bigSuika" id="kachiBtnBigSuika">
+            <span class="k-icon">🌺</span>
+            <span class="k-label">BIG中スイカ</span>
+            <span class="k-count" id="bigSuikaNum">0</span>
+            <span class="k-prob" id="kachiBigSuikaProb">—</span>
+            <span class="k-tier" id="kachiBigSuikaTier">—</span>
+          </button>
+        </div>
+        <div class="kachi-foot">
+          <span id="kachiDenomInfo">分母: 総G 0G / BIG 0回(0G)</span>
+          <span id="kachiHintInfo">片手タップで +1</span>
+        </div>
       </div>
     </div>
 
@@ -1140,6 +1379,9 @@
     </div>
   </div>
 
+  <!-- カチカチくん共有マウント位置（VIEW2: 設定判別） -->
+  <div id="kachiSlotJudge"></div>
+
   <!-- ===== 下部操作パネル ===== -->
   <div class="bottom-panel">
     <div class="panel-title">— SETTING ANALYZER —</div>
@@ -1164,7 +1406,11 @@
       <input type="number" id="currentG" inputmode="numeric" min="0" placeholder="0">
     </div>
     <div class="field-row">
-      <span class="fname">総ゲーム数</span>
+      <span class="fname">現在スタート（ハマりG）</span>
+      <input type="number" id="hamariG" inputmode="numeric" min="0" placeholder="0">
+    </div>
+    <div class="field-row">
+      <span class="fname">総ゲーム数 <span class="auto-note" id="bonusGSumNote"></span></span>
       <input type="number" id="totalG" inputmode="numeric" min="0" placeholder="自動計算">
     </div>
 
@@ -1184,36 +1430,24 @@
     <div class="lamp-sec-title">BIG後半 ビタ押しサイドランプ</div>
     <div class="lamp-grid five" id="sideGrid"></div>
 
-    <div class="lamp-sec-title">スイカ示唆</div>
+    <div class="lamp-sec-title">REG中スイカ・特殊示唆</div>
     <div class="suika-grid">
       <div class="suika-box">
         <div class="name">REG中 スイカ揃い</div>
         <div class="num" id="regSuikaNum">0</div>
+        <div class="suika-prob" id="regSuikaProb">—</div>
         <div class="mini"><button class="p" data-suika="reg" data-d="1">+1</button><button class="m" data-suika="reg" data-d="-1">-1</button></div>
-      </div>
-      <div class="suika-box">
-        <div class="name">BIG前半 スイカ出現</div>
-        <div class="num" id="bigSuikaNum">0</div>
-        <div class="mini"><button class="p" data-suika="big" data-d="1">+1</button><button class="m" data-suika="big" data-d="-1">-1</button></div>
-      </div>
-      <div class="suika-box">
-        <div class="name">通常時 スイカ</div>
-        <div class="num" id="normalSuikaNum">0</div>
-        <div class="mini"><button class="p" data-suika="nsuika" data-d="1">+1</button><button class="m" data-suika="nsuika" data-d="-1">-1</button></div>
-      </div>
-      <div class="suika-box">
-        <div class="name">通常時 チェリー</div>
-        <div class="num" id="normalCherryNum">0</div>
-        <div class="mini"><button class="p" data-suika="ncherry" data-d="1">+1</button><button class="m" data-suika="ncherry" data-d="-1">-1</button></div>
       </div>
       <div class="suika-box">
         <div class="name">特殊点滅</div>
         <div class="num" id="retroFlashNum">0</div>
+        <div class="suika-prob" id="retroFlashSub">高設定示唆</div>
         <div class="mini"><button class="p" data-rct="retroFlash" data-d="1">+1</button><button class="m" data-rct="retroFlash" data-d="-1">-1</button></div>
       </div>
       <div class="suika-box">
         <div class="name">レトロサウンド</div>
         <div class="num" id="retroSoundNum">0</div>
+        <div class="suika-prob" id="retroSoundSub">高設定示唆</div>
         <div class="mini"><button class="p" data-rct="retroSound" data-d="1">+1</button><button class="m" data-rct="retroSound" data-d="-1">-1</button></div>
       </div>
     </div>
@@ -1344,6 +1578,32 @@
   </div>
 </div>
 
+<!-- ボーナス履歴 編集モーダル -->
+<div class="modal-overlay" id="bonusEditModal" style="display:none;">
+  <div class="modal-box" style="max-width:360px;">
+    <div class="modal-title" id="bonusEditTitle">✏️ ボーナス履歴を編集</div>
+    <div class="field-row">
+      <span class="fname">スタートG</span>
+      <input type="number" id="editBonusG" inputmode="numeric" min="0" placeholder="0">
+    </div>
+    <div class="field-row">
+      <span class="fname">種別</span>
+      <div class="edit-type-row">
+        <button type="button" class="edit-type-btn big" id="editBonusTypeBig">BIG</button>
+        <button type="button" class="edit-type-btn reg" id="editBonusTypeReg">REG</button>
+      </div>
+    </div>
+    <div class="field-row">
+      <span class="fname">獲得枚数</span>
+      <input type="number" id="editBonusPay" inputmode="numeric" min="0" placeholder="312">
+    </div>
+    <div class="edit-modal-ops">
+      <button type="button" class="btn-ghost-cancel" id="bonusEditCancel">キャンセル</button>
+      <button type="button" class="btn-apply" id="bonusEditSave">保存して再計算</button>
+    </div>
+  </div>
+</div>
+
 <!-- 使い方マニュアルモーダル -->
 <div class="modal-overlay" id="manualModal" style="display:none;">
   <div class="modal-box">
@@ -1425,7 +1685,7 @@
   </div>
 </div>
 
-<script src="calc.js"></script>
+<script src="calc.js?v=20261221"></script>
 <script>
 (function () {
   'use strict';
@@ -1433,12 +1693,20 @@
   const LS_KEY = 'hanahana-v30-state-v1';
 
   // データセット: 自分 / 前任者 / 合算（計算は選択中タブのデータで実行）
+  function makeEmptyTab() {
+    return {
+      startG:'', currentG:'', totalG:'', hamariG:'',
+      big:0, reg:0, bell:'',
+      normalSuika:0, normalCherry:0, bigSuika:0
+    };
+  }
   const state = {
     activeTab: 'self',
     tabs: {
-      self: { startG:'', currentG:'', totalG:'', big:0, reg:0, bell:'' },
-      prev: { startG:'', currentG:'', totalG:'', big:0, reg:0, bell:'' }
+      self: makeEmptyTab(),
+      prev: makeEmptyTab()
     },
+    kachiMinusMode: false, // カチカチくん減算モード
     diffCount: '',      // 差枚数（枚）
     diffMode: 'direct', // 差枚数入力モード: direct / invest
     investYen: '',      // 投資（千円）
@@ -1466,7 +1734,7 @@
       normalSuika: 0, normalCherry: 0
     },
     // ボーナス履歴＆スランプグラフ
-    bonusLog: [],        // [{id,type:'big'|'reg',g,payout,ts}]
+    bonusLog: [],        // [{id,type:'big'|'reg',g,pos,payout,ts}]
     payBig: '312',       // BIGデフォルト獲得枚数
     payReg: '130',       // REGデフォルト獲得枚数
     excluded: {}
@@ -1474,40 +1742,237 @@
 
   function curTab() { return state.tabs[state.activeTab] || state.tabs.self; }
   function numOf(v) { const n = parseInt(v, 10); return isNaN(n) ? 0 : n; }
-  function tabTotalG(t) {
-    if (t.totalG !== '' && t.totalG != null) return numOf(t.totalG);
-    return Math.max(0, numOf(t.currentG) - numOf(t.startG));
+  function effectiveStartG(t) {
+    if (t === state.tabs.self && state.startMode === 'asa') return 0;
+    return Math.max(0, numOf(t.startG));
   }
-  // 表示・計算に使うアクティブデータ（合算タブは両者の総和）
+  function bonusLogTotalG() {
+    return state.bonusLog.reduce((s, r) => s + Math.max(0, numOf(r.g)), 0);
+  }
+  function tabTotalG(t) {
+    const sG = effectiveStartG(t);
+    const hasCur = t.currentG !== '' && t.currentG != null;
+    const isSelf = t === state.tabs.self;
+    const bG = isSelf ? bonusLogTotalG() : 0;
+    const hasHam = t.hamariG !== '' && t.hamariG != null;
+    if (sG > 0 && hasCur) {
+      return Math.max(0, numOf(t.currentG) - sG);
+    }
+    if (isSelf && (state.bonusLog.length > 0 || hasHam)) {
+      const h = hasHam ? Math.max(0, numOf(t.hamariG)) : (t.totalG !== '' && t.totalG != null ? Math.max(0, numOf(t.totalG) - bG) : (hasCur ? Math.max(0, numOf(t.currentG) - sG - bG) : 0));
+      return bG + h;
+    }
+    if (t.totalG !== '' && t.totalG != null) return Math.max(0, numOf(t.totalG));
+    if (hasCur) return Math.max(0, numOf(t.currentG) - sG);
+    return 0;
+  }
+  function tabHamariG(t) {
+    const isSelf = t === state.tabs.self;
+    const tot = tabTotalG(t);
+    if (isSelf) return Math.max(0, tot - bonusLogTotalG());
+    if (t.hamariG !== '' && t.hamariG != null) return Math.max(0, numOf(t.hamariG));
+    return 0;
+  }
+  function activeHamariG() {
+    return state.activeTab === 'prev' ? tabHamariG(state.tabs.prev) : tabHamariG(state.tabs.self);
+  }
+  function syncKachiLamps(d) {
+    state.lamps.normalSuika = d.normalSuika;
+    state.lamps.normalCherry = d.normalCherry;
+    state.lamps.bigSuika = d.bigSuika;
+  }
   function activeData() {
     if (state.activeTab === 'both') {
       const a = state.tabs.self, b = state.tabs.prev;
+      const gA = tabTotalG(a), gB = tabTotalG(b);
+      const totG = gA + gB;
+      const bigA = numOf(a.big), bigB = numOf(b.big);
+      const regA = numOf(a.reg), regB = numOf(b.reg);
+      const hasBellA = a.bell !== '' && a.bell != null;
+      const hasBellB = b.bell !== '' && b.bell != null;
+      const bellVal = (!hasBellA && !hasBellB) ? null : (numOf(a.bell) + numOf(b.bell));
+      const bellTotalG = (hasBellA && hasBellB) ? totG : (hasBellB ? gB : gA);
+      const nsA = Math.max(0, numOf(a.normalSuika)), nsB = Math.max(0, numOf(b.normalSuika));
+      const ncA = Math.max(0, numOf(a.normalCherry)), ncB = Math.max(0, numOf(b.normalCherry));
+      const bsA = Math.max(0, numOf(a.bigSuika)), bsB = Math.max(0, numOf(b.bigSuika));
       return {
-        totalG: tabTotalG(a) + tabTotalG(b),
-        big: numOf(a.big) + numOf(b.big),
-        reg: numOf(a.reg) + numOf(b.reg),
-        bell: (a.bell === '' && b.bell === '') ? null : numOf(a.bell) + numOf(b.bell),
+        totalG: totG,
+        big: bigA + bigB,
+        reg: regA + regB,
+        bell: bellVal,
+        bellTotalG,
+        normalSuika: nsA + nsB,
+        normalSuikaTotalG: nsB > 0 ? totG : gA,
+        normalCherry: ncA + ncB,
+        normalCherryTotalG: ncB > 0 ? totG : gA,
+        bigSuika: bsA + bsB,
+        bigSuikaBig: bsB > 0 ? (bigA + bigB) : bigA,
+        regSuikaReg: regA,
+        hamariG: tabHamariG(a),
         editable: false
       };
     }
     const t = curTab();
+    const totG = tabTotalG(t);
+    const big = t.big === '' ? 0 : Math.max(0, numOf(t.big));
+    const reg = t.reg === '' ? 0 : Math.max(0, numOf(t.reg));
+    const bell = (t.bell === '' || t.bell == null) ? null : Math.max(0, numOf(t.bell));
     return {
-      totalG: tabTotalG(t),
-      big: t.big === '' ? 0 : numOf(t.big),
-      reg: t.reg === '' ? 0 : numOf(t.reg),
-      bell: t.bell === '' ? null : numOf(t.bell),
+      totalG: totG,
+      big, reg, bell,
+      bellTotalG: totG,
+      normalSuika: Math.max(0, numOf(t.normalSuika)),
+      normalSuikaTotalG: totG,
+      normalCherry: Math.max(0, numOf(t.normalCherry)),
+      normalCherryTotalG: totG,
+      bigSuika: Math.max(0, numOf(t.bigSuika)),
+      bigSuikaBig: big,
+      regSuikaReg: reg,
+      hamariG: tabHamariG(t),
       editable: true
     };
   }
+  function buildCalcState(d, overrides) {
+    const lamps = Object.assign({}, state.lamps, {
+      normalSuika: d.normalSuika,
+      normalCherry: d.normalCherry,
+      bigSuika: d.bigSuika
+    });
+    return Object.assign({
+      totalG: d.totalG,
+      big: d.big,
+      reg: d.reg,
+      bell: d.bell,
+      bellTotalG: d.bellTotalG,
+      normalSuikaTotalG: d.normalSuikaTotalG,
+      normalCherryTotalG: d.normalCherryTotalG,
+      bigSuikaBig: d.bigSuikaBig,
+      regSuikaReg: d.regSuikaReg,
+      bigSuikaTracked: d.bigSuika > 0,
+      lamps
+    }, overrides || {});
+  }
 
-  // 入力欄 → 現在タブへ書き戻し / 現在タブ → 入力欄へ反映
   function readFields() {
     if (state.activeTab === 'both') return;
     const t = curTab();
-    t.startG = $('startG').value; t.currentG = $('currentG').value; t.totalG = $('totalG').value;
-    t.big = $('num_big').value; t.reg = $('num_reg').value; t.bell = $('num_bell').value;
+    t.startG = $('startG').value;
+    t.currentG = $('currentG').value;
+    t.hamariG = $('hamariG').value;
+    t.totalG = $('totalG').value;
+    t.big = $('num_big').value;
+    t.reg = $('num_reg').value;
+    t.bell = $('num_bell').value;
   }
-  // 打ち始めモード適用: asa=打ち始めGを0に固定 / toto=途中台の絶対Gを入力
+  function syncGameInputsDOM(skipId) {
+    const both = state.activeTab === 'both';
+    const asa = state.startMode === 'asa';
+    const t = curTab();
+    const d = activeData();
+    const setIf = (id, v) => {
+      const el = $(id);
+      if (!el || id === skipId) return;
+      el.value = v;
+    };
+    if (both) {
+      setIf('startG', '');
+      setIf('currentG', '');
+      setIf('hamariG', d.hamariG > 0 ? String(d.hamariG) : '');
+      setIf('totalG', d.totalG > 0 ? String(d.totalG) : '');
+      setIf('ctrHamariInput', state.tabs.self.hamariG !== '' ? state.tabs.self.hamariG : String(tabHamariG(state.tabs.self)));
+      return;
+    }
+    const isSelf = t === state.tabs.self;
+    const hVal = tabHamariG(t);
+    const hasAny = t.totalG !== '' || t.currentG !== '' || t.hamariG !== '' || (isSelf && state.bonusLog.length > 0);
+    setIf('startG', asa && isSelf ? '0' : t.startG);
+    setIf('currentG', t.currentG);
+    setIf('hamariG', hasAny ? String(hVal) : '');
+    setIf('totalG', hasAny ? String(d.totalG) : '');
+    setIf('ctrHamariInput', hasAny ? String(tabHamariG(state.tabs.self)) : '');
+  }
+  function syncGamesFromHamari(val, skipId) {
+    const t = state.activeTab === 'both' ? state.tabs.self : curTab();
+    const isSelf = t === state.tabs.self;
+    const bG = isSelf ? bonusLogTotalG() : 0;
+    const sG = effectiveStartG(t);
+    if (val === '') {
+      t.hamariG = '';
+      t.totalG = bG > 0 ? String(bG) : '';
+      t.currentG = (bG > 0 || sG > 0) ? String(sG + bG) : '';
+    } else {
+      const h = Math.max(0, numOf(val));
+      const tot = bG + h;
+      t.hamariG = String(h);
+      t.totalG = String(tot);
+      t.currentG = String(sG + tot);
+    }
+    syncGameInputsDOM(skipId);
+    update();
+  }
+  function syncGamesFromCurrentG(val, skipId) {
+    if (state.activeTab === 'both') return;
+    const t = curTab();
+    const isSelf = t === state.tabs.self;
+    const bG = isSelf ? bonusLogTotalG() : 0;
+    const sG = effectiveStartG(t);
+    t.currentG = val;
+    if (val === '') {
+      t.totalG = bG > 0 ? String(bG) : '';
+      t.hamariG = '';
+    } else {
+      const tot = Math.max(0, numOf(val) - sG);
+      t.totalG = String(tot);
+      t.hamariG = String(Math.max(0, tot - bG));
+    }
+    syncGameInputsDOM(skipId);
+    update();
+  }
+  function syncGamesFromStartG(val, skipId) {
+    if (state.activeTab === 'both') return;
+    const t = curTab();
+    const isSelf = t === state.tabs.self;
+    const bG = isSelf ? bonusLogTotalG() : 0;
+    t.startG = val;
+    const sG = effectiveStartG(t);
+    if (t.currentG !== '' && t.currentG != null) {
+      const tot = Math.max(0, numOf(t.currentG) - sG);
+      t.totalG = String(tot);
+      t.hamariG = String(Math.max(0, tot - bG));
+    } else {
+      const h = Math.max(0, numOf(t.hamariG));
+      const tot = bG + h;
+      t.totalG = tot > 0 ? String(tot) : '';
+      t.currentG = (tot > 0 || sG > 0) ? String(sG + tot) : '';
+    }
+    if (isSelf) {
+      let gCum = 0;
+      state.bonusLog.forEach(r => {
+        gCum += Math.max(0, numOf(r.g));
+        r.pos = sG + gCum;
+      });
+    }
+    syncGameInputsDOM(skipId);
+    update();
+  }
+  function syncGamesFromTotalG(val, skipId) {
+    if (state.activeTab === 'both') return;
+    const t = curTab();
+    const isSelf = t === state.tabs.self;
+    const bG = isSelf ? bonusLogTotalG() : 0;
+    const sG = effectiveStartG(t);
+    t.totalG = val;
+    if (val === '') {
+      t.hamariG = '';
+      t.currentG = '';
+    } else {
+      const tot = Math.max(0, numOf(val));
+      t.hamariG = String(Math.max(0, tot - bG));
+      t.currentG = String(sG + tot);
+    }
+    syncGameInputsDOM(skipId);
+    update();
+  }
   function applyStartMode() {
     const asa = state.startMode === 'asa';
     document.querySelectorAll('#startModeBar .tab').forEach(b =>
@@ -1519,12 +1984,17 @@
     const d = activeData();
     const both = state.activeTab === 'both';
     const asa = state.startMode === 'asa';
-    const set = (id, v, dis) => { const el = $(id); el.value = v; el.disabled = dis; };
-    // 朝イチモード: 打ち始めGは0固定（表示・内部値とも）
-    if (asa && !both) curTab().startG = '0';
-    set('startG', both ? '' : (asa ? '0' : curTab().startG), both || asa);
+    const set = (id, v, dis) => { const el = $(id); if (!el) return; el.value = v; el.disabled = dis; };
+    if (asa && state.activeTab === 'self') state.tabs.self.startG = '0';
+    const isSelfAsa = asa && state.activeTab === 'self';
+    const hasAny = both || curTab().totalG !== '' || curTab().currentG !== '' || curTab().hamariG !== '' || (state.activeTab === 'self' && state.bonusLog.length > 0);
+    set('startG', both ? '' : (isSelfAsa ? '0' : curTab().startG), both || isSelfAsa);
     set('currentG', both ? '' : curTab().currentG, both);
-    set('totalG', both ? '' : curTab().totalG, both);
+    set('hamariG', hasAny ? String(d.hamariG) : '', both);
+    set('totalG', hasAny ? String(d.totalG) : '', both);
+    const selfHamariHas = state.tabs.self.hamariG !== '' || state.bonusLog.length > 0 || state.tabs.self.totalG !== '' || state.tabs.self.currentG !== '';
+    set('ctrHamariInput', selfHamariHas ? String(tabHamariG(state.tabs.self)) : '', state.activeTab === 'prev');
+    document.querySelectorAll('.hamari-quick button').forEach(b => { b.disabled = state.activeTab === 'prev'; });
     set('num_big', d.big, both);
     set('num_reg', d.reg, both);
     set('num_bell', d.bell == null ? '' : d.bell, both);
@@ -1619,6 +2089,19 @@
         : [1318.5, 1568.0, 2093.0];                  // E6 G6 C7
       notes.forEach((f, i) => tone(f, t0 + i * 0.065, 0.45, 'sine', 0.14));
       if (fancy) tone(4186, t0 + notes.length * 0.065, 0.5, 'sine', 0.07); // キラッとした高音の余韻
+    });
+  }
+
+  // カチカチくん風の軽快なクリック音（消音OFF時に再生）
+  function sfxKachiClick(isMinus) {
+    withAudio(ctx => {
+      const t = ctx.currentTime;
+      if (isMinus) {
+        tone(620, t, 0.045, 'triangle', 0.14, 340);
+      } else {
+        tone(1760, t, 0.032, 'square', 0.09, 980);
+        tone(2800, t, 0.022, 'sine', 0.06);
+      }
     });
   }
 
@@ -1753,7 +2236,7 @@
   if (isLocalAdmin) buildAdminDrawer();
 
   function colorLabel(c) {
-    return { white:'白', blue:'青', yellow:'黄', green:'緑', purple:'紫', red:'赤' }[c] || c;
+    return { white:'白', blue:'青', yellow:'黄', green:'緑', purple:'紫', red:'赤', rainbow:'虹' }[c] || c;
   }
   function colorHex(c) {
     return {
@@ -1941,26 +2424,56 @@
       update();
     });
   });
-  ['startG','currentG','totalG'].forEach(key => {
-    $(key).addEventListener('input', e => {
+  ['startG','currentG','hamariG','totalG'].forEach(key => {
+    const el = $(key);
+    if (!el) return;
+    el.addEventListener('input', e => {
       if (state.activeTab === 'both') return;
-      curTab()[key] = e.target.value;
-      update();
+      const v = e.target.value;
+      if (key === 'startG') syncGamesFromStartG(v, 'startG');
+      else if (key === 'currentG') syncGamesFromCurrentG(v, 'currentG');
+      else if (key === 'hamariG') syncGamesFromHamari(v, 'hamariG');
+      else if (key === 'totalG') syncGamesFromTotalG(v, 'totalG');
+    });
+  });
+  if ($('ctrHamariInput')) {
+    $('ctrHamariInput').addEventListener('input', e => {
+      if (state.activeTab === 'prev') return;
+      syncGamesFromHamari(e.target.value, 'ctrHamariInput');
+    });
+  }
+  document.querySelectorAll('.hamari-quick button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (state.activeTab === 'prev') return;
+      const add = parseInt(btn.dataset.hadd, 10) || 0;
+      const cur = tabHamariG(state.tabs.self);
+      kachiFeedback(false);
+      syncGamesFromHamari(String(cur + add), null);
     });
   });
 
   // ---------- データタブ切替（自分 / 前任者 / 合算） ----------
+  function switchDataTab(tabName) {
+    readFields();
+    state.activeTab = tabName;
+    document.querySelectorAll('#tabBar .tab').forEach(b => b.classList.toggle('on', b.dataset.tab === tabName));
+    writeFields();
+    update();
+  }
   document.querySelectorAll('#tabBar .tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      readFields();               // 旧タブへDOM値を書き戻し
-      state.activeTab = btn.dataset.tab;
-      document.querySelectorAll('#tabBar .tab').forEach(b => b.classList.toggle('on', b === btn));
-      writeFields();              // 新タブの値をDOMへ反映
-      update();
-    });
+    btn.addEventListener('click', () => switchDataTab(btn.dataset.tab));
   });
 
   // ---------- メイン3タブ切替（現状 / 設定判別 / 履歴） ----------
+  function mountKachiDeck() {
+    const deck = $('kachiDeck');
+    if (!deck) return;
+    const v = state.mainView || 'counter';
+    const targetSlot = v === 'judge' ? $('kachiSlotJudge') : $('kachiSlotCounter');
+    if (targetSlot && deck.parentElement !== targetSlot) {
+      targetSlot.appendChild(deck);
+    }
+  }
   function applyMainView() {
     const v = state.mainView || 'counter';
     document.querySelectorAll('#mainTabBar .mtab').forEach(b =>
@@ -1968,6 +2481,7 @@
     ['counter', 'judge', 'history'].forEach(name => {
       $('view-' + name).hidden = (name !== v);
     });
+    mountKachiDeck();
     if (v === 'history') renderPast();
   }
   document.querySelectorAll('#mainTabBar .mtab').forEach(btn => {
@@ -1986,8 +2500,16 @@
       if (state.startMode === btn.dataset.sm) return;
       readFields();
       state.startMode = btn.dataset.sm;
-      if (state.startMode === 'asa') curTab().startG = '0';
+      if (state.startMode === 'asa') {
+        state.tabs.self.startG = '0';
+        const bG = bonusLogTotalG();
+        const h = tabHamariG(state.tabs.self);
+        const tot = bG + h;
+        state.tabs.self.currentG = tot > 0 ? String(tot) : '';
+        state.tabs.self.totalG = tot > 0 ? String(tot) : '';
+      }
       applyStartMode();
+      recalculateFromBonusLog({ syncCounts: false, resetHamari: false, skipUpdate: true });
       sfxTap(true);
       update();
     });
@@ -2019,7 +2541,7 @@
     if (bet <= 0) return null;
     const excluded = HanahanaCalc.SETTING_ORDER.filter(k => state.excluded[k]);
     const { probabilities } = HanahanaCalc.calculateHanahanaProbabilities(
-      { totalG: d.totalG, big: d.big, reg: d.reg, bell: d.bell, lamps: state.lamps },
+      buildCalcState(d),
       { excluded, bizMode: state.bizMode, autoEx: state.autoExEnabled });
     let wsum = 0, rsum = 0;
     HanahanaCalc.SETTING_ORDER.forEach(k => {
@@ -2044,8 +2566,10 @@
     return state.bonusLog.reduce((s, r) => s + Math.max(0, numOf(r.payout)), 0);
   }
   // 差枚の根拠が存在するか（ベル推定・機械割表示のガード用）
+  const HAMARI_CONSUME_PER_G = 3;
   function hasDiffBasis() {
     if (bonusCumRows().length > 0) return true;
+    if (activeHamariG() > 0) return true;
     if (state.diffMode === 'invest') {
       return numOf(state.investYen) > 0
           || (state.medals !== '' && state.medals != null)
@@ -2053,21 +2577,21 @@
     }
     return state.diffCount !== '';
   }
-  // 【Single Source of Truth】全画面共通の現在差枚数
-  // 優先順位: 実測持ちメダル > 投資モードのシンプル・トータル枚数（ボーナス獲得合計 − 投資枚数）
-  //           > ボーナス履歴実績（直接モード） > 差枚入力
   function currentDiff() {
+    const hamari = activeHamariG();
+    const hamariLoss = Math.round(hamari * HAMARI_CONSUME_PER_G);
     if (medalsMeasured()) {
       return numOf(state.medals) - numOf(state.investYen) * lendRate();
     }
     if (state.diffMode === 'invest') {
-      // 投資千円 × 貸出枚数 = 投資枚数を減算、ボーナス当選記録の獲得枚数を加算した
-      // シンプルなリアルタイムトータル枚数（理論機械割の自動推定は行わない）
-      return bonusPayTotal() - numOf(state.investYen) * lendRate();
+      const base = bonusPayTotal() - numOf(state.investYen) * lendRate();
+      return (numOf(state.investYen) <= 0 && state.bonusLog.length > 0) ? (base - hamariLoss) : base;
     }
     const rows = bonusCumRows();
-    if (rows.length) return rows[rows.length - 1].diff;
-    return numOf(state.diffCount);
+    if (rows.length) return rows[rows.length - 1].diff - hamariLoss;
+    if (state.diffCount !== '') return numOf(state.diffCount);
+    if (hamari > 0) return -hamariLoss;
+    return 0;
   }
   // 現在持ち枚数の推定値（実測 > 投資枚数＋現在差枚数）。根拠が無ければ null
   function estHeldMedals() {
@@ -2297,7 +2821,7 @@
     // 現在の最有力設定を取得
     const excluded = HanahanaCalc.SETTING_ORDER.filter(k => state.excluded[k]);
     const { probabilities } = HanahanaCalc.calculateHanahanaProbabilities(
-      { totalG: d.totalG, big: d.big, reg: d.reg, bell: d.bell, lamps: state.lamps },
+      buildCalcState(d),
       { excluded, bizMode: state.bizMode, autoEx: state.autoExEnabled });
     let topKey = HanahanaCalc.SETTING_ORDER[0], topP = 0;
     HanahanaCalc.SETTING_ORDER.forEach(k => {
@@ -2327,14 +2851,163 @@
   $('histTable').addEventListener('input', e => { state.histTable = e.target.value; });
   $('histMemo').addEventListener('input', e => { state.histMemo = e.target.value; });
 
+  // ---------- カチカチくん（小役カウンター）アルゴリズム＆フィードバック ----------
+  function kachiFeedback(isMinus) {
+    const canVib = typeof hapticsEnabled === 'function' ? hapticsEnabled() : true;
+    if (canVib) {
+      try {
+        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+          navigator.vibrate(30);
+        }
+      } catch (e) {}
+      if (typeof haptic === 'function') haptic('light');
+    }
+    sfxKachiClick(Boolean(isMinus));
+  }
+  function kachiTargetTab() {
+    return state.activeTab === 'prev' ? state.tabs.prev : state.tabs.self;
+  }
+  function evalSettingTier(denom, metricKey) {
+    if (!denom || !isFinite(denom) || denom <= 0) {
+      return { cls: '', tierCls: '', borderCls: '', label: '—' };
+    }
+    const B = HanahanaCalc.HANAHANA_BASE_SETTINGS;
+    const t1 = B.setting1[metricKey], t2 = B.setting2[metricKey],
+          t3 = B.setting3[metricKey], t4 = B.setting4[metricKey], tV = B.settingV[metricKey];
+    const mV4 = (tV + t4) / 2, m43 = (t4 + t3) / 2, m32 = (t3 + t2) / 2, m21 = (t2 + t1) / 2;
+    if (denom <= mV4) return { cls: 'rate-s5', tierCls: 'tier-s5', borderCls: 'tier-border-s5', label: '設定V域' };
+    if (denom <= m43) return { cls: 'rate-s4', tierCls: 'tier-s4', borderCls: 'tier-border-s4', label: '設定4域' };
+    if (denom <= m32) return { cls: 'rate-s3', tierCls: 'tier-s3', borderCls: 'tier-border-s3', label: '設定3域' };
+    if (denom <= m21) return { cls: 'rate-s2', tierCls: 'tier-s2', borderCls: 'tier-border-s2', label: '設定2域' };
+    return { cls: 'rate-s1', tierCls: 'tier-s1', borderCls: 'tier-border-s1', label: '設定1域' };
+  }
+  function applyKachiModeUI() {
+    const deck = $('kachiDeck');
+    const modeBtn = $('kachiModeToggle');
+    const hint = $('kachiHintInfo');
+    if (deck) deck.classList.toggle('minus-mode', Boolean(state.kachiMinusMode));
+    if (modeBtn) {
+      modeBtn.classList.toggle('minus', Boolean(state.kachiMinusMode));
+      modeBtn.textContent = state.kachiMinusMode ? '− 減算中（解除）' : '＋ 加算モード';
+    }
+    if (hint) {
+      hint.textContent = state.kachiMinusMode ? '⚠️ 減算モード：タップで −1' : '片手タップで +1';
+    }
+  }
+  function renderKachi(d) {
+    const abBtn = $('kachiABToggle');
+    const chip = $('kachiTargetChip');
+    if (abBtn) {
+      abBtn.classList.toggle('is-both', state.activeTab === 'both');
+      abBtn.classList.toggle('is-prev', state.activeTab === 'prev');
+      abBtn.textContent = state.activeTab === 'both'
+        ? 'A+B: 前任者合算'
+        : (state.activeTab === 'prev' ? 'B: 前任者データ' : 'A: 自分のみ');
+    }
+    if (chip) {
+      chip.textContent = state.activeTab === 'prev' ? '対象: 前任者(B)' : '加算先: 自分(A)';
+    }
+    const bellCnt = d.bell == null ? 0 : d.bell;
+    const bellDen = observedFreq(d.bellTotalG, bellCnt);
+    const nsDen = observedFreq(d.normalSuikaTotalG, d.normalSuika);
+    const ncDen = observedFreq(d.normalCherryTotalG, d.normalCherry);
+    const bsDen = observedFreq(d.bigSuikaBig * HanahanaCalc.BIG_SUIKA_GAMES, d.bigSuika);
+    const rsDen = observedFreq(d.regSuikaReg * HanahanaCalc.REG_SUIKA_GAMES, state.lamps.regSuika);
+
+    const applyCell = (btnId, numId, probId, tierId, cnt, denom, metricKey, decimals) => {
+      const btn = $(btnId), numEl = $(numId), probEl = $(probId), tierEl = $(tierId);
+      if (numEl) numEl.textContent = cnt;
+      const tier = evalSettingTier(denom, metricKey);
+      if (probEl) {
+        probEl.textContent = denom ? '1/' + denom.toFixed(decimals) : '—';
+        probEl.className = 'k-prob' + (tier.cls ? ' ' + tier.cls : '');
+      }
+      if (tierEl) {
+        tierEl.textContent = tier.label;
+        tierEl.className = 'k-tier' + (tier.tierCls ? ' ' + tier.tierCls : '');
+      }
+      if (btn) {
+        btn.classList.remove('tier-border-s1','tier-border-s2','tier-border-s3','tier-border-s4','tier-border-s5');
+        if (tier.borderCls) btn.classList.add(tier.borderCls);
+      }
+    };
+    applyCell('kachiBtnBell', 'kachiBellNum', 'kachiBellProb', 'kachiBellTier', bellCnt, bellDen, 'BEL', 2);
+    applyCell('kachiBtnSuika', 'normalSuikaNum', 'kachiSuikaProb', 'kachiSuikaTier', d.normalSuika, nsDen, 'NORM_SUIKA', 2);
+    applyCell('kachiBtnCherry', 'normalCherryNum', 'kachiCherryProb', 'kachiCherryTier', d.normalCherry, ncDen, 'NORM_CHERRY', 2);
+    applyCell('kachiBtnBigSuika', 'bigSuikaNum', 'kachiBigSuikaProb', 'kachiBigSuikaTier', d.bigSuika, bsDen, 'BIG_SUIKA', 1);
+
+    const regSuikaProbEl = $('regSuikaProb');
+    if (regSuikaProbEl) {
+      const rsTier = evalSettingTier(rsDen, 'REG_SUIKA');
+      const rsGames = d.regSuikaReg * HanahanaCalc.REG_SUIKA_GAMES;
+      regSuikaProbEl.textContent = rsDen
+        ? '1/' + rsDen.toFixed(1) + '（' + rsGames + 'G）'
+        : (rsGames > 0 ? '0/' + rsGames + 'G' : '母数 REG×10G');
+      regSuikaProbEl.className = 'suika-prob' + (rsTier.cls ? ' ' + rsTier.cls : '');
+    }
+
+    const denomInfo = $('kachiDenomInfo');
+    if (denomInfo) {
+      denomInfo.textContent = '分母: 総G ' + d.totalG.toLocaleString() + 'G / BIG ' + d.big + '回(' + (d.bigSuikaBig * HanahanaCalc.BIG_SUIKA_GAMES) + 'G)';
+    }
+    applyKachiModeUI();
+  }
+  function bindKachiControls() {
+    const modeBtn = $('kachiModeToggle');
+    if (modeBtn) {
+      modeBtn.addEventListener('click', () => {
+        state.kachiMinusMode = !state.kachiMinusMode;
+        kachiFeedback(state.kachiMinusMode);
+        applyKachiModeUI();
+        save();
+      });
+    }
+    const abBtn = $('kachiABToggle');
+    if (abBtn) {
+      abBtn.addEventListener('click', () => {
+        const next = state.activeTab === 'self' ? 'both' : 'self';
+        kachiFeedback(false);
+        switchDataTab(next);
+      });
+    }
+    document.querySelectorAll('[data-kachi]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.kachi;
+        const t = kachiTargetTab();
+        const isMinus = Boolean(state.kachiMinusMode);
+        const delta = isMinus ? -1 : 1;
+        if (key === 'bell') {
+          const cur = (t.bell === '' || t.bell == null) ? 0 : Math.max(0, numOf(t.bell));
+          const next = Math.max(0, cur + delta);
+          t.bell = (t.bell === '' && delta < 0) ? '' : String(next);
+          if (state.activeTab !== 'both' && $('num_bell')) $('num_bell').value = t.bell;
+        } else {
+          const cur = Math.max(0, numOf(t[key]));
+          t[key] = Math.max(0, cur + delta);
+        }
+        kachiFeedback(isMinus);
+        btn.classList.remove('tap-flash');
+        void btn.offsetWidth;
+        btn.classList.add('tap-flash');
+        setTimeout(() => btn.classList.remove('tap-flash'), 180);
+        update();
+      });
+    });
+  }
+
   // ---------- スイカ・特殊点滅・レトロサウンド ----------
   document.querySelectorAll('[data-suika]').forEach(btn => {
     btn.addEventListener('click', () => {
       const map = { reg:'regSuika', big:'bigSuika', nsuika:'normalSuika', ncherry:'normalCherry' };
       const which = map[btn.dataset.suika];
       const d = parseInt(btn.dataset.d, 10);
-      state.lamps[which] = Math.max(0, (state.lamps[which] || 0) + d);
-      if (d > 0) sfxChime(true); else sfxTap(true); // スイカは高設定示唆扱い
+      if (which === 'regSuika') {
+        state.lamps.regSuika = Math.max(0, (state.lamps.regSuika || 0) + d);
+      } else {
+        const t = kachiTargetTab();
+        t[which] = Math.max(0, numOf(t[which]) + d);
+      }
+      if (d > 0) sfxChime(true); else sfxTap(true);
       update();
     });
   });
@@ -2349,92 +3022,73 @@
   });
 
   // ---------- ボーナス履歴＆スランプグラフ ----------
-  // 差枚換算: 50枚あたり約37G消費（約1.35枚/G）※ホールデータ機の差枚管理準拠
   const BONUS_G_PER_50 = 37;
   const bonusConsume = gCum => Math.round(gCum * 50 / BONUS_G_PER_50);
-  // ボーナス記録の0枚基準＝打ち始めG（機械絶対G）。合算タブは基準0
   function bonusBaseAbs() {
-    return state.activeTab === 'both' ? 0 : numOf(curTab().startG);
+    return state.activeTab === 'both' ? 0 : effectiveStartG(state.tabs.self);
   }
-  // 各記録の機械絶対G位置。pos保持の新形式はそのまま、旧形式(g=前回からのG数)はg累積で近似
-  function bonusPositions() {
-    const base = bonusBaseAbs();
-    let prev = base;
-    return state.bonusLog.map(r => {
-      const pos = (r.pos != null) ? numOf(r.pos) : prev + Math.max(0, numOf(r.g));
-      prev = pos;
-      return pos;
-    });
-  }
-  // 累積G・累積差枚を計算（差枚 = 累計獲得枚数 − 自分の消化G×消費レート）
   function bonusCumRows() {
-    const positions = bonusPositions();
-    let prevPos = bonusBaseAbs(), gCum = 0, payCum = 0, run = 0;
+    const base = bonusBaseAbs();
+    let gCum = 0, payCum = 0, run = 0;
     return state.bonusLog.map((r, i) => {
-      const pos = positions[i];
-      const g = Math.max(0, pos - prevPos);
-      prevPos = pos;
+      const g = Math.max(0, numOf(r.g));
       gCum += g;
+      const pos = base + gCum;
       payCum += Math.max(0, numOf(r.payout));
-      run = (g <= 100) ? run + 1 : 1; // 前回から100G以内（同G連続記録含む）の連鎖長。削除・編集後も全件再集計
-      // 投資モード: 投資枚数を一律減算したシンプル・トータル枚数（+1/-1でグラフ全体が即時下降）
-      // 直接モード: 累計獲得枚数 − 累計Gの消費枚数（従来モデル）
+      run = (g <= 100) ? run + 1 : 1;
       const diff = payCum - (state.diffMode === 'invest'
         ? numOf(state.investYen) * lendRate()
         : bonusConsume(gCum));
-      return { rec: r, idx: i + 1, g, gCum, diff, run };
+      return { rec: r, idx: i + 1, g, pos, gCum, payCum, diff, run };
     });
   }
-  // ボーナス記録の累計Gが総Gを上回る場合、総ゲーム数を自動同期（合算タブは内訳不明のため対象外）
-  function syncTotalGFromBonus(cumG) {
-    if (state.activeTab === 'both') return;
-    const t = curTab();
-    const n = Math.max(0, Math.floor(cumG));
-    if (n <= tabTotalG(t)) return;
-    if (t.totalG !== '' && t.totalG != null) {
-      t.totalG = String(n);
-      $('totalG').value = t.totalG;
-    } else {
-      t.currentG = String(numOf(t.startG) + n);
-      $('currentG').value = t.currentG;
+  function recalculateFromBonusLog(opts) {
+    const o = Object.assign({ syncCounts: true, resetHamari: false, skipUpdate: false }, opts || {});
+    const base = effectiveStartG(state.tabs.self);
+    let gCum = 0, bigCount = 0, regCount = 0;
+    state.bonusLog.forEach(r => {
+      const g = Math.max(0, numOf(r.g));
+      const pay = Math.max(0, numOf(r.payout));
+      r.type = r.type === 'reg' ? 'reg' : 'big';
+      r.g = g;
+      r.payout = pay;
+      gCum += g;
+      r.pos = base + gCum;
+      if (r.type === 'big') bigCount += 1; else regCount += 1;
+    });
+    if (o.syncCounts) {
+      state.tabs.self.big = bigCount;
+      state.tabs.self.reg = regCount;
     }
+    if (o.resetHamari) {
+      state.tabs.self.hamariG = '0';
+    }
+    const curHamari = state.tabs.self.hamariG !== '' ? Math.max(0, numOf(state.tabs.self.hamariG)) : 0;
+    const tot = gCum + curHamari;
+    const hasAny = state.bonusLog.length > 0 || state.tabs.self.hamariG !== '' || tot > 0;
+    state.tabs.self.totalG = hasAny ? String(tot) : '';
+    state.tabs.self.currentG = hasAny ? String(base + tot) : '';
+    writeFields();
+    if (!o.skipUpdate) update();
+    return { gCum, bigCount, regCount, totalG: tot, hamariG: curHamari };
   }
   function hideBonusWarn() {
     const w = $('bonusWarn');
     if (w) w.style.display = 'none';
   }
   function recordBonus(type) {
-    const d = activeData();
     const payEl = type === 'big' ? $('payBig') : $('payReg');
     const def = type === 'big' ? 312 : 130;
     const payout = Math.max(0, numOf(payEl.value) || def);
     payEl.value = payout;
-    const baseAbs = bonusBaseAbs();
-    const positions = bonusPositions();
-    const lastPos = positions.length ? positions[positions.length - 1] : baseAbs;
     const gi = $('bonusG').value.trim();
     const giNum = (gi !== '' && isFinite(parseInt(gi, 10))) ? Math.max(0, parseInt(gi, 10)) : null;
-    const lastCumG = Math.max(0, lastPos - baseAbs); // 前回当選時点の累計G（初回は0）
-    let pos;
-    if (giNum != null) {
-      if (baseAbs > 0 && giNum > baseAbs) {
-        pos = giNum; // データカウンター絶対Gをそのまま絶対位置に
-      } else if (giNum > lastCumG) {
-        pos = baseAbs + giNum; // 打ち始めからの累計G入力 → 絶対位置化
-      } else {
-        pos = lastPos + giNum; // 前回当選からの当選ゲーム数入力
-      }
-    } else {
-      pos = baseAbs + d.totalG; // 空欄=現在G（自分基準）→ 絶対位置
-    }
-    // 前回当選位置より前への逆行記録を防止（系列破壊・0G誤登録の防止）
-    if (pos < lastPos) pos = lastPos;
-    const g = Math.max(0, pos - lastPos);
-    // 総ゲーム数も当選時G数も実質0のまま押された場合は0Gで誤登録せず入力を促す
-    if (g <= 0 && d.totalG <= 0 && (giNum == null || giNum <= 0)) {
+    const curH = tabHamariG(state.tabs.self);
+    const g = giNum != null ? giNum : curH;
+    if (g <= 0 && curH <= 0 && state.bonusLog.length === 0 && tabTotalG(state.tabs.self) <= 0) {
       const w = $('bonusWarn');
       if (w) {
-        w.textContent = '⚠️ 当選G数（または総回転数）を入力してください';
+        w.textContent = '⚠️ 当選G数（または現在スタートG）を入力してください';
         w.style.display = '';
       }
       $('bonusG').focus();
@@ -2444,15 +3098,67 @@
     }
     state.bonusLog.push({
       id: Date.now() + Math.floor(Math.random() * 1000),
-      type, g, pos, payout, ts: Date.now()
+      type, g, pos: bonusBaseAbs() + bonusLogTotalG() + g, payout, ts: Date.now()
     });
     $('bonusG').value = '';
     hideBonusWarn();
-    // 記録した累計Gが総Gを上回る場合は総ゲーム数を自動更新・同期
-    syncTotalGFromBonus(pos - baseAbs);
     sfxChime(type === 'big');
-    update();
+    recalculateFromBonusLog({ syncCounts: true, resetHamari: true });
   }
+  let editingBonusId = null;
+  let editingBonusType = 'big';
+  function applyEditBonusTypeUI() {
+    if ($('editBonusTypeBig')) $('editBonusTypeBig').classList.toggle('on', editingBonusType === 'big');
+    if ($('editBonusTypeReg')) $('editBonusTypeReg').classList.toggle('on', editingBonusType === 'reg');
+  }
+  function openBonusEditModal(id) {
+    const idx = state.bonusLog.findIndex(o => o.id === id);
+    if (idx < 0) return;
+    const r = state.bonusLog[idx];
+    editingBonusId = id;
+    editingBonusType = r.type === 'reg' ? 'reg' : 'big';
+    $('bonusEditTitle').textContent = '✏️ #' + (idx + 1) + ' ボーナス履歴を編集';
+    $('editBonusG').value = String(Math.max(0, numOf(r.g)));
+    $('editBonusPay').value = String(Math.max(0, numOf(r.payout)));
+    applyEditBonusTypeUI();
+    $('bonusEditModal').style.display = 'flex';
+    sfxTap(true);
+  }
+  function closeBonusEditModal() {
+    editingBonusId = null;
+    $('bonusEditModal').style.display = 'none';
+  }
+  $('editBonusTypeBig').addEventListener('click', () => {
+    const prev = editingBonusType;
+    editingBonusType = 'big';
+    if (prev !== 'big' && numOf($('editBonusPay').value) === (numOf(state.payReg) || 130)) {
+      $('editBonusPay').value = String(numOf(state.payBig) || 312);
+    }
+    applyEditBonusTypeUI();
+    sfxTap(true);
+  });
+  $('editBonusTypeReg').addEventListener('click', () => {
+    const prev = editingBonusType;
+    editingBonusType = 'reg';
+    if (prev !== 'reg' && numOf($('editBonusPay').value) === (numOf(state.payBig) || 312)) {
+      $('editBonusPay').value = String(numOf(state.payReg) || 130);
+    }
+    applyEditBonusTypeUI();
+    sfxTap(true);
+  });
+  $('bonusEditCancel').addEventListener('click', closeBonusEditModal);
+  $('bonusEditModal').addEventListener('click', e => { if (e.target === $('bonusEditModal')) closeBonusEditModal(); });
+  $('bonusEditSave').addEventListener('click', () => {
+    if (editingBonusId == null) return;
+    const r = state.bonusLog.find(o => o.id === editingBonusId);
+    if (!r) { closeBonusEditModal(); return; }
+    r.g = Math.max(0, numOf($('editBonusG').value));
+    r.type = editingBonusType;
+    r.payout = Math.max(0, numOf($('editBonusPay').value));
+    closeBonusEditModal();
+    sfxChime(false);
+    recalculateFromBonusLog({ syncCounts: true, resetHamari: false });
+  });
   function renderBonus() {
     const svg = $('slumpSvg');
     const hitWrap = $('hitbarWrap');
@@ -2700,33 +3406,13 @@
         const id = parseInt(b.closest('tr').dataset.bid, 10);
         state.bonusLog = state.bonusLog.filter(r => r.id !== id);
         sfxTap(true);
-        update();
+        recalculateFromBonusLog({ syncCounts: true, resetHamari: false });
       });
     });
     list.querySelectorAll('[data-bedit]').forEach(b => {
       b.addEventListener('click', () => {
         const id = parseInt(b.closest('tr').dataset.bid, 10);
-        const r = state.bonusLog.find(o => o.id === id);
-        if (!r) return;
-        const ng = prompt('当選回転数（G）を修正', String(numOf(r.g)));
-        if (ng === null) return;
-        const np = prompt('獲得枚数を修正', String(numOf(r.payout)));
-        if (np === null) return;
-        const newG = Math.max(0, parseInt(ng, 10) || 0);
-        r.g = newG;
-        r.payout = Math.max(0, parseInt(np, 10) || 0);
-        // 当選回転数の修正を後続レコードへカスケード反映（posを全件再計算し、
-        // 履歴テーブル・スランプグラフ・連チャン判定が常に整合するようにする）
-        const idx = state.bonusLog.findIndex(o => o.id === id);
-        const positions = bonusPositions();
-        let p = idx > 0 ? positions[idx - 1] : bonusBaseAbs();
-        for (let j = idx; j < state.bonusLog.length; j++) {
-          const rec = state.bonusLog[j];
-          p = p + Math.max(0, numOf(rec.g));
-          rec.pos = p;
-        }
-        sfxTap(true);
-        update();
+        openBonusEditModal(id);
       });
     });
   }
@@ -2736,14 +3422,14 @@
     if (!state.bonusLog.length) return;
     state.bonusLog.pop();
     sfxTap(true);
-    update();
+    recalculateFromBonusLog({ syncCounts: true, resetHamari: false });
   });
   $('bonusClear').addEventListener('click', () => {
     if (!state.bonusLog.length) return;
     if (!confirm('ボーナス履歴をすべて削除しますか？')) return;
     state.bonusLog = [];
     sfxClear();
-    update();
+    recalculateFromBonusLog({ syncCounts: true, resetHamari: false });
   });
   $('payBig').addEventListener('input', e => { state.payBig = e.target.value; });
   $('payReg').addEventListener('input', e => { state.payReg = e.target.value; });
@@ -2769,7 +3455,7 @@
         const big = kind === 'big' ? base + b : d.big;
         const reg = kind === 'reg' ? base + b : d.reg;
         const r = HanahanaCalc.calculateHanahanaProbabilities(
-          { totalG: d.totalG, big, reg, bell: d.bell, lamps: state.lamps },
+          buildCalcState(d, { big, reg }),
           { excluded, bizMode: state.bizMode, autoEx: state.autoExEnabled });
         const p = target(r);
         if (p >= 0.5) {
@@ -2785,17 +3471,24 @@
 
   function update() {
     const d = activeData();
+    syncKachiLamps(d);
     $('lcdTotalG').textContent = d.totalG.toLocaleString();
     const act = state.activeTab === 'both' ? state.tabs.self : curTab();
     $('totalGNote').textContent = (act.totalG === '' && d.totalG > 0) ? '（総G=' + d.totalG + '）' : '';
+    const bonusGSum = bonusLogTotalG();
+    if ($('bonusGSumNote')) {
+      $('bonusGSumNote').textContent = state.activeTab === 'both'
+        ? '（合算）'
+        : (state.bonusLog.length > 0 ? '（履歴' + bonusGSum.toLocaleString() + '+ハマり' + d.hamariG.toLocaleString() + '）' : '');
+    }
 
     const probs = [
       ['BIG', observedFreq(d.totalG, d.big)],
       ['REG', observedFreq(d.totalG, d.reg)],
       ['合算', observedFreq(d.totalG, d.big + d.reg)],
-      ['ベル', d.bell == null ? null : observedFreq(d.totalG, d.bell)],
-      ['スイカ', observedFreq(d.totalG, state.lamps.normalSuika)],
-      ['チェリー', observedFreq(d.totalG, state.lamps.normalCherry)]
+      ['ベル', d.bell == null ? null : observedFreq(d.bellTotalG, d.bell)],
+      ['スイカ', observedFreq(d.normalSuikaTotalG, d.normalSuika)],
+      ['チェリー', observedFreq(d.normalCherryTotalG, d.normalCherry)]
     ];
     $('probGrid').innerHTML = probs.map(([name, f]) =>
       '<div class="prob-item"><div class="p-name">' + name + '</div>' +
@@ -2803,20 +3496,11 @@
     ).join('');
 
     $('regSuikaNum').textContent = state.lamps.regSuika;
-    $('bigSuikaNum').textContent = state.lamps.bigSuika;
-    $('normalSuikaNum').textContent = state.lamps.normalSuika;
-    $('normalCherryNum').textContent = state.lamps.normalCherry;
     $('retroFlashNum').textContent = state.lamps.retroFlash;
     $('retroSoundNum').textContent = state.lamps.retroSound;
 
     const excluded = HanahanaCalc.SETTING_ORDER.filter(k => state.excluded[k]);
-    const calcState = {
-      totalG: d.totalG,
-      big: d.big,
-      reg: d.reg,
-      bell: d.bell,
-      lamps: state.lamps
-    };
+    const calcState = buildCalcState(d);
     const { probabilities, autoExcluded, confidence } = HanahanaCalc.calculateHanahanaProbabilities(calcState, {
       excluded, bizMode: state.bizMode, autoEx: state.autoExEnabled
     });
@@ -2920,6 +3604,7 @@
 
     updateInvestResult();
     updateDiffResult();
+    renderKachi(d);
     syncTopLamps();
     renderBonus();
     renderCounter();
@@ -2937,10 +3622,8 @@
     $('ctrBonus').textContent = fAll ? '1/' + Math.round(fAll) : '—';
     $('ctrTotal').textContent = d.totalG.toLocaleString();
 
-    // 現在スタート（ハマリG）= 総G − 最終当選の累計G
-    const lastGCum = rows.length ? rows[rows.length - 1].gCum : 0;
-    $('ctrStart').textContent = (rows.length || all === 0)
-      ? Math.max(0, d.totalG - lastGCum).toLocaleString() : '—';
+    const curHamari = d.hamariG;
+    $('ctrStart').textContent = curHamari.toLocaleString();
 
     // 現在差枚数（タブ2と共通の currentDiff() = 実測持ちメダル > ボーナス履歴 > 入力/推定）
     const hasBasis = hasDiffBasis();
@@ -2969,7 +3652,6 @@
     const runs = rows.map(r => r.run || 1);
     const maxRun = runs.length ? Math.max.apply(null, runs) : 0;
     const lastRun = runs.length ? runs[runs.length - 1] : 0;
-    const curHamari = Math.max(0, d.totalG - lastGCum);
     $('ctrRen').textContent = maxRun >= 2 ? '🔥' + maxRun + '連' : '—';
     $('ctrRenNow').textContent = (lastRun >= 2 && curHamari <= 100) ? '🔥' + lastRun + '連継続中' : '—';
   }
@@ -2997,7 +3679,7 @@
     const d = activeData();
     const excluded = HanahanaCalc.SETTING_ORDER.filter(k => state.excluded[k]);
     const { probabilities } = HanahanaCalc.calculateHanahanaProbabilities(
-      { totalG: d.totalG, big: d.big, reg: d.reg, bell: d.bell, lamps: state.lamps },
+      buildCalcState(d),
       { excluded, bizMode: state.bizMode, autoEx: state.autoExEnabled });
     let topKey = HanahanaCalc.SETTING_ORDER[0], topP = 0;
     HanahanaCalc.SETTING_ORDER.forEach(k => {
@@ -3078,7 +3760,7 @@
     let liveTop = '—', liveTopP = 0;
     const excluded = HanahanaCalc.SETTING_ORDER.filter(k => state.excluded[k]);
     const { probabilities } = HanahanaCalc.calculateHanahanaProbabilities(
-      { totalG: d.totalG, big: d.big, reg: d.reg, bell: d.bell, lamps: state.lamps },
+      buildCalcState(d),
       { excluded, bizMode: state.bizMode, autoEx: state.autoExEnabled });
     HanahanaCalc.SETTING_ORDER.forEach(k => {
       if ((probabilities[k] || 0) > liveTopP) { liveTopP = probabilities[k] || 0; liveTop = HanahanaCalc.HANAHANA_SETTINGS[k].name; }
@@ -3089,7 +3771,7 @@
       '<tr><td>総G</td>' + cell(d.totalG.toLocaleString(), true) + cell(rec ? numOf(rec.totalG).toLocaleString() : '—', false) + '</tr>' +
       '<tr><td>BIG</td>' + cell(d.big, true) + cell(rec ? numOf(rec.big) : '—', false) + '</tr>' +
       '<tr><td>REG</td>' + cell(d.reg, true) + cell(rec ? numOf(rec.reg) : '—', false) + '</tr>' +
-      '<tr><td>ハマリG</td>' + cell(rows.length || d.big + d.reg === 0 ? (d.totalG - liveLastGCum).toLocaleString() : '—', true) + cell('—', false) + '</tr>' +
+      '<tr><td>ハマリG</td>' + cell(d.hamariG.toLocaleString(), true) + cell('—', false) + '</tr>' +
       '<tr><td>差枚</td>' + cell(signedN(liveDiff) + '枚', true) + cell(rec ? signedN(rec.diff) + '枚' : '—', false) + '</tr>' +
       '<tr><td>機械割</td>' + cell(liveRate != null ? liveRate.toFixed(1) + '%' : '—', true) + cell(rec && rec.rate != null ? rec.rate.toFixed(1) + '%' : '—', false) + '</tr>' +
       '<tr><td>最有力設定</td>' + cell(escHtml(liveTop) + ' ' + (liveTopP * 100).toFixed(0) + '%', true) + cell(rec ? escHtml(rec.topName || '—') + ' ' + (numOf(rec.topPct) || 0).toFixed(0) + '%' : '—', false) + '</tr>' +
@@ -3208,7 +3890,6 @@
       });
       if (d.lamps) {
         const L = d.lamps;
-        // 旧形式 hibiscus{...} → hibiscusBig へ移行
         if (L.hibiscusBig) Object.assign(state.lamps.hibiscusBig, L.hibiscusBig);
         else if (L.hibiscus) Object.assign(state.lamps.hibiscusBig, L.hibiscus);
         if (L.hibiscusReg) Object.assign(state.lamps.hibiscusReg, L.hibiscusReg);
@@ -3217,8 +3898,46 @@
           if (L[k] !== undefined) state.lamps[k] = L[k];
         });
       }
+      if (d.kachiMinusMode !== undefined) state.kachiMinusMode = Boolean(d.kachiMinusMode);
+      ['self','prev'].forEach(tn => {
+        const t = state.tabs[tn];
+        if (t.hamariG === undefined) t.hamariG = '';
+        if (t.normalSuika === undefined) t.normalSuika = 0;
+        if (t.normalCherry === undefined) t.normalCherry = 0;
+        if (t.bigSuika === undefined) t.bigSuika = 0;
+      });
+      const hasNewTabKachi = d.tabs && d.tabs.self && (
+        d.tabs.self.normalSuika !== undefined ||
+        d.tabs.self.normalCherry !== undefined ||
+        d.tabs.self.bigSuika !== undefined
+      );
+      if (!hasNewTabKachi) {
+        state.tabs.self.normalSuika = Math.max(0, numOf(state.lamps.normalSuika));
+        state.tabs.self.normalCherry = Math.max(0, numOf(state.lamps.normalCherry));
+        state.tabs.self.bigSuika = Math.max(0, numOf(state.lamps.bigSuika));
+      }
       if (d.excluded) state.excluded = d.excluded;
-      if (Array.isArray(d.bonusLog)) state.bonusLog = d.bonusLog;
+      if (Array.isArray(d.bonusLog)) {
+        let prevPos = effectiveStartG(state.tabs.self);
+        state.bonusLog = d.bonusLog.map(r => {
+          const rec = Object.assign({}, r);
+          if (rec.g == null && rec.pos != null) {
+            rec.g = Math.max(0, numOf(rec.pos) - prevPos);
+          } else {
+            rec.g = Math.max(0, numOf(rec.g));
+          }
+          prevPos += rec.g;
+          rec.pos = prevPos;
+          rec.type = rec.type === 'reg' ? 'reg' : 'big';
+          rec.payout = Math.max(0, numOf(rec.payout));
+          return rec;
+        });
+      }
+      if (state.tabs.self.hamariG === '' && (state.bonusLog.length > 0 || state.tabs.self.totalG !== '' || state.tabs.self.currentG !== '')) {
+        const rawStart = effectiveStartG(state.tabs.self);
+        const rawTot = state.tabs.self.totalG !== '' ? numOf(state.tabs.self.totalG) : Math.max(0, numOf(state.tabs.self.currentG) - rawStart);
+        state.tabs.self.hamariG = String(Math.max(0, rawTot - bonusLogTotalG()));
+      }
       ['payBig','payReg'].forEach(k => { if (d[k] !== undefined) state[k] = d[k]; });
     } catch (e) {}
   }
@@ -3563,6 +4282,7 @@
   applyMedalsUnknownUI();
   applyEstPanel();
   refreshMuteBtn();
+  bindKachiControls();
   update();
 })();
 </script>
